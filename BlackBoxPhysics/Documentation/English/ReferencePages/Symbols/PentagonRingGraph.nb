@@ -1,0 +1,278 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+
+ Notebook[
+  {
+   Cell[
+    BoxData[GridBox[{{GridBox[{{ItemBox[Cell[BoxData[RowBox[{TemplateBox[{12}, "Spacer1"], Cell["BLACKBOXPHYSICS \
+SYMBOL", "PacletNameCell", TextAlignment -> Center], TemplateBox[{8}, "Spacer1"]}]], TextAlignment -> Center], 
+            Background -> LightDarkSwitched[RGBColor[0.490196, 0.576471, 0.690196]], ItemSize -> Full], ""}}, 
+         GridBoxAlignment -> {"Rows" -> {{Center}}}, GridBoxItemSize -> {"Columns" -> {Full, Scaled[0.02]}, 
+           "Rows" -> {{2.5}}}], Cell[TextData[{Cell[BoxData[TagBox[ActionMenuBox[FrameBox[
+                Cell[TextData[{"See Also", " ", Cell[BoxData[GraphicsBox[{GrayLevel[0.66667], Thickness[0.13], 
+                       LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, ImageSize -> 20, PlotRange -> 
+                       {{-3, 4}, {-1, 1}}]]]}]], StripOnInput -> False], {StyleBox["\"Graph\"", "SeeAlsoRelated", 
+                  StripOnInput -> False] :> Documentation`HelpLookup["paclet:ref/Graph"], StyleBox["\"CycleGraph\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup["paclet:ref/CycleGraph"], 
+                StyleBox["\"IsomorphicGraphQ\"", "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:ref/IsomorphicGraphQ"], Delimiter, StyleBox["\"Functions\"", "SeeAlsoSection", 
+                  FontSize -> 14, FontSlant -> "Italic", StripOnInput -> False] :> NotebookFind[EvaluationNotebook[], 
+                  "SeeAlsoSection", All, CellStyle], StyleBox[StyleBox["\"GluedGraph\"", "SeeAlsoRelated", 
+                   StripOnInput -> False], "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/GluedGraph"], StyleBox[StyleBox["\"ExclusivityBounds\"", 
+                   "SeeAlsoRelated", StripOnInput -> False], "SeeAlsoRelated", StripOnInput -> False] :> 
+                 Documentation`HelpLookup["paclet:HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds"], 
+                StyleBox[StyleBox["\"GluingAdvantage\"", "SeeAlsoRelated", StripOnInput -> False], "SeeAlsoRelated", 
+                  StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/GluingAdvantage"], StyleBox[StyleBox["\"QutritRealization\"", 
+                   "SeeAlsoRelated", StripOnInput -> False], "SeeAlsoRelated", StripOnInput -> False] :> 
+                 Documentation`HelpLookup["paclet:HubertKolcz/BlackBoxPhysics/ref/QutritRealization"]}, Appearance -> 
+                None, MenuAppearance -> Automatic, MenuStyle -> "SeeAlso"], MouseAppearanceTag["LinkHand"]]], 
+            LineSpacing -> {1.4, 0}], "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]", 
+           Cell[BoxData[TagBox[ActionMenuBox[FrameBox[Cell[TextData[{"Related Guides", " ", Cell[BoxData[
+                     GraphicsBox[{GrayLevel[0.66667], Thickness[0.13], LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, 
+                      AspectRatio -> 1, ImageSize -> 20, PlotRange -> {{-3, 4}, {-1, 1}}]]]}]], StripOnInput -> False], 
+               {"\"BlackBoxPhysics\"" :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/guide/BlackBoxPhysics"]}, Appearance -> None, MenuAppearance -> 
+                Automatic, MenuStyle -> "MoreAbout"], MouseAppearanceTag["LinkHand"]]], LineSpacing -> {1.4, 0}], 
+           "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]"}], "AnchorBar", 
+         CacheGraphics -> False]}}]], "AnchorBarGrid", CellID -> 1], Cell["HubertKolcz`BlackBoxPhysics`", 
+    "ContextNameCell"], 
+   Cell[CellGroupData[
+     {Cell[BoxData[GridBox[{{Cell[TextData[{Cell["PentagonRingGraph", "ObjectName"], Cell[BoxData[TemplateBox[{8}, 
+                 "Spacer1"]]], Cell[BoxData[""], "ObjectNameTranslation"]}]], "\[SpanFromLeft]"}}]], "ObjectNameGrid"], 
+      Cell[BoxData[GridBox[
+         {{"", Cell[TextData[
+             "Joins pentagons along their edges, one letter for each join, and closes them to a ring."]]}, 
+          {"", Cell[TextData[{Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData["PentagonRingGraph"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/PentagonRingGraph", "HubertKolcz Package Symbol"}, 
+                   "PackageLink", BaseStyle -> "InlineFormula"], "[", StyleBox["word", "TI"], "]"}]], "InlineFormula", 
+               FontFamily -> "Source Sans Pro"], " \[LineSeparator]", "gives the exclusivity graph of a closed ring of \
+pentagons, in which letter i of word says how pentagon i is glued to the next one: d for a direct join, t for a twisted \
+join."}]]}, {"", Cell[TextData[{Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData["PentagonRingGraph"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/PentagonRingGraph", "HubertKolcz Package Symbol"}, 
+                   "PackageLink", BaseStyle -> "InlineFormula"], "[", RowBox[{StyleBox["word", "TI"], ",", " ", 
+                    StyleBox["k", "TI"]}], "]"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              " \[LineSeparator]", "gives the ring of word repeated k times."}]]}, 
+          {"", Cell[TextData[{Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData["PentagonRingGraph"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/PentagonRingGraph", "HubertKolcz Package Symbol"}, 
+                   "PackageLink", BaseStyle -> "InlineFormula"], "[", RowBox[{StyleBox["word", "TI"], ",", " ", 
+                    RowBox[{"\"Closed\"", " ", "->", " ", TemplateBox[{Cell[TextData["False"]], "paclet:ref/False"}, 
+                       "RefLink", BaseStyle -> {"InlineFormula"}]}]}], "]"}]], "InlineFormula", FontFamily -> 
+                "Source Sans Pro"], " \[LineSeparator]", "gives the open chain of ", Cell[BoxData[
+                RowBox[{TemplateBox[{Cell[TextData["StringLength"]], "paclet:ref/StringLength"}, "RefLink", 
+                   BaseStyle -> {"InlineFormula"}], "[", StyleBox["word", "TI"], "]"}]], "InlineFormula", FontFamily -> 
+                "Source Sans Pro"], " + 1 pentagons, where a direct join d keeps the free corner of the next pentagon \
+on the same side of the chain and a twisted join t puts it on the other side, and ", Cell[BoxData[
+                RowBox[{TemplateBox[{Cell[TextData["PentagonRingGraph"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/PentagonRingGraph", "HubertKolcz Package Symbol"}, 
+                   "PackageLink", BaseStyle -> "InlineFormula"], "[", RowBox[{StyleBox["word", "TI"], ",", " ", 
+                    StyleBox["k", "TI"], ",", " ", RowBox[{"\"Closed\"", " ", "->", " ", TemplateBox[
+                       {Cell[TextData["False"]], "paclet:ref/False"}, "RefLink", BaseStyle -> {"InlineFormula"}]}]}], 
+                  "]"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              " gives the chain of word repeated k times."}]]}}]], "Usage", CellID -> 2]}, Open]], 
+   Cell[CellGroupData[
+     {Cell[TextData[Cell[BoxData[Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[CurrentValue[EvaluationCell[], 
+                    "CellGroupOpen"] =!= Closed, Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 
+                      0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+                    PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+                  Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                      Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                     ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]], 
+                ImageSizeCache -> {13.600000000000001, {-0.16630120645742785, 13.76630120645743}}]]], 
+             Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Details and Options"}], "NotesFrameText"]]]], "NotesSection", 
+       ShowGroupOpener -> "Thumbnail", WholeCellGroupOpener -> True, CellGroupingRules -> {"SectionGrouping", 50}, 
+       CacheGraphics -> False, CellID -> 3], Cell[TextData[{Cell[BoxData[StyleBox["word", "TI"]], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], " is a string of the letters ", Cell[BoxData[StyleBox["d", "TI"]], 
+          "InlineFormula", FontFamily -> "Source Sans Pro"], " (direct join) and ", Cell[BoxData[StyleBox["t", "TI"]], 
+          "InlineFormula", FontFamily -> "Source Sans Pro"], " (twist)."}], "Notes", CellID -> 4], 
+      Cell[TextData[{Cell[BoxData[StyleBox["k", "TI"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " is a positive integer. The word is then used k times."}], "Notes", CellID -> 5], 
+      Cell[TextData[{"A ", Cell[BoxData[TemplateBox[{Cell[TextData["Graph"]], "paclet:ref/Graph"}, "RefLink", 
+            BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], " with the vertices 1, \
+2, 3 and so on. A vertex is an event, an edge is a setting of two events that exclude each other."}], "Notes", 
+       CellID -> 6], Cell["A ring of n pentagons has n letters, 3 n events and 4 n settings.", "Notes", CellID -> 7], 
+      Cell["An open chain of m letters has m + 1 pentagons, 3 m + 5 events and 4 m + 5 settings. The empty string gives \
+one pentagon.", "Notes", CellID -> 8], Cell[TextData[{"The result is an ordinary ", 
+         Cell[BoxData[TemplateBox[{Cell[TextData["Graph"]], "paclet:ref/Graph"}, "RefLink", 
+            BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], ", so every graph \
+function of the Wolfram Language works with it. This function adds the rule that turns a word of joins into edges."}], 
+       "Notes", CellID -> 9], Cell["The function has the following options:", "Notes", CellID -> 10], 
+      Cell[BoxData[GridBox[{{Cell["      ", "TableRowIcon"], "\"Closed\"", "True", 
+           Cell["True joins the last pentagon to the first. False leaves the chain open", "TableText"]}}]], 
+       "3ColumnTableMod", GridBoxOptions -> {GridBoxBackground -> {"Columns" -> {{None}}, "Rows" -> {{None}}}, 
+         GridBoxDividers -> {"Rows" -> {{True, True}}}}, CellID -> 11], 
+      Cell["The graph is exact. It does not say how to build a device for it.", "Notes", CellID -> 12], 
+      Cell["A ring needs at least three pentagons.", "Notes", CellID -> 13], 
+      Cell["An open chain of two or three pentagons is the same graph for every word.", "Notes", CellID -> 14]}, 
+     Closed]], Cell["", "PageDelimiter"], 
+   Cell[CellGroupData[
+     {Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[MatchQ[CurrentValue[EvaluationNotebook[], {TaggingRules, 
+                 "Openers", "PrimaryExamplesSection"}, Open], True | Open], Style[Graphics[{Thickness[0.18], 
+                 RGBColor[0.8509803921568627, 0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, 
+                AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+              Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                  Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                 ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]], 
+            ImageSizeCache -> {13.600000000000001, {4.253698793542572, 9.34630120645743}}]]], 
+         Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Examples", "\[NonBreakingSpace]\[NonBreakingSpace]", 
+         Cell["(2)", "ExampleCount"]}], "PrimaryExamplesSection", WholeCellGroupOpener -> True, CacheGraphics -> False, 
+       CellID -> 15], Cell[BoxData[RowBox[{"Needs", "[", "\"HubertKolcz`BlackBoxPhysics`\"", "]"}]], "Input", 
+       "ExampleInitialization", CellLabel -> "In[1]:=", CellID -> 16], 
+      Cell[CellGroupData[{Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[CurrentValue[EvaluationCell[], 
+                   "CellGroupOpen"] =!= Closed, Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 
+                     0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+                   PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+                 Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                     Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                    ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]]]]], 
+            Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Basic Examples", "\[NonBreakingSpace]\[NonBreakingSpace]", 
+            Cell["(1)", "ExampleCount"]}], "ExampleSection", "ExampleSection", WholeCellGroupOpener -> True, 
+          CacheGraphics -> False, CellID -> 17], Cell["A ring of nine pentagons, joined by ddt three times:", 
+          "ExampleText", CellID -> 18], Cell[CellGroupData[{Cell[BoxData[RowBox[{"g", " ", "=", " ", 
+                RowBox[{"PentagonRingGraph", "[", RowBox[{"\"ddt\"", ",", " ", "3"}], "]"}]}]], "Input", 
+             CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", CellID -> 19], 
+            Cell[BoxData[GraphicsBox[NamespaceBox["NetworkGraphics", DynamicModuleBox[{Typeset`graph = 
+                   HoldComplete[Graph[{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 
+                      23, 24, 25, 26, 27}, {UndirectedEdge[1, 2], UndirectedEdge[1, 4], UndirectedEdge[1, 27], 
+                      UndirectedEdge[2, 3], UndirectedEdge[2, 25], UndirectedEdge[3, 5], UndirectedEdge[4, 5], 
+                      UndirectedEdge[4, 7], UndirectedEdge[5, 6], UndirectedEdge[6, 8], UndirectedEdge[7, 8], 
+                      UndirectedEdge[7, 11], UndirectedEdge[8, 9], UndirectedEdge[9, 10], UndirectedEdge[10, 11], 
+                      UndirectedEdge[10, 13], UndirectedEdge[11, 12], UndirectedEdge[12, 14], UndirectedEdge[13, 14], 
+                      UndirectedEdge[13, 16], UndirectedEdge[14, 15], UndirectedEdge[15, 17], UndirectedEdge[16, 17], 
+                      UndirectedEdge[16, 20], UndirectedEdge[17, 18], UndirectedEdge[18, 19], UndirectedEdge[19, 20], 
+                      UndirectedEdge[19, 22], UndirectedEdge[20, 21], UndirectedEdge[21, 23], UndirectedEdge[22, 23], 
+                      UndirectedEdge[22, 25], UndirectedEdge[23, 24], UndirectedEdge[24, 26], UndirectedEdge[25, 26], 
+                      UndirectedEdge[26, 27]}]]}, TagBox[GraphicsGroupBox[GraphicsComplexBox[CompressedData["\n1:eJwBwQ\
+E+/iFib1JlAgAAABsAAAACAAAAeIvAnCbz2j9+I95DVpsBQDjHiBLr\nvdY/01pwUqiIBUDg4xFxaF3FP3QQlJJewvk/fRDIpmk88j8Egfx18XbzP/BS\nA\
+AQS0uM/7KkQ8YiD5z91LLpm3T70PwDGnOQEPpY/Nu7NTz8iAkAYaf8ryI/m\nPyIpn+rl5gFAAAAAAAAAAADi/E7x9qAJQEClyBE7Ts4/LHIU/gcTD0BrMT\
+3W\nYK/xP2LVD6Wa2QtAXizUJ61E6j8/6lDdsxcSQPsKXcuUDvM/cgSmu6+AEUAF\nK5+IL78BQB4EqiUMOBRAnP9FHzE5AEBEkhgRv1wVQE5q/94tpAdAE\
+zr9gwr6\nEEB5+W7lwpILQDL1e12ecxNAuAKLZvNRDkBEkLUGmqoQQFKCHp1T8xFAFSbM\nweKgCEBuHyJgypQSQHWuZZUePwxAlbbc+T29EUAhyAAgIYgF\
+QI923xmPoBRA\nm9x78jjz/T8D26g94BESQPgrls1yQ/s/M5GBXX7RFECqmppJ+TzoP6st4j4c\nCBRAgg5KlGqY6z+HeF9M+FoOQEBPRY8bC9E/yPd8Xny\
+yEEAAAAAAAAAAALgU\nz6C+yglAhMC5Iw==\n       "], {{Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+                      ArrowBox[{{1, 2}, {1, 4}, {1, 27}, {2, 3}, {2, 25}, {3, 5}, {4, 5}, {4, 7}, {5, 6}, {6, 8}, 
+                        {7, 8}, {7, 11}, {8, 9}, {9, 10}, {10, 11}, {10, 13}, {11, 12}, {12, 14}, {13, 14}, {13, 16}, 
+                        {14, 15}, {15, 17}, {16, 17}, {16, 20}, {17, 18}, {18, 19}, {19, 20}, {19, 22}, {20, 21}, 
+                        {21, 23}, {22, 23}, {22, 25}, {23, 24}, {24, 26}, {25, 26}, {26, 27}}, 0.04496114214826047]}, 
+                     {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], DiskBox[1, 0.04496114214826047], 
+                      DiskBox[2, 0.04496114214826047], DiskBox[3, 0.04496114214826047], DiskBox[4, 
+                       0.04496114214826047], DiskBox[5, 0.04496114214826047], DiskBox[6, 0.04496114214826047], 
+                      DiskBox[7, 0.04496114214826047], DiskBox[8, 0.04496114214826047], DiskBox[9, 
+                       0.04496114214826047], DiskBox[10, 0.04496114214826047], DiskBox[11, 0.04496114214826047], 
+                      DiskBox[12, 0.04496114214826047], DiskBox[13, 0.04496114214826047], DiskBox[14, 
+                       0.04496114214826047], DiskBox[15, 0.04496114214826047], DiskBox[16, 0.04496114214826047], 
+                      DiskBox[17, 0.04496114214826047], DiskBox[18, 0.04496114214826047], DiskBox[19, 
+                       0.04496114214826047], DiskBox[20, 0.04496114214826047], DiskBox[21, 0.04496114214826047], 
+                      DiskBox[22, 0.04496114214826047], DiskBox[23, 0.04496114214826047], DiskBox[24, 
+                       0.04496114214826047], DiskBox[25, 0.04496114214826047], DiskBox[26, 0.04496114214826047], 
+                      DiskBox[27, 0.04496114214826047]}}]], MouseAppearanceTag["NetworkGraphics"]], 
+                 AllowKernelInitialization -> False]], DefaultBaseStyle -> "NetworkGraphics", FormatType -> 
+                TraditionalForm, FrameTicks -> None]], "Output", CellLabel -> "Out[1]=", CellID -> 20]}, Open]], 
+         Cell[CellGroupData[{Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"VertexCount", "[", "g", "]"}], ",", " ", 
+                  RowBox[{"EdgeCount", "[", "g", "]"}]}], "}"}]], "Input", CellProlog :> 
+              Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[2]:=", CellID -> 21], 
+            Cell[BoxData[RowBox[{"{", RowBox[{"27", ",", "36"}], "}"}]], "Output", CellLabel -> "Out[2]=", 
+             CellID -> 22]}, Open]], Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["\t", "ExampleDelimiter"], 
+               $Line = 0; ]], "ExampleDelimiter", CellID -> 23], 
+            Cell["An open chain. One letter joins two pentagons along an edge:", "ExampleText", CellID -> 24], 
+            Cell[CellGroupData[{Cell[BoxData[RowBox[{RowBox[{RowBox[{"{", RowBox[{RowBox[{"VertexCount", "[", "#", 
+                           "]"}], ",", " ", RowBox[{"EdgeCount", "[", "#", "]"}]}], "}"}], " ", "&"}], "[", 
+                   RowBox[{"PentagonRingGraph", "[", RowBox[{"\"d\"", ",", " ", RowBox[{"\"Closed\"", " ", "->", " ", 
+                         "False"}]}], "]"}], "]"}]], "Input", CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], 
+                CellLabel -> "In[1]:=", CellID -> 25], Cell[BoxData[RowBox[{"{", RowBox[{"8", ",", "9"}], "}"}]], 
+                "Output", CellLabel -> "Out[1]=", CellID -> 26]}, Open]]}, Open]], 
+         Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["\t", "ExampleDelimiter"], $Line = 0; ]], 
+             "ExampleDelimiter", CellID -> 27], Cell["In an open chain a join between two inner pentagons matters. The \
+first and the last join do not, because the pentagon at an end is symmetric:", "ExampleText", CellID -> 28], 
+            Cell[BoxData[RowBox[{RowBox[{"open", " ", "=", " ", RowBox[{RowBox[{RowBox[{"PentagonRingGraph", "[", 
+                        RowBox[{"#", ",", " ", RowBox[{"\"Closed\"", " ", "->", " ", "False"}]}], "]"}], " ", "&"}], 
+                    " ", "/@", " ", RowBox[{"<|", RowBox[{RowBox[{"\"ddd\"", " ", "->", " ", "\"ddd\""}], ",", " ", 
+                        RowBox[{"\"dtd\"", " ", "->", " ", "\"dtd\""}], ",", " ", RowBox[{"\"tdt\"", " ", "->", " ", 
+                          "\"tdt\""}]}], "|>"}]}]}], ";"}]], "Input", CellProlog :> 
+              Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", CellID -> 29], 
+            Cell[CellGroupData[{Cell[BoxData[RowBox[{"{", RowBox[{RowBox[{"IsomorphicGraphQ", "[", RowBox[
+                        {RowBox[{"open", "[", "\"ddd\"", "]"}], ",", " ", RowBox[{"open", "[", "\"dtd\"", "]"}]}], 
+                       "]"}], ",", " ", RowBox[{"IsomorphicGraphQ", "[", RowBox[{RowBox[{"open", "[", "\"ddd\"", "]"}], 
+                         ",", " ", RowBox[{"open", "[", "\"tdt\"", "]"}]}], "]"}]}], "}"}]], "Input", 
+                CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[2]:=", CellID -> 30], Cell[
+                BoxData[RowBox[{"{", RowBox[{"False", ",", "True"}], "}"}]], "Output", CellLabel -> "Out[2]=", 
+                CellID -> 31]}, Open]]}, Open]]}, Open]], 
+      Cell[CellGroupData[{Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[CurrentValue[EvaluationCell[], 
+                   "CellGroupOpen"] =!= Closed, Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 
+                     0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+                   PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+                 Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                     Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                    ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]]]]], 
+            Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Possible Issues", "\[NonBreakingSpace]\[NonBreakingSpace]", 
+            Cell["(1)", "ExampleCount"]}], "ExampleSection", "ExampleSection", WholeCellGroupOpener -> True, 
+          CacheGraphics -> False, CellID -> 32], Cell["Two pentagons do not make a ring:", "ExampleText", 
+          CellID -> 33], Cell[CellGroupData[{Cell[BoxData[RowBox[{"PentagonRingGraph", "[", "\"dt\"", "]"}]], "Input", 
+             CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", CellID -> 34], 
+            Cell["PentagonRingGraph::short: A ring needs at least three pentagons.", "Message", "MSG", 
+             CellLabel -> "During evaluation of In[1]:=", CellID -> 35], Cell[BoxData["$Failed"], "Output", 
+             CellLabel -> "Out[1]=", CellID -> 36]}, Open]]}, Closed]]}, Open]], 
+   Cell[BoxData[GridBox[{{DynamicBox[FEPrivate`ImportImage[FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+           "RelatedFunction.png"]], ImageSizeCache -> {50., {26.472656144876964, 33.527343855123036}}], 
+        GridBox[{{StyleBox[RowBox[{"See", " ", "Also"}], "SeeAlsoSection"]}, 
+          {Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["GluedGraph"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/GluedGraph", "HubertKolcz Package Symbol"}, "PackageLink", 
+                 BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["ExclusivityBounds"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds", "HubertKolcz Package Symbol"}, 
+                 "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["GluingAdvantage"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/GluingAdvantage", "HubertKolcz Package Symbol"}, 
+                 "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["QutritRealization"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/QutritRealization", "HubertKolcz Package Symbol"}, 
+                 "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["Graph"]], "paclet:ref/Graph"}, 
+                 "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["CycleGraph"]], 
+                  "paclet:ref/CycleGraph"}, "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> 
+                "Source Sans Pro"], "\[NonBreakingSpace]", StyleBox[
+               "\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", "InlineSeparator"], " ", 
+              Cell[BoxData[TemplateBox[{Cell[TextData["IsomorphicGraphQ"]], "paclet:ref/IsomorphicGraphQ"}, "RefLink", 
+                 BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"]}], 
+            "SeeAlso"]}}]}}]], "SeeAlsoSection"], 
+   Cell[BoxData[GridBox[{{DynamicBox[FEPrivate`ImportImage[FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+           "RelatedGuide.png"]], ImageSizeCache -> {50., {26.472656144876964, 33.527343855123036}}], 
+        GridBox[{{StyleBox[RowBox[{"Related", " ", "Guides"}], "MoreAboutSection"]}, 
+          {RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[TemplateBox[{Cell[TextData["BlackBoxPhysics"]], 
+                 "paclet:HubertKolcz/BlackBoxPhysics/guide/BlackBoxPhysics"}, "RefLinkPlain", BaseStyle -> 
+                 {"MoreAbout"}]], "MoreAbout"]}]}}]}}]], "MoreAboutSection"], 
+   Cell[BoxData[GridBox[{{TemplateBox[{29}, "Spacer1"], 
+        GridBox[{{RowBox[{TemplateBox[{17}, "Spacer1"], StyleBox[RowBox[{"Related", " ", "Links"}], 
+              "RelatedLinksSection"]}]}, {Cell[TextData[Cell[BoxData[TemplateBox[
+                {Cell[TextData[Cell[TextData[{Cell[BoxData[DynamicBox[FEPrivate`ImportImage[FrontEnd`FileName[
+                           {"Documentation", "FooterIcons"}, "RelatedLinks-MathWorld.png"]]]]], Cell[BoxData[
+                        TemplateBox[{4}, "Spacer1"]]], "MathWorld: Cycle Graph"}]]]], 
+                 "https://mathworld.wolfram.com/CycleGraph.html"}, "WebLink", BaseStyle -> {"RelatedLinks"}]]]], 
+            "RelatedLinks"]}}]}}]], "RelatedLinksSection"], Cell[" ", "FooterCell"]}, Saveable -> False, 
+  ScreenStyleEnvironment -> "Working", WindowTitle -> "PentagonRingGraph", Visible -> True, 
+  TaggingRules -> {"ModificationHighlight" -> False, "ColorType" -> "", "LinkTrails" -> "", "ExampleCounter" -> 1, 
+    "Openers" -> {"PrimaryExamplesSection" -> Open, "ExampleSection" -> {"0" -> Open}, "AllOptsTable" -> Closed}, 
+    "NewStyles" -> True, "CitationPopupData" -> $Failed, "ShowCitation" -> False, "HasOptions" -> True, 
+    "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, "Metadata" -> {"history" -> {"0.5.0", "", "", ""}, 
+      "context" -> "HubertKolcz`BlackBoxPhysics`", "keywords" -> {"ring of pentagons", "chain of pentagons", 
+        "direct join", "twist", "ddt"}, "specialkeywords" -> {}, "tutorialcollectionlinks" -> {}, "index" -> True, 
+      "label" -> "BlackBoxPhysics Symbol", "language" -> "en", "paclet" -> "HubertKolcz/BlackBoxPhysics", 
+      "status" -> "None", "summary" -> "PentagonRingGraph[word] gives the exclusivity graph of a closed ring of \
+pentagons, in which letter i of word says how pentagon i is glued to the next one: d for a direct join, t for a twisted \
+join. PentagonRingGraph[word, k] gives the ring of word repeated k times. PentagonRingGraph[word, Closed -> False] \
+gives the open chain of StringLength[word] + 1 pentagons, where a direct join d keeps the free corner of the next \
+pentagon on the same side of the chain and a twisted join t puts it on the other side, and PentagonRingGraph[word, k, \
+Closed -> False] gives the chain of word repeated k times.", "synonyms" -> {}, "tabletags" -> {}, 
+      "title" -> "PentagonRingGraph", "titlemodifier" -> "", "metadescription" -> "", 
+      "windowtitle" -> "PentagonRingGraph", "type" -> "Symbol", 
+      "uri" -> "HubertKolcz/BlackBoxPhysics/ref/PentagonRingGraph"}}, 
+  StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "Reference.nb"]]

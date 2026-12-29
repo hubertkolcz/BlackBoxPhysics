@@ -1,0 +1,121 @@
+{
+	"Checks":[
+		{
+			"Name":"66 equations and 66 variables",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.68e-5,
+			"Kind":"construction"
+		},
+		{
+			"Name":"Exact primal-dual objective contact identity",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":2.0708e-3,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Exact rational input only with the full stated dimensions",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":5.743e-4,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Stated root-ball radius in the data equals 1\/10^30",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.17e-4,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Root residual budget",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.0594e-3,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Preconditioner norm budget",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":6.7771e-3,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Inverse residual budget",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":4.01545e-2,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Every defining polynomial has degree at most two",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":2.41e-5,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Quadratic bilinear budget",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":4.54924e-2,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Contraction and self-map scalar budgets",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":2.98e-4,
+			"Kind":"construction"
+		},
+		{
+			"Name":"Native symbolic telescoping",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":0.1441806,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Exact quantified epsilon-bound algebra",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":0.1030492,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Vanishing boundary term",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":6.9696e-3,
+			"Kind":"scalar-lemma"
+		}
+	],
+	"AllChecksPassed":true,
+	"Scope":"Native exact arithmetic and symbolic checks; universal analytic and inductive proof is separately documented.",
+	"ExpectedChecks":13,
+	"ManifestMatched":true,
+	"KindCounts":{
+		"construction":2,
+		"certificate":8,
+		"scalar-lemma":3
+	},
+	"ExpectedKindCounts":{
+		"construction":2,
+		"certificate":8,
+		"scalar-lemma":3
+	},
+	"Stage":"Root",
+	"Version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+	"SystemID":"Windows-x86-64",
+	"InputSHA256":{
+		"Checks\/Root.wl":"50a3d10a3972494044769a82958f03e9143756980f609878161ca6eb456463a0",
+		"Kernel\/DDTProof.wl":"f3de51ce0245027ab1868d2660149227116b3d6089652c6d0692c00fa02564b1",
+		"Kernel\/TransferSystem.wl":"e105ca35d9d256a21d22a2b12382414cc59772cf97b89c1e97d610fd3b7ee906",
+		"Data\/transfer-root.json":"e5a97b0de2e1e40d46b74611108b371aa62ee41ca0f505eb9c408fb1c563cf85"
+	},
+	"Seconds":0.7549924,
+	"Reused":false,
+	"CheckedAt":"2026-11-16T19:57:36Z"
+}

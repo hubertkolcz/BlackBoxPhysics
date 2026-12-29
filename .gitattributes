@@ -1,0 +1,8 @@
+# Text files use LF. Data files must keep their bytes.
+* text=auto eol=lf
+*.csv -text
+*.nb text eol=lf -diff
+*.pdf binary
+*.png binary
+# The rendered copies of the proof do not count as code on GitHub.
+Proof/DDTProof/Proof/*.html linguist-documentation

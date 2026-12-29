@@ -1,0 +1,7 @@
+# Python 3.12. The generate_global programs need only the standard library.
+# generate_root_numerics.py
+sympy==1.14.0
+# gencert_sparse.py, gencert_margin.py
+numpy==2.4.4
+scipy==1.17.1
+clarabel==0.11.1

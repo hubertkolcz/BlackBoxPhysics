@@ -1,0 +1,1467 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Join a Ring", "Title"],
+
+Cell["\<\
+You learn how a word of two letters joins pentagons to a ring, how to \
+calculate the limits of this ring, and why the word ddt is the one to \
+remember.\
+\>", "Text"],
+
+Cell["Everything here is calculated. No device was measured.", "Text"],
+
+Cell[CellGroupData[{
+
+Cell["Load the package", "Section"],
+
+Cell["\<\
+You need Wolfram Language 15.0 or later. Install the package first; the \
+README of the repository has the line for it. In a clone of the repository \
+you need no installation: the next input finds the package there.\
+\>", "Text"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"PacletFind", "[", "\"\<HubertKolcz/BlackBoxPhysics\>\"", "]"}], 
+     " ", "===", " ", 
+     RowBox[{"{", "}"}]}], ",", "\n", "  ", 
+    RowBox[{"PacletDirectoryLoad", "[", 
+     RowBox[{"FileNameJoin", "[", "\n", "    ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"ParentDirectory", "[", 
+         RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ",", 
+        " ", "\"\<BlackBoxPhysics\>\""}], "}"}], "]"}], "]"}]}], "]"}], 
+  ";"}], "\n", 
+ RowBox[{"Needs", "[", "\"\<HubertKolcz`BlackBoxPhysics`\>\"", 
+  "]"}]}], "Input",
+ CellLabel->"In[1]:="],
+
+Cell[TextData[{
+ "Four functions here come from the package: ",
+ Cell[BoxData[
+ "PentagonRingGraph"], "InlineCode"],
+ ", ",
+ Cell[BoxData[
+ "ExclusivityBounds"], "InlineCode"],
+ ", ",
+ Cell[BoxData[
+ "QutritRealization"], "InlineCode"],
+ " and ",
+ Cell[BoxData[
+ "GluingAdvantage"], "InlineCode"],
+ ". Drawing, counting, comparing and listing are plain Wolfram Language."
+}], "Text"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Two ways to join: direct or twist", "Section"],
+
+Cell[TextData[{
+ "Neighbouring pentagons share an edge. A word gives one letter for each \
+join: d for a direct join, t for a twist. With the package: ",
+ Cell[BoxData[
+ "PentagonRingGraph"], "InlineCode"],
+ " makes the graph of a word. The option ",
+ Cell[BoxData[
+  RowBox[{"\"\<Closed\>\"", " ", "->", " ", "False"}]], "InlineCode"],
+ " leaves the chain open."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"chain", " ", "=", " ", 
+   RowBox[{"PentagonRingGraph", "[", 
+    RowBox[{"\"\<ddd\>\"", ",", " ", 
+     RowBox[{"\"\<Closed\>\"", " ", "->", " ", "False"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"VertexCount", "[", "chain", "]"}], ",", " ", 
+   RowBox[{"EdgeCount", "[", "chain", "]"}]}], "}"}]}], "Input",
+ CellLabel->"In[3]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"14", ",", "17"}], "}"}]], "Output",
+ CellLabel->"Out[4]="]
+}, Open  ]],
+
+Cell[TextData[{
+ "Each pentagon has one free tip that no join uses. In pentagon n it is the \
+vertex 3 n. Plain Wolfram Language draws the graph: ",
+ Cell[BoxData[
+ "HighlightGraph"], "InlineCode"],
+ " marks the tips in red, and each tip has the number of its pentagon."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"draw", "[", 
+    RowBox[{"w_", ",", " ", "size_"}], "]"}], " ", ":=", " ", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"n", " ", "=", " ", 
+       RowBox[{"Range", "[", 
+        RowBox[{
+         RowBox[{"StringLength", "[", "w", "]"}], " ", "+", " ", "1"}], 
+        "]"}]}], "}"}], ",", "\n", "   ", 
+     RowBox[{"HighlightGraph", "[", 
+      RowBox[{
+       RowBox[{"PentagonRingGraph", "[", 
+        RowBox[{"w", ",", " ", 
+         RowBox[{"\"\<Closed\>\"", " ", "->", " ", "False"}]}], "]"}], ",", 
+       "\n", "    ", 
+       RowBox[{"3", " ", "n"}], ",", " ", 
+       RowBox[{"VertexLabels", " ", "->", " ", 
+        RowBox[{"Thread", "[", 
+         RowBox[{
+          RowBox[{"3", " ", "n"}], " ", "->", " ", "n"}], "]"}]}], ",", "\n", 
+       "    ", 
+       RowBox[{"PlotLabel", " ", "->", " ", "w"}], ",", " ", 
+       RowBox[{"ImageSize", " ", "->", " ", "size"}]}], "]"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"draw", "[", 
+    RowBox[{"\"\<ddd\>\"", ",", " ", "200"}], "]"}], ",", " ", 
+   RowBox[{"draw", "[", 
+    RowBox[{"\"\<dtd\>\"", ",", " ", "200"}], "]"}]}], "}"}]}], "Input",
+ CellLabel->"In[5]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   GraphicsBox[
+    NamespaceBox["NetworkGraphics",
+     DynamicModuleBox[{Typeset`graph = HoldComplete[
+       Graph[{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, {
+        Null, {{1, 2}, {1, 4}, {2, 3}, {3, 5}, {4, 5}, {4, 7}, {5, 6}, {6, 
+         8}, {7, 8}, {7, 10}, {8, 9}, {9, 11}, {10, 11}, {10, 13}, {11, 12}, {
+         12, 14}, {13, 14}}}, {
+        GraphHighlight -> {9, 3, 12, 6}, ImageSize -> 200, PlotLabel -> "ddd",
+          VertexLabels -> {6 -> 2, 3 -> 1, 9 -> 3, 12 -> 4}}]]}, 
+      TagBox[GraphicsGroupBox[{
+         {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+          ArrowBox[CompressedData["
+1:eJxTTMoPSmVmYGAQBGImKH62TkS9/baow4OF4gfd3vywf1b5SXqBvqSDXsWu
+HtepX+3R5Z8wrvgcf03QYcez+riTCz5hqC/ddK59iryEQ0WVwB3upCcY/LX3
+d9xhMRdx0H+64mxQx10M8wjJXxE5EPJOn9NBZEJW/pnwDxjq5Z609x/cLuDA
+AAXo/M4mxv7LupwOBzZf/F/44SCGeYTkBWbcWFyX9tc+jEPpngDQPejquZ4/
+XfXlNYMDQ0Bsm8cvLQz+7Otma/jufbZf5dB85nL/XQzzCMnrhLTlb1/yyv7V
+5yMuL4Dxga5+gybDjx3fLtifD609Pif1CQYfFg4uz9IL5Kd9xTAPXR4AtmAJ
+Ag==
+           "], 0.049982542980595734`]}, 
+         {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+          DiskBox[{5.4643827539800665`, 1.5576846640270716`}, 
+           0.049982542980595734], 
+          DiskBox[{6.296509205507823, 1.3489432809069615`}, 
+           0.049982542980595734], {
+           {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+            DiskBox[{6.030840036383428, 0.6369685457355692}, 
+             0.049982542980595734]}, 
+           InsetBox["1", 
+            Offset[{2, 2}, {6.080822579364024, 0.686951088716165}], 
+            ImageScaled[{0, 0}],
+            BaseStyle->"Graphics"]}, 
+          DiskBox[{4.459350402001721, 1.1642545405760938`}, 
+           0.049982542980595734], 
+          DiskBox[{5.053729485305593, 0.46144552310905146`}, 
+           0.049982542980595734], {
+           {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+            DiskBox[{4.179449312848218, 0.}, 0.049982542980595734]}, 
+           InsetBox["2", 
+            Offset[{2, 2}, {4.229431855828814, 0.049982542980595734}], 
+            ImageScaled[{0, 0}],
+            BaseStyle->"Graphics"]}, 
+          DiskBox[{3.148403799163683, 1.021435198993463}, 
+           0.049982542980595734], 
+          DiskBox[{3.1473761722884928`, 0.1401503085247935}, 
+           0.049982542980595734], {
+           {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+            DiskBox[{2.115212760106151, 0.00020582328141449668`}, 
+             0.049982542980595734]}, 
+           InsetBox["3", 
+            Offset[{2, 2}, {2.1651953030867466, 0.05018836626201023}], 
+            ImageScaled[{0, 0}],
+            BaseStyle->"Graphics"]}, 
+          DiskBox[{1.8375231170880433`, 1.1640785862987477`}, 
+           0.049982542980595734], 
+          DiskBox[{1.2417132117384202`, 0.4619035241312398}, 
+           0.049982542980595734], {
+           {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+            DiskBox[{0.2650587484246456, 0.6374038597374979}, 
+             0.049982542980595734]}, 
+           InsetBox["4", 
+            Offset[{2, 2}, {0.31504129140524134, 0.6873864027180936}], 
+            ImageScaled[{0, 0}],
+            BaseStyle->"Graphics"]}, 
+          DiskBox[{0.8326070001809334, 1.5578386961271868`}, 
+           0.049982542980595734], 
+          DiskBox[{0., 1.3491510763982584`}, 0.049982542980595734]}}],
+       MouseAppearanceTag["NetworkGraphics"]],
+      AllowKernelInitialization->False]],
+    DefaultBaseStyle->"NetworkGraphics",
+    FormatType->TraditionalForm,
+    FrameTicks->None,
+    ImageSize->200,
+    PlotLabel->FormBox["\"ddd\"", TraditionalForm]], ",", 
+   GraphicsBox[
+    NamespaceBox["NetworkGraphics",
+     DynamicModuleBox[{Typeset`graph = HoldComplete[
+       Graph[{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, {
+        Null, {{1, 2}, {1, 4}, {2, 3}, {3, 5}, {4, 5}, {4, 8}, {5, 6}, {6, 
+         7}, {7, 8}, {7, 10}, {8, 9}, {9, 11}, {10, 11}, {10, 13}, {11, 12}, {
+         12, 14}, {13, 14}}}, {
+        GraphHighlight -> {9, 3, 12, 6}, ImageSize -> 200, PlotLabel -> "dtd",
+          VertexLabels -> {6 -> 2, 3 -> 1, 9 -> 3, 12 -> 4}}]]}, 
+      TagBox[GraphicsGroupBox[{
+         {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+          ArrowBox[CompressedData["
+1:eJxTTMoPSmVmYGAQBGImKD6TZdk3dftz+741Sxsqtn+2Z4CC55ZHJgbwvrZH
+l6/g23KAvemPfarIm1yx0A8Y6gsOSX6R8rprL3Nb1e1b9hkM/nrN6vo5qd/t
+d9iHnujadAbDPELyupFuNmqOHA6LVry4d/QkpnqntNySi2+YHWDuQue/+7th
+k0UVj0P48902745cskfno5uPLi96do9ujJ2wQ3JYlNbVFVcw1Kcv6HVQzxRw
+WLX0orpUzVcMvslMq8fn2kQcHnZfXVP08iOGeYTkX8ycLP4mTdwhYomRtbzl
+Hgz1i1dltqb1SDioPfOMP/IWk/9ng+SH2XFSDvN6eq+Lb7uPYR66PAAFqf3Q
+
+           "], 0.05144089338865743]}, 
+         {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+          DiskBox[{0.7411601808374484, 1.2322926545410016`}, 
+           0.05144089338865743], 
+          DiskBox[{0., 0.8453753325464363}, 0.05144089338865743], {
+           {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+            DiskBox[{0.45764802778197744`, 0.22204473900975408`}, 
+             0.05144089338865743]}, 
+           InsetBox["1", 
+            Offset[{2, 2}, {0.5090889211706349, 0.2734856323984115}], 
+            ImageScaled[{0, 0}],
+            BaseStyle->"Graphics"]}, 
+          DiskBox[{1.7817456748461193`, 1.0207733434520148`}, 
+           0.05144089338865743], 
+          DiskBox[{1.4623074512224823`, 0.22419867307553232`}, 
+           0.05144089338865743], {
+           {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+            DiskBox[{2.49063387831555, 0.}, 0.05144089338865743]}, 
+           InsetBox["2", 
+            Offset[{2, 2}, {2.5420747717042076, 0.05144089338865743}], 
+            ImageScaled[{0, 0}],
+            BaseStyle->"Graphics"]}, 
+          DiskBox[{3.5596784553779264`, 0.2932696908097702}, 
+           0.05144089338865743], 
+          DiskBox[{3.031811209580289, 1.0492609698654083`}, 
+           0.05144089338865743], {
+           {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+            DiskBox[{4.102688797611427, 1.3427983813693154`}, 
+             0.05144089338865743]}, 
+           InsetBox["3", 
+            Offset[{2, 2}, {4.154129691000085, 1.3942392747579728}], 
+            ImageScaled[{0, 0}],
+            BaseStyle->"Graphics"]}, 
+          DiskBox[{4.810898508690362, 0.3228047288515425}, 
+           0.05144089338865743], 
+          DiskBox[{5.131648588611188, 1.1194941283545108`}, 
+           0.05144089338865743], {
+           {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+            DiskBox[{6.137109837126135, 1.1205486032689662`}, 
+             0.05144089338865743]}, 
+           InsetBox["4", 
+            Offset[{2, 2}, {6.188550730514793, 1.1719894966576236}], 
+            ImageScaled[{0, 0}],
+            BaseStyle->"Graphics"]}, 
+          DiskBox[{5.850509994872915, 0.11024661250361711`}, 
+           0.05144089338865743], 
+          DiskBox[{6.5923917308502915`, 0.4954890828141262}, 
+           0.05144089338865743]}}],
+       MouseAppearanceTag["NetworkGraphics"]],
+      AllowKernelInitialization->False]],
+    DefaultBaseStyle->"NetworkGraphics",
+    FormatType->TraditionalForm,
+    FrameTicks->None,
+    ImageSize->200,
+    PlotLabel->FormBox["\"dtd\"", TraditionalForm]]}], "}"}]], "Output",
+ CellLabel->"Out[6]="]
+}, Open  ]],
+
+Cell["\<\
+The two chains differ only in the middle join, between the pentagons 2 and 3. \
+After a direct join the next free tip stays on the same side of the chain. \
+After a twist it goes to the other side.\
+\>", "Text"],
+
+Cell["\<\
+This open chain has nine joins and therefore ten pentagons. Follow the \
+numbers: the red tips change sides after every t.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"draw", "[", 
+  RowBox[{"\"\<ddtddtddt\>\"", ",", " ", "470"}], "]"}]], "Input",
+ CellLabel->"In[7]:="],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+       20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32}, {
+      Null, {{1, 2}, {1, 4}, {2, 3}, {3, 5}, {4, 5}, {4, 7}, {5, 6}, {6, 8}, {
+       7, 8}, {7, 11}, {8, 9}, {9, 10}, {10, 11}, {10, 13}, {11, 12}, {12, 
+       14}, {13, 14}, {13, 16}, {14, 15}, {15, 17}, {16, 17}, {16, 20}, {17, 
+       18}, {18, 19}, {19, 20}, {19, 22}, {20, 21}, {21, 23}, {22, 23}, {22, 
+       25}, {23, 24}, {24, 26}, {25, 26}, {25, 29}, {26, 27}, {27, 28}, {28, 
+       29}, {28, 31}, {29, 30}, {30, 32}, {31, 32}}}, {
+      GraphHighlight -> {6, 21, 27, 30, 18, 9, 3, 15, 24, 12}, ImageSize -> 
+       470, PlotLabel -> "ddtddtddt", 
+       VertexLabels -> {
+        24 -> 8, 15 -> 5, 30 -> 10, 6 -> 2, 27 -> 9, 3 -> 1, 18 -> 6, 12 -> 4,
+          21 -> 7, 9 -> 3}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+        ArrowBox[CompressedData["
+1:eJxTTMoPSmVmYGDQBGImKDaYwvY1Kl/PYfJe+8fBhZ/s4wLtDRtv6ju8efbO
+0eb3e3t0+TOOW9dMnKHjEPE8oO39vLcY6o/IC0rF+Oo77H6zYfPJOfcw+K47
+5yqmLdB1qF+wR15J+xaGeYTk9XZYr+vX0nJ4bJRfWWr/GkO94pd/kQKcOg5H
+Mg76CjUdxuDr/b+Soaqm5fCjamFG6fpzGOYRkq/34DBrm67u0NH6j8HtHKb6
+GcYrjmuIajjsyTsfPd/wNAY/7Mm3jT4vVR1irnQtTlW6g8FHNx9d3mXz/B+i
+PMoOd6XUHyyouY+hXtY+sfzDbFWH7X/9nj9o/YjBv1xksO1ip7LD3l/TWozE
+PmKYR0heafOBpjgBBYc0vo0WUxjuYagPPl3eLNyj6MAlP9+JuecTBv9T2/7D
+f4XkHSa6u+xZW/IBwzxC8r8Zt7i1hUk5+C2Q57j5/TqGelc5r9TAS1IO/6NX
+79rrg8l/cbYhP2G1mMPFLy07z7e+wOCjm48uP61vr+ZaOUEHyZ//fxf9eoah
+fsLZq3V5bGIOOzI7ZAOu7sbg81wVPR11RNAhYNHrAOWW3RjmEZJn+Pco444c
+uwOn9VIF1zsvMNT3xRybpLOJ24EBCtD5PmWNGra1LA4WffOqVsgdxzCPkLxH
+wuoYVs9f9nKXLz4T8X6PoT5Dy5yHM/aXPUfle4tfn49h8AP+cGR8bn9nvy8p
+1+yH6CMMPrr56PIPFh81eetywH76vVr1benPMdWfeNCosfe5fUh4X5eI7lcM
+PiwcOLZzO2pu/IJhHro8ABNiXM8=
+         "], 0.08248902711952054]}, 
+       {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+        DiskBox[{15.217490822842677`, 1.1526678921617062`}, 
+         0.08248902711952054], 
+        DiskBox[{15.924813784579495`, 0.999418381477168}, 
+         0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{15.651093306150763`, 0.4783195738597887}, 
+           0.08248902711952054]}, 
+         InsetBox["1", 
+          Offset[{2, 2}, {15.733582333270283, 0.5608086009793092}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{14.297986409307576`, 0.9256513236389123}, 
+         0.08248902711952054], 
+        DiskBox[{14.813279200080283`, 0.40888264750766007`}, 
+         0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{14.017702877399701`, 0.1524069671311904}, 
+           0.08248902711952054]}, 
+         InsetBox["2", 
+          Offset[{2, 2}, {14.100191904519221, 0.23489599425071095}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{13.083127445974323`, 0.8514964458241504}, 
+         0.08248902711952054], 
+        DiskBox[{13.074504161835275`, 0.23972957238125736`}, 
+         0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{12.041326751024641`, 0.21245185835765834`}, 
+           0.08248902711952054]}, 
+         InsetBox["3", 
+          Offset[{2, 2}, {12.123815778144161, 0.2949408854771789}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{10.955663262737442`, 0.4395994278996278}, 
+         0.08248902711952054], 
+        DiskBox[{11.795945824156886`, 0.8689298648279626}, 
+         0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{10.804568987484851`, 1.0951851878634054`}, 
+           0.08248902711952054]}, 
+         InsetBox["4", 
+          Offset[{2, 2}, {10.88705801460437, 1.1776742149829258}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{9.523605126852665, 0.4919817151061759}, 0.08248902711952054],
+         DiskBox[{9.769178098119857, 1.0679192714011798`}, 
+         0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{8.773586376546211, 1.1591827967076278`}, 
+           0.08248902711952054]}, 
+         InsetBox["5", Offset[{2, 2}, {8.85607540366573, 1.2416718238271482}],
+           ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{8.03197105982105, 0.4687853387478981}, 0.08248902711952054], 
+        DiskBox[{7.768546160282982, 1.0284859995049127`}, 
+         0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{6.705388624810046, 1.0187356273434032`}, 
+           0.08248902711952054]}, 
+         InsetBox["6", 
+          Offset[{2, 2}, {6.787877651929566, 1.1012246544629236}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{5.667360059963791, 0.7663344024109852}, 0.08248902711952054],
+         DiskBox[{6.584496597992707, 0.37450242799105105`}, 
+         0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{5.5062808816905005`, 0.10872364731805007`}, 
+           0.08248902711952054]}, 
+         InsetBox["7", 
+          Offset[{2, 2}, {5.588769908810021, 0.19121267443757062}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{4.27995743960823, 0.7180724069474166}, 0.08248902711952054], 
+        DiskBox[{4.441752598960431, 0.10748501515957654`}, 
+         0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{3.4619990793976916`, 0.}, 0.08248902711952054]}, 
+         InsetBox["8", 
+          Offset[{2, 2}, {3.5444881065172122, 0.08248902711952054}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{2.890068835665943, 0.7768884313207717}, 0.08248902711952054],
+         DiskBox[{2.5611518063076684`, 0.18062311160348243`}, 
+         0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{1.647713706700097, 0.17932060031939323`}, 
+           0.08248902711952054]}, 
+         InsetBox["9", 
+          Offset[{2, 2}, {1.7302027338196175, 0.2618096274389138}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{0.9540955573974177, 0.5651818335564582}, 
+         0.08248902711952054], 
+        DiskBox[{1.64282737921714, 0.9779152401157238}, 0.08248902711952054], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{0.7418406044655601, 1.3235059177727253`}, 
+           0.08248902711952054]}, 
+         InsetBox["10", 
+          Offset[{2, 2}, {0.8243296315850807, 1.4059949448922457}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{0.1271034724880158, 0.7314101001092749}, 
+         0.08248902711952054], 
+        DiskBox[{0., 1.2932522335863172`}, 0.08248902711952054]}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->470,
+  PlotLabel->FormBox["\"ddtddtddt\"", TraditionalForm]]], "Output",
+ CellLabel->"Out[7]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Close the chain to a ring", "Section"],
+
+Cell["\<\
+In a ring the last join leads back to the first pentagon. With the package: \
+repeat the word ddt three times and you get a ring of nine pentagons.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"ring", " ", "=", " ", 
+   RowBox[{"PentagonRingGraph", "[", 
+    RowBox[{"\"\<ddt\>\"", ",", " ", "3"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"Graph", "[", 
+  RowBox[{"ring", ",", " ", 
+   RowBox[{"ImageSize", " ", "->", " ", "300"}]}], "]"}]}], "Input",
+ CellLabel->"In[8]:="],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+       20, 21, 22, 23, 24, 25, 26, 27}, {
+      Null, {{1, 2}, {1, 4}, {1, 27}, {2, 3}, {2, 25}, {3, 5}, {4, 5}, {4, 
+       7}, {5, 6}, {6, 8}, {7, 8}, {7, 11}, {8, 9}, {9, 10}, {10, 11}, {10, 
+       13}, {11, 12}, {12, 14}, {13, 14}, {13, 16}, {14, 15}, {15, 17}, {16, 
+       17}, {16, 20}, {17, 18}, {18, 19}, {19, 20}, {19, 22}, {20, 21}, {21, 
+       23}, {22, 23}, {22, 25}, {23, 24}, {24, 26}, {25, 26}, {26, 27}}}, {
+      GraphLayout -> {"Dimension" -> 2}, ImageSize -> 300}]]}, 
+    TagBox[GraphicsGroupBox[GraphicsComplexBox[CompressedData["
+1:eJwBwQE+/iFib1JlAgAAABsAAAACAAAAeIvAnCbz2j9+I95DVpsBQDjHiBLr
+vdY/01pwUqiIBUDg4xFxaF3FP3QQlJJewvk/fRDIpmk88j8Egfx18XbzP/BS
+AAQS0uM/7KkQ8YiD5z91LLpm3T70PwDGnOQEPpY/Nu7NTz8iAkAYaf8ryI/m
+PyIpn+rl5gFAAAAAAAAAAADi/E7x9qAJQEClyBE7Ts4/LHIU/gcTD0BrMT3W
+YK/xP2LVD6Wa2QtAXizUJ61E6j8/6lDdsxcSQPsKXcuUDvM/cgSmu6+AEUAF
+K5+IL78BQB4EqiUMOBRAnP9FHzE5AEBEkhgRv1wVQE5q/94tpAdAEzr9gwr6
+EEB5+W7lwpILQDL1e12ecxNAuAKLZvNRDkBEkLUGmqoQQFKCHp1T8xFAFSbM
+weKgCEBuHyJgypQSQHWuZZUePwxAlbbc+T29EUAhyAAgIYgFQI923xmPoBRA
+m9x78jjz/T8D26g94BESQPgrls1yQ/s/M5GBXX7RFECqmppJ+TzoP6st4j4c
+CBRAgg5KlGqY6z+HeF9M+FoOQEBPRY8bC9E/yPd8XnyyEEAAAAAAAAAAALgU
+z6C+yglAhMC5Iw==
+       "], {
+        {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+         ArrowBox[{{1, 2}, {1, 4}, {1, 27}, {2, 3}, {2, 25}, {3, 5}, {4, 5}, {
+          4, 7}, {5, 6}, {6, 8}, {7, 8}, {7, 11}, {8, 9}, {9, 10}, {10, 11}, {
+          10, 13}, {11, 12}, {12, 14}, {13, 14}, {13, 16}, {14, 15}, {15, 
+          17}, {16, 17}, {16, 20}, {17, 18}, {18, 19}, {19, 20}, {19, 22}, {
+          20, 21}, {21, 23}, {22, 23}, {22, 25}, {23, 24}, {24, 26}, {25, 
+          26}, {26, 27}}, 0.04496114214826047]}, 
+        {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+         DiskBox[1, 0.04496114214826047], DiskBox[2, 0.04496114214826047], 
+         DiskBox[3, 0.04496114214826047], DiskBox[4, 0.04496114214826047], 
+         DiskBox[5, 0.04496114214826047], DiskBox[6, 0.04496114214826047], 
+         DiskBox[7, 0.04496114214826047], DiskBox[8, 0.04496114214826047], 
+         DiskBox[9, 0.04496114214826047], DiskBox[10, 0.04496114214826047], 
+         DiskBox[11, 0.04496114214826047], DiskBox[12, 0.04496114214826047], 
+         DiskBox[13, 0.04496114214826047], DiskBox[14, 0.04496114214826047], 
+         DiskBox[15, 0.04496114214826047], DiskBox[16, 0.04496114214826047], 
+         DiskBox[17, 0.04496114214826047], DiskBox[18, 0.04496114214826047], 
+         DiskBox[19, 0.04496114214826047], DiskBox[20, 0.04496114214826047], 
+         DiskBox[21, 0.04496114214826047], DiskBox[22, 0.04496114214826047], 
+         DiskBox[23, 0.04496114214826047], DiskBox[24, 0.04496114214826047], 
+         DiskBox[25, 0.04496114214826047], DiskBox[26, 0.04496114214826047], 
+         DiskBox[27, 0.04496114214826047]}}]],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->300]], "Output",
+ CellLabel->"Out[9]="]
+}, Open  ]],
+
+Cell["\<\
+A vertex is an event: one yes-or-no question gets \"yes\". An edge is a \
+setting: two questions that are asked together and never both get \"yes\". \
+This ring has 27 events and 36 settings.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"VertexCount", "[", "ring", "]"}], ",", " ", 
+   RowBox[{"EdgeCount", "[", "ring", "]"}]}], "}"}]], "Input",
+ CellLabel->"In[10]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"27", ",", "36"}], "}"}]], "Output",
+ CellLabel->"Out[10]="]
+}, Open  ]],
+
+Cell["Watch the open chain grow, one join in each row.", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"grow", "[", "w_", "]"}], " ", ":=", " ", 
+   RowBox[{"With", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"g", " ", "=", " ", 
+       RowBox[{"PentagonRingGraph", "[", 
+        RowBox[{"w", ",", " ", 
+         RowBox[{"\"\<Closed\>\"", " ", "->", " ", "False"}]}], "]"}]}], 
+      "}"}], ",", "\n", "   ", 
+     RowBox[{"{", 
+      RowBox[{"w", ",", " ", 
+       RowBox[{
+        RowBox[{"StringLength", "[", "w", "]"}], " ", "+", " ", "1"}], ",", 
+       " ", 
+       RowBox[{"VertexCount", "[", "g", "]"}], ",", " ", 
+       RowBox[{"EdgeCount", "[", "g", "]"}]}], "}"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"steps", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"grow", "[", 
+      RowBox[{"StringTake", "[", 
+       RowBox[{"\"\<ddtddtddt\>\"", ",", " ", "n"}], "]"}], "]"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"n", ",", " ", "8"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"TableForm", "[", 
+  RowBox[{"steps", ",", " ", 
+   RowBox[{"TableHeadings", " ", "->", "\n", "   ", 
+    RowBox[{"{", 
+     RowBox[{"None", ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<word\>\"", ",", " ", "\"\<pentagons\>\"", ",", 
+        " ", "\"\<events\>\"", ",", " ", "\"\<edges\>\""}], "}"}]}], 
+     "}"}]}]}], "]"}]}], "Input",
+ CellLabel->"In[11]:="],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      TagBox["\<\"word\"\>",
+       HoldForm], 
+      TagBox["\<\"pentagons\"\>",
+       HoldForm], 
+      TagBox["\<\"events\"\>",
+       HoldForm], 
+      TagBox["\<\"edges\"\>",
+       HoldForm]},
+     {"\<\"d\"\>", "2", "8", "9"},
+     {"\<\"dd\"\>", "3", "11", "13"},
+     {"\<\"ddt\"\>", "4", "14", "17"},
+     {"\<\"ddtd\"\>", "5", "17", "21"},
+     {"\<\"ddtdd\"\>", "6", "20", "25"},
+     {"\<\"ddtddt\"\>", "7", "23", "29"},
+     {"\<\"ddtddtd\"\>", "8", "26", "33"},
+     {"\<\"ddtddtdd\"\>", "9", "29", "37"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {{False}}, "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {None, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {
+     None, {"word", "pentagons", "events", "edges"}}]]]], "Output",
+ CellLabel->
+  "Out[13]//TableForm="]
+}, Open  ]],
+
+Cell["\<\
+The last row is a chain of nine pentagons. The ninth join closes it: the edge \
+at its end becomes the edge at its start. So 29 events become 27, and 37 \
+edges become 36.\
+\>", "Text"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["The limits and the gap", "Section"],
+
+Cell[TextData[{
+ "Add the chances of all events. \"Classical\" is the largest sum for a fixed \
+list of answers. \"Quantum\" is the largest sum in quantum theory, a \
+numerical value. Their difference is the gap. With the package: ",
+ Cell[BoxData[
+ "ExclusivityBounds"], "InlineCode"],
+ " gives the limits."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"bounds", " ", "=", " ", 
+  RowBox[{"ExclusivityBounds", "[", "ring", "]"}]}]], "Input",
+ CellLabel->"In[14]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"Classical\"\>", "\[Rule]", "12"}], ",", 
+   RowBox[{"\<\"Quantum\"\>", "\[Rule]", "12.627522242628551`"}], ",", 
+   RowBox[{"\<\"Exclusivity\"\>", "\[Rule]", 
+    FractionBox["27", "2"]}]}], "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[14]="]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"bounds", "[", "\"\<Quantum\>\"", "]"}], " ", "-", " ", 
+  RowBox[{"bounds", "[", "\"\<Classical\>\"", "]"}]}]], "Input",
+ CellLabel->"In[15]:="],
+
+Cell[BoxData["0.6275222426285509`"], "Output",
+ CellLabel->"Out[15]="]
+}, Open  ]],
+
+Cell[TextData[{
+ "One photon on three paths is enough to reach the quantum limit of this \
+ring. With the package: ",
+ Cell[BoxData[
+ "QutritRealization"], "InlineCode"],
+ " finds a state and one direction for each of the 27 events."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"light", " ", "=", " ", 
+   RowBox[{"QutritRealization", "[", "ring", "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"Length", "[", 
+    RowBox[{"light", "[", "\"\<Directions\>\"", "]"}], "]"}], ",", " ", 
+   RowBox[{"Total", "[", 
+    RowBox[{"light", "[", "\"\<Probabilities\>\"", "]"}], "]"}]}], 
+  "}"}]}], "Input",
+ CellLabel->"In[16]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"27", ",", "12.62752237462628`"}], "}"}]], "Output",
+ CellLabel->"Out[17]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Three rings of nine", "Section"],
+
+Cell[TextData[{
+ "Compare nine direct joins, nine twists and three times ddt. Each ring has \
+36 settings. ",
+ Cell[BoxData[
+ "ExclusivityBounds"], "InlineCode"],
+ " also takes the word of a ring. The table around it is plain Wolfram \
+Language."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"row", "[", "w_", "]"}], " ", ":=", " ", 
+   RowBox[{"With", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"b", " ", "=", " ", 
+       RowBox[{"ExclusivityBounds", "[", "w", "]"}]}], "}"}], ",", "\n", 
+     "   ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"b", "[", "\"\<Classical\>\"", "]"}], ",", " ", 
+       RowBox[{"b", "[", "\"\<Quantum\>\"", "]"}], ",", "\n", "    ", 
+       RowBox[{
+        RowBox[{"b", "[", "\"\<Quantum\>\"", "]"}], " ", "-", " ", 
+        RowBox[{"b", "[", "\"\<Classical\>\"", "]"}]}]}], "}"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"compare", "[", "words_", "]"}], " ", ":=", " ", 
+   RowBox[{"TableForm", "[", 
+    RowBox[{
+     RowBox[{"row", " ", "/@", " ", "words"}], ",", " ", 
+     RowBox[{"TableHeadings", " ", "->", "\n", "    ", 
+      RowBox[{"{", 
+       RowBox[{"words", ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"\"\<list limit\>\"", ",", " ", "\"\<quantum limit\>\"", ",",
+           " ", "\"\<gap\>\""}], "}"}]}], "}"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"compare", "[", 
+  RowBox[{"{", 
+   RowBox[{"\"\<ddddddddd\>\"", ",", " ", "\"\<ttttttttt\>\"", ",", 
+    " ", "\"\<ddtddtddt\>\""}], "}"}], "]"}]}], "Input",
+ CellLabel->"In[18]:="],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      StyleBox["\[Null]",
+       ShowStringCharacters->False], 
+      TagBox["\<\"list limit\"\>",
+       HoldForm], 
+      TagBox["\<\"quantum limit\"\>",
+       HoldForm], 
+      TagBox["\<\"gap\"\>",
+       HoldForm]},
+     {
+      TagBox["\<\"ddddddddd\"\>",
+       HoldForm], "13", "13.360089532925068`", "0.36008953292506796`"},
+     {
+      TagBox["\<\"ttttttttt\"\>",
+       HoldForm], "12", "12.309728683435601`", "0.3097286834356012`"},
+     {
+      TagBox["\<\"ddtddtddt\"\>",
+       HoldForm], "12", "12.627522242628551`", "0.6275222426285509`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {False, True, {False}, False}, 
+      "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {OutputFormsDump`HeadedRows, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {{"ddddddddd", "ttttttttt", "ddtddtddt"}, {
+      "list limit", "quantum limit", "gap"}}]]]], "Output",
+ CellLabel->
+  "Out[20]//TableForm="]
+}, Open  ]],
+
+Cell["\<\
+Of these three rings, ddt gives the largest gap. It is not the best ring of \
+nine: another order has a larger gap.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"compare", "[", 
+  RowBox[{"{", 
+   RowBox[{"\"\<ddtddtddt\>\"", ",", " ", "\"\<ddddttttt\>\""}], "}"}], 
+  "]"}]], "Input",
+ CellLabel->"In[21]:="],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      StyleBox["\[Null]",
+       ShowStringCharacters->False], 
+      TagBox["\<\"list limit\"\>",
+       HoldForm], 
+      TagBox["\<\"quantum limit\"\>",
+       HoldForm], 
+      TagBox["\<\"gap\"\>",
+       HoldForm]},
+     {
+      TagBox["\<\"ddtddtddt\"\>",
+       HoldForm], "12", "12.627522242628551`", "0.6275222426285509`"},
+     {
+      TagBox["\<\"ddddttttt\"\>",
+       HoldForm], "12", "12.669727691993373`", "0.6697276919933728`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {False, True, {False}, False}, 
+      "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {OutputFormsDump`HeadedRows, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {{"ddtddtddt", "ddddttttt"}, {
+      "list limit", "quantum limit", "gap"}}]]]], "Output",
+ CellLabel->
+  "Out[21]//TableForm="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Long rings: the gap per pentagon", "Section"],
+
+Cell[TextData[{
+ "With the package: ",
+ Cell[BoxData[
+ "GluingAdvantage"], "InlineCode"],
+ " calculates the limits per pentagon when a word is repeated in longer and \
+longer rings. \"Advantage\" is the gap per pentagon. With noise mixed in, the \
+share of clean light must be above \"VisibilityThreshold\" to show the gap. \
+The quantum values are numerical."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"GluingAdvantage", "[", "\"\<ddt\>\"", "]"}]], "Input",
+ CellLabel->"In[22]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"Classical\"\>", "\[Rule]", 
+    FractionBox["4", "3"]}], ",", 
+   RowBox[{"\<\"Quantum\"\>", "\[Rule]", "1.4032308570697265`"}], ",", 
+   RowBox[{"\<\"Advantage\"\>", "\[Rule]", "0.06989752373639324`"}], ",", 
+   RowBox[{"\<\"VisibilityThreshold\"\>", "\[Rule]", "0.8266563123558113`"}], 
+   ",", 
+   RowBox[{"\<\"EfficiencyThreshold\"\>", "\[Rule]", 
+    "0.9501881508775002`"}]}], "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[22]="]
+}, Open  ]],
+
+Cell[TextData[{
+ Cell[BoxData[
+ "AssociationMap"], "InlineCode"],
+ " is plain Wolfram Language. It makes a table of the gap for several words."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"gap", "[", "w_", "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{"GluingAdvantage", "[", "w", "]"}], "[", "\"\<Advantage\>\"", 
+    "]"}]}], ";"}], "\n", 
+ RowBox[{"AssociationMap", "[", 
+  RowBox[{"gap", ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"\"\<d\>\"", ",", " ", "\"\<t\>\"", ",", " ", "\"\<dt\>\"", ",", 
+     " ", "\"\<ddt\>\""}], "}"}]}], "]"}]}], "Input",
+ CellLabel->"In[23]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"d\"\>", "\[Rule]", "0"}], ",", 
+   RowBox[{"\<\"t\"\>", "\[Rule]", "0.04338441041485974`"}], ",", 
+   RowBox[{"\<\"dt\"\>", "\[Rule]", "0"}], ",", 
+   RowBox[{"\<\"ddt\"\>", "\[Rule]", "0.06989752373639324`"}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[24]="]
+}, Open  ]],
+
+Cell["\<\
+A second argument gives a ring of finite length. The points are rings of 3, \
+6, 9 and 12 pentagons with the word ddt. The dashed line is the limit of long \
+rings.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"points", " ", "=", " ", 
+  RowBox[{"Table", "[", "\n", "  ", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"3", " ", "k"}], ",", " ", 
+      RowBox[{
+       RowBox[{"GluingAdvantage", "[", 
+        RowBox[{"\"\<ddt\>\"", ",", " ", "k"}], "]"}], 
+       "[", "\"\<Advantage\>\"", "]"}]}], "}"}], ",", " ", 
+    RowBox[{"{", 
+     RowBox[{"k", ",", " ", "4"}], "}"}]}], "]"}]}]], "Input",
+ CellLabel->"In[25]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"3", ",", "0.032257100206370515`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"6", ",", "0.05784035753180006`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"9", ",", "0.06972469362539457`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"12", ",", "0.06694936269734542`"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[25]="]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"long", " ", "=", " ", 
+   RowBox[{"gap", "[", "\"\<ddt\>\"", "]"}]}], ";"}], "\n", 
+ RowBox[{"ListPlot", "[", 
+  RowBox[{"points", ",", " ", 
+   RowBox[{"PlotStyle", " ", "->", " ", 
+    RowBox[{"PointSize", "[", "0.02", "]"}]}], ",", "\n", "  ", 
+   RowBox[{"PlotRange", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "13"}], "}"}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "0.1"}], "}"}]}], "}"}]}], ",", " ", 
+   RowBox[{"ImageSize", " ", "->", " ", "340"}], ",", "\n", "  ", 
+   RowBox[{"AxesLabel", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<pentagons\>\"", ",", " ", "\"\<gap per pentagon\>\""}], 
+     "}"}]}], ",", "\n", "  ", 
+   RowBox[{"Epilog", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"Dashed", ",", " ", 
+      RowBox[{"Line", "[", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"0", ",", " ", "long"}], "}"}], ",", " ", 
+         RowBox[{"{", 
+          RowBox[{"13", ",", " ", "long"}], "}"}]}], "}"}], "]"}]}], 
+     "}"}]}]}], "]"}]}], "Input",
+ CellLabel->"In[26]:="],
+
+Cell[BoxData[
+ GraphicsBox[{{}, 
+   InterpretationBox[{
+     TagBox[
+      TagBox[
+       {RGBColor[0.24, 0.6, 0.8], PointSize[0.02], AbsoluteThickness[2], 
+        PointBox[{{3., 0.032257100206370515`}, {6., 0.05784035753180006}, {9.,
+          0.06972469362539457}, {12., 0.06694936269734542}}]},
+       Annotation[#, "Charting`Private`Tag#1"]& ],
+      {"WolframDynamicHighlight", <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>}], 
+     StyleBox[
+      DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+        Slot["HighlightElements"], 
+        Slot["LayoutOptions"], 
+        Slot["Meta"], 
+        Charting`HighlightActionFunction["DynamicHighlight", {{
+           Annotation[{
+             Directive[
+              RGBColor[0.24, 0.6, 0.8], 
+              AbsoluteThickness[2], 
+              PointSize[0.02]], 
+             
+             Point[{{3., 0.032257100206370515`}, {6., 0.05784035753180006}, {
+              9., 0.06972469362539457}, {12., 0.06694936269734542}}]}, 
+            "Charting`Private`Tag#1"]}}, <|
+         "HighlightElements" -> <|
+           "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+          "LayoutOptions" -> <|
+           "PanelPlotLayout" -> <||>, "PlotRange" -> {{0., 13.}, {0., 0.1}}, 
+            "Frame" -> {{False, False}, {False, False}}, 
+            "AxesOrigin" -> {0, 0}, "ImageSize" -> {340, 340/GoldenRatio}, 
+            "Axes" -> {True, True}, "LabelStyle" -> {}, "AspectRatio" -> 
+            GoldenRatio^(-1), "DefaultStyle" -> {
+              Directive[
+               RGBColor[0.24, 0.6, 0.8], 
+               AbsoluteThickness[2], 
+               PointSize[0.02]]}, 
+            "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                (Identity[#]& )[
+                 Part[#, 1]], 
+                (Identity[#]& )[
+                 Part[#, 2]]}& ), 
+              "ScalingFunctions" -> {{Identity, Identity}, {
+                Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+            False|>, 
+          "Meta" -> <|
+           "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+            ListPlot, "GroupHighlight" -> False|>|>]]& )[<|
+        "HighlightElements" -> <|
+          "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+         "LayoutOptions" -> <|
+          "PanelPlotLayout" -> <||>, "PlotRange" -> {{0., 13.}, {0., 0.1}}, 
+           "Frame" -> {{False, False}, {False, False}}, 
+           "AxesOrigin" -> {0, 0}, "ImageSize" -> {340, 340/GoldenRatio}, 
+           "Axes" -> {True, True}, "LabelStyle" -> {}, "AspectRatio" -> 
+           GoldenRatio^(-1), "DefaultStyle" -> {
+             Directive[
+              RGBColor[0.24, 0.6, 0.8], 
+              AbsoluteThickness[2], 
+              PointSize[0.02]]}, 
+           "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+               (Identity[#]& )[
+                Part[#, 1]], 
+               (Identity[#]& )[
+                Part[#, 2]]}& ), 
+             "ScalingFunctions" -> {{Identity, Identity}, {
+               Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+           False|>, 
+         "Meta" -> <|
+          "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+           ListPlot, "GroupHighlight" -> False|>|>]],
+      Selectable->False]},
+    Annotation[{{
+       Annotation[{
+         Directive[
+          RGBColor[0.24, 0.6, 0.8], 
+          AbsoluteThickness[2], 
+          PointSize[0.02]], 
+         Point[{{3., 0.032257100206370515`}, {6., 0.05784035753180006}, {9., 
+          0.06972469362539457}, {12., 0.06694936269734542}}]}, 
+        "Charting`Private`Tag#1"]}}, <|
+     "HighlightElements" -> <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+      "LayoutOptions" -> <|
+       "PanelPlotLayout" -> <||>, "PlotRange" -> {{0., 13.}, {0., 0.1}}, 
+        "Frame" -> {{False, False}, {False, False}}, "AxesOrigin" -> {0, 0}, 
+        "ImageSize" -> {340, 340/GoldenRatio}, "Axes" -> {True, True}, 
+        "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+          Directive[
+           RGBColor[0.24, 0.6, 0.8], 
+           AbsoluteThickness[2], 
+           PointSize[0.02]]}, 
+        "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+            (Identity[#]& )[
+             Part[#, 1]], 
+            (Identity[#]& )[
+             Part[#, 2]]}& ), 
+          "ScalingFunctions" -> {{Identity, Identity}, {
+            Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>, 
+      "Meta" -> <|
+       "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+        ListPlot, "GroupHighlight" -> False|>|>, 
+     "DynamicHighlight"]], {{}, {}}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{
+    FormBox[
+     TagBox["\"pentagons\"", HoldForm], TraditionalForm], 
+    FormBox[
+     TagBox["\"gap per pentagon\"", HoldForm], TraditionalForm]},
+  AxesOrigin->{0, 0},
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  Epilog->{
+    Dashing[{Small, Small}], 
+    LineBox[{{0, 0.06989752373639324}, {13, 0.06989752373639324}}]},
+  Frame->{{False, False}, {False, False}},
+  FrameLabel->{{None, None}, {None, None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImageSize->340,
+  Method->{
+   "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "DefaultPlotStyle" -> {
+      Directive[
+       RGBColor[0.24, 0.6, 0.8], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.95, 0.627, 0.1425], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.455, 0.7, 0.21], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.922526, 0.385626, 0.209179], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.578, 0.51, 0.85], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.772079, 0.431554, 0.102387], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0., 0.6, 0.6], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9, 0.36, 0.684], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.56, 0.7, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9, 0.54, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.585, 0.5976, 0.9], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9, 0.45, 0.45], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.7632186717367253, 0.8174402144034898, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.8554632469481959, 0.24885384718327969`, 0.833405387394855], 
+       
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.032972823413648836`, 0.7396719749139476, 0.534700104525218], 
+       AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+    "PointSizeFunction" -> "SmallPointSize", "RangePadding" -> Scaled[0.05], 
+    "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> Automatic, 
+    "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> True, 
+    "IncludeHighlighting" -> "CurrentPoint", "HighlightStyle" -> Automatic, 
+    "OptimizePlotMarkers" -> True, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotInteractivity:>True,
+  PlotRange->{{0., 13.}, {0., 0.1}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{None, None}, {None, None}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellLabel->"Out[27]="]
+}, Open  ]],
+
+Cell["\<\
+A short ring of another word can keep more. This is the ring of five twists.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"GluingAdvantage", "[", 
+   RowBox[{"\"\<t\>\"", ",", " ", "5"}], "]"}], "[", "\"\<Advantage\>\"", 
+  "]"}]], "Input",
+ CellLabel->"In[28]:="],
+
+Cell[BoxData["0.15403559837214242`"], "Output",
+ CellLabel->"Out[28]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["All words with at most five letters", "Section"],
+
+Cell[TextData[{
+ "Which pattern has the largest gap in long rings? There are 62 words with at \
+most five letters, but many of them glue the same ring: dtd and tdd are ddt \
+with another start. Repeat every word to a ring of 60 pentagons and keep one \
+word for each different ring. ",
+ Cell[BoxData[
+ "Tuples"], "InlineCode"],
+ " lists the words, and ",
+ Cell[BoxData[
+ "CanonicalGraph"], "InlineCode"],
+ " numbers equal graphs in the same way. Both are plain Wolfram Language."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"words", " ", "=", " ", 
+   RowBox[{"Catenate", "[", 
+    RowBox[{"Table", "[", "\n", "    ", 
+     RowBox[{
+      RowBox[{"StringJoin", " ", "/@", " ", 
+       RowBox[{"Tuples", "[", 
+        RowBox[{
+         RowBox[{"{", 
+          RowBox[{"\"\<d\>\"", ",", " ", "\"\<t\>\""}], "}"}], ",", " ", 
+         "k"}], "]"}]}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"k", ",", " ", "5"}], "}"}]}], "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"sixty", "[", "w_", "]"}], " ", ":=", " ", 
+   RowBox[{"PentagonRingGraph", "[", 
+    RowBox[{"w", ",", " ", 
+     RowBox[{"60", "/", 
+      RowBox[{"StringLength", "[", "w", "]"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"patterns", " ", "=", " ", 
+  RowBox[{"DeleteDuplicatesBy", "[", 
+   RowBox[{"words", ",", "\n", "  ", 
+    RowBox[{
+     RowBox[{"AdjacencyMatrix", "[", 
+      RowBox[{"CanonicalGraph", "[", 
+       RowBox[{"sixty", "[", "#", "]"}], "]"}], "]"}], " ", "&"}]}], 
+   "]"}]}]}], "Input",
+ CellLabel->"In[29]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"\<\"d\"\>", ",", "\<\"t\"\>", ",", "\<\"dt\"\>", 
+   ",", "\<\"ddt\"\>", ",", "\<\"dtt\"\>", ",", "\<\"dddt\"\>", 
+   ",", "\<\"ddtt\"\>", ",", "\<\"dttt\"\>", ",", "\<\"ddddt\"\>", 
+   ",", "\<\"dddtt\"\>", ",", "\<\"ddtdt\"\>", ",", "\<\"ddttt\"\>", 
+   ",", "\<\"dtdtt\"\>", ",", "\<\"dtttt\"\>"}], "}"}]], "Output",
+ CellLabel->"Out[31]="]
+}, Open  ]],
+
+Cell["\<\
+With the package you get the gap of each pattern. These are the largest five.\
+\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"TakeLargest", "[", 
+  RowBox[{
+   RowBox[{"AssociationMap", "[", 
+    RowBox[{"gap", ",", " ", "patterns"}], "]"}], ",", " ", "5"}], 
+  "]"}]], "Input",
+ CellLabel->"In[32]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"ddt\"\>", "\[Rule]", "0.06989752373639324`"}], ",", 
+   RowBox[{"\<\"dtt\"\>", "\[Rule]", "0.06035892725365666`"}], ",", 
+   RowBox[{"\<\"t\"\>", "\[Rule]", "0.04338441041485974`"}], ",", 
+   RowBox[{"\<\"ddtt\"\>", "\[Rule]", "0.03160763158185942`"}], ",", 
+   RowBox[{"\<\"ddddt\"\>", "\[Rule]", "0.027202320701961602`"}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[32]="]
+}, Open  ]],
+
+Cell["\<\
+The main result of the talk says more: in long rings no order of direct and \
+twist joins keeps a larger gap per pentagon than repeated ddt. For ddt this \
+gap lies between 0.069897535903 and 0.069897535907. Other orders may tie, and \
+nothing is claimed for one fixed length.\
+\>", "Text"],
+
+Cell["\<\
+The proof is the author's own. It is in the folder Proof of the repository. \
+Lean 4.33.0 accepted it on two computers, in November and December 2026. \
+There is no outside review yet; so far only AI tools have reviewed it. This \
+notebook does not repeat the proof.\
+\>", "Text"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Try this", "Section"],
+
+Cell["\<\
+Write your own word with the letters d and t. You see its open chain and two \
+numbers: the gap per pentagon in long rings that repeat the word, and in one \
+ring that reads it once. The word needs at least three letters. Can you find \
+a word whose second number is above 0.0699, the value of ddt in long rings? \
+The main result says that the first number is never above it.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"word", " ", "=", " ", "\"\<dtt\>\""}], ";"}], "\n", 
+ RowBox[{"draw", "[", 
+  RowBox[{"word", ",", " ", "260"}], "]"}]}], "Input",
+ CellLabel->"In[33]:="],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, {
+      Null, {{1, 2}, {1, 4}, {2, 3}, {3, 5}, {4, 5}, {4, 8}, {5, 6}, {6, 7}, {
+       7, 8}, {7, 11}, {8, 9}, {9, 10}, {10, 11}, {10, 13}, {11, 12}, {12, 
+       14}, {13, 14}}}, {
+      GraphHighlight -> {9, 3, 12, 6}, ImageSize -> 260, PlotLabel -> "dtt", 
+       VertexLabels -> {6 -> 2, 3 -> 1, 9 -> 3, 12 -> 4}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+        ArrowBox[CompressedData["
+1:eJxTTMoPSmVmYGAQBGImKH6x4dBWvb3P7ZmV/mSd3fXZngEKdi4JY8iWfm2P
+Lv+3IX6ff+Mf+7WSBSkGIR8w1H9Q+3JCVeuu/YvmbnGl2jMYfImUJ5H98d/t
+p/h0LTFfeQbDPELyKdcOR7k7czhMDby2auNpTPW9/U3VN18zO8Dchc6/wXJn
+WXolj8Nsdqf8a6cu2aPz0c1Hl59ltsh2u62wg3qR463S5Vcw1B8R63zxPEPA
+QefZmf1ujV8x+HmKf1JftIo4xNwWTNn37CMGH918dHm1Sw2NK7olHIyNs6f8
+/4Cpns91wZQrqeIOL5zl2RyT92DwjVJ7U+7HSjnsEH1+JeHAfQzz0OUBnIP8
+Lg==
+         "], 0.051437399940809675`]}, 
+       {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[0.7]}], 
+        DiskBox[{0.7418435621271131, 1.233106058034651}, 
+         0.051437399940809675], 
+        DiskBox[{0., 0.8470969206438418}, 0.051437399940809675], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{0.45569748520266184`, 0.2225687613454561}, 
+           0.051437399940809675]}, 
+         InsetBox["1", 
+          Offset[{2, 2}, {0.5071348851434715, 0.27400616128626576}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{1.7815701900909169`, 1.0205539630274914`}, 
+         0.051437399940809675], 
+        DiskBox[{1.460830069676609, 0.22391410383406607`}, 
+         0.051437399940809675], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{2.4901609086245515`, 0.}, 0.051437399940809675]}, 
+         InsetBox["2", 
+          Offset[{2, 2}, {2.5415983085653613, 0.051437399940809675}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{3.559279731358952, 0.2936302267554482}, 
+         0.051437399940809675], 
+        DiskBox[{3.0328509417548037`, 1.049729983647102}, 
+         0.051437399940809675], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{4.102447160117382, 1.34406161233927}, 
+           0.051437399940809675]}, 
+         InsetBox["3", 
+          Offset[{2, 2}, {4.1538845600581915, 1.3954990122800797}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{5.130769341958837, 1.1188339146589987`}, 
+         0.051437399940809675], 
+        DiskBox[{4.810269320512498, 0.322720969333917}, 
+         0.051437399940809675], {
+         {Hue[1, 1, 0.7], EdgeForm[{Hue[1, 1, 0.7], Opacity[1]}], 
+          DiskBox[{5.849443743021096, 0.11088949584451735`}, 
+           0.051437399940809675]}, 
+         InsetBox["4", 
+          Offset[{2, 2}, {5.9008811429619055, 0.16232689578532702}], 
+          ImageScaled[{0, 0}],
+          BaseStyle->"Graphics"]}, 
+        DiskBox[{6.136384986388782, 1.121337489853613}, 0.051437399940809675],
+         DiskBox[{6.591672488336643, 0.4961168364646613}, 
+         0.051437399940809675]}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->260,
+  PlotLabel->FormBox["\"dtt\"", TraditionalForm]]], "Output",
+ CellLabel->"Out[34]="]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"gap", "[", "word", "]"}], ",", " ", 
+   RowBox[{
+    RowBox[{"GluingAdvantage", "[", 
+     RowBox[{"word", ",", " ", "1"}], "]"}], "[", "\"\<Advantage\>\"", 
+    "]"}]}], "}"}]], "Input",
+ CellLabel->"In[35]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0.06035892725365666`", ",", "0.026010158743266842`"}], 
+  "}"}]], "Output",
+ CellLabel->"Out[35]="]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)

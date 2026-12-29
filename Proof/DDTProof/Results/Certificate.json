@@ -1,0 +1,123 @@
+{
+	"Checks":[
+		{
+			"Name":"Complete, uniquely keyed integer matrix tables",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":2.7059e-3,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Exact dimensions and integer entries",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.5217e-3,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Exhaustive classification of the six exceptional Q nodes",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":4.77e-5,
+			"Kind":"identification"
+		},
+		{
+			"Name":"All rational and safe-centre matrices are exactly symmetric",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":4.47941e-2,
+			"Kind":"construction"
+		},
+		{
+			"Name":"All 4087 regular Q blocks have positive leading minors",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":0.8250049,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"All 4093 regular R blocks have positive leading minors",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":0.4522064,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"All six shifted safe Q centres have positive leading minors",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.5034e-3,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Anchor perturbation fits strictly inside the safe-centre margin",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.74e-5,
+			"Kind":"construction"
+		},
+		{
+			"Name":"Complete exact policy tables and declared parameter box",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.39786e-2,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Every one of 24576 chosen moves is legal and satisfies its rate bound",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":0.9406282,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Three cycle rates sum exactly to four",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.72e-5,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Every cycle affine gap vanishes under T=D0+D1+D2",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.727e-4,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"All 8189 noncycle edges have exact slack at least 1\/200000",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.13268e-2,
+			"Kind":"certificate"
+		}
+	],
+	"AllChecksPassed":true,
+	"Scope":"Native exact arithmetic and symbolic checks; universal analytic and inductive proof is separately documented.",
+	"ExpectedChecks":13,
+	"ManifestMatched":true,
+	"KindCounts":{
+		"certificate":10,
+		"identification":1,
+		"construction":2
+	},
+	"ExpectedKindCounts":{
+		"certificate":10,
+		"identification":1,
+		"construction":2
+	},
+	"Stage":"Certificate",
+	"Version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+	"SystemID":"Windows-x86-64",
+	"InputSHA256":{
+		"Checks\/Certificate.wl":"2dac545a9fb3a56b665be9b251ba14fbfdbdf305dd885a9d13f2fcb19d77ae3f",
+		"Kernel\/DDTProof.wl":"f3de51ce0245027ab1868d2660149227116b3d6089652c6d0692c00fa02564b1",
+		"Kernel\/GlobalTile.wl":"27b60fba8f28044dbf2d7f302bf471234e8ef9bd3b7cf673dfc1fd65559b3173",
+		"Kernel\/Anchors.wl":"427b7d349e90b92478db58b18381561ce7117ed87ed3db44ced4dd897ec83448",
+		"Data\/global-matrices.json":"b1ea54d53c85dd1de1edb0969660dfed5cf74a182cc793635961e1724a076bdc",
+		"Data\/global-policy.json":"54d914d95ac0d46762ddc75b07d2126facff69479a353cc8e1a00fbcdbc49d1f"
+	},
+	"Seconds":2.9626805,
+	"Reused":false,
+	"CheckedAt":"2026-11-16T19:57:39Z"
+}

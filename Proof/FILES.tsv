@@ -1,0 +1,167 @@
+file	bytes	sha256	same or changed	why	original compared with the record of
+.gitattributes	77	138200ccd6163b01df4081f4059d8057266e3d2df12f39346ca047c19ba684e0	new	written for this folder	-
+LICENSE	1070	4aff10775fac897a327d10136c360b77fd0f37aa4e990f8edda9beacec22e140	same		-
+README.md	3500	7caafa54bb06c5e790e9d47d0a740b2084aa5f87e86c56bfafd859ad7be2313d	new	written for this folder	-
+CHECKING.md	7546	42fbcfe718440a0a9d2f99f9e01fac8bbbcc4bbad5a0209bd18197f4bb3a1b1b	new	written for this folder	-
+Lean/lake-manifest.json	3645	81b354d37dd81c08c1d04bb571d43bd1941e99c6508c21a1b71b72cc434c3772	same		Lean, 26 November 2026, 4 of 4 modules
+Lean/lakefile.toml	209	0784743b47b168436b18c08572f5f41825b175def5a1e5b56cf456728a292a58	same		Lean, 26 November 2026, 4 of 4 modules
+Lean/lean-toolchain	25	302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b	same		Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/ControlledGraphResearchV1.lean	5068	f63fc007a8ffcda18f3387b519d6ce5bbb98f1f8503d66a8582262ee3e4773a7	changed	2 comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/AlphaDDT.lean	3031	10fd707fcb0801a2c73a50d2dff224aa694c440799591565089365a83dbb611c	changed	2 header comment lines and 2 other comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/AugmentedPush.lean	4121	02dd155af20f00dc27c63698493763a2645629a7d8ddb8cadf809cd2bc17bda7	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/AugmentedThetaBound.lean	2354	ce4bba70b3ad361e4bc6e484738d89650050cd702b731bac4eb1fda31cc67205	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ChainAppend.lean	5315	a7dcb3082e7f35846d37e5542fbf349cdd959af035f5cf09b38199fe3018a3d8	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ChainCoordinates.lean	4051	866ccbe6df952c381a05dec3291ee4d4586cefeef473d263f79036374e76f453	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ChainCounting.lean	2233	9bd743d8df4b0c022bddd94f4229860c8dc6a392c9a2f870fbf284d1f3c79707	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ChainIndependence.lean	8191	07004702e4936cbc9196e1b6a10a980a040479eb30d983071a32def4a6670173	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ChainThetaUpper.lean	4598	ed30cf88bcb82db4d6b18d3c8de928a1da4e0af4f70283d302b28f44cdf40e3a	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ChainTileMaps.lean	6263	3a6e4e62e0b42e0a0cfc6f5d616774b51f2168f79a379a7b9c4e5b90203e3911	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ChainVertexMass.lean	4534	fcd3bb6becad74e6abb56c4234bb04bcc99d0be6873ff94451eefedb695aed70	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ConciseGlobalProof.lean	4593	3328b4e43fb588635985224c88806b36f9123228b7b19175a05d003ba797317f	changed	2 header comment lines and 3 other comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ConciseStability.lean	17311	ae83de9fca97e8213bcfd0cfa9df2f59ba9591795fc2b4cacae31a1c05fd016c	changed	2 header comment lines, code the same	Lean, 26 November 2026, 2 of 4 modules
+Lean/STEMProofs/DDTResearch/ContractionRoot.lean	5283	4c4e5da52bf360233cd8faf6187fabf10617b230dbc0e17f6c1ef2157307bb58	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/CoordinateBounds.lean	2150	e98b7c29519b37095ac443278f98f09009ab41ee269d839a89ce4203959d20c4	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/DDTAlpha.lean	5752	c7a464ab78a15f84e8bf484f7f3fa90a99926ee7ef646e61fd19b8152d774162	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/DDTStatement.lean	3713	8d3c0dcb4f49e6c3e162dd077c1b99fcd0adba71fe1fd77ea53ed6b2d54eb1df	changed	2 header comment lines and 3 other comment lines, code the same	Lean, 26 November 2026, 1 of 4 modules
+Lean/STEMProofs/DDTResearch/DDTStatementBridge.lean	3098	6bf66d313b328fcec75659be6a0ceadc33a3c30d5f559bbd76a13d98bf89a404	changed	2 header comment lines and 3 other comment lines, code the same	Lean, 26 November 2026, 1 of 4 modules
+Lean/STEMProofs/DDTResearch/DDTTheta.lean	4813	dcd9fae9daaa62f2bb475f1eaada10d33b5cd5a45991fd023218cc6a08ad9a9b	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/DensityLimit.lean	1349	db908739addbc22740440e2cc2e6d5cd1425b743f33f9019b8ca09eaa6f2eeb1	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ExactDeterminant.lean	862	eaf2ea45b0b90b0304cca8ba91d87383bb7161e8cae00d11226e72abaa011d03	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/FiniteCertificateBound.lean	4686	81f7ce5a204d77279ff21c0972bcb95163ca6391c9ca9d90ac128aabcdb57562	changed	2 header comment lines and 2 other comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalAnchorNumeric.lean	5072	dbe4db67c112707c5edee6934824ef2431d6ec0a41b20d6d345af6ab41c5a249	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalAnchorSemantics.lean	11953	a9aff5f599d577877ebc4605ba342c9bf06d228ab2e2671ce41dbc9ec063971b	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalChainBound.lean	5815	c592d1d8bd966b1f64ec76e97dfebc18ee53ff17e3f6652f58d82a3d224f23fb	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalMatrixAssembly.lean	9587	01a23017a97305c852540e86548831b02cf43a7ed5dc61f5f32a8d3d812ddcd3	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalMatrixData.lean	5594	07955b1a2059a6baa97ca2e5f46ebbc80ca9bc282f1720d36bce664ad8558067	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalMatrixPositive.lean	6212	3d4b82a3b135c35311aa270797a4ac600463136c1f119e4760c063e4e61635c6	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalMemory.lean	2264	9d2c1e5cba68b07534bb1825a34a1d194d1f250ce7d78a94937b1a7846d70baf	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericChecks.lean	5845	68607eca6769c59a7c340160caef679761f893577ed880aefd93a62d72d399f5	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericData.lean	833316	05b5f9d7ec457486b8e6e4e049e9a109ba4343aadef94c5f4208d0e01d0ab388	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart00.lean	1103	370c20d8aa620c720902f2eac257bb2334c59e3328de8baac43d3ce715f3bf41	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart01.lean	1118	e42cb4e6113d475e872bedd70d1f040febbaec11cfe1a242d7c7427a14308818	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart02.lean	1122	f7b6f3ad84ad4e4ee57846614e0eaa9f072a1fb3e757ad171a7eb6543289509d	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart03.lean	1123	09648c0af17d6c819dedbe4f906991d8d3ff590f13d7afa1fca7e0ea39e3c0fa	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart04.lean	1124	9ba479ffe0fd3e983c61376261f0f65f13811f3720f2305176492bdc91122d8b	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart05.lean	1124	58c8105a3e3d09184d30647e55f33fd0530a50b84c370ef572180a565591f2ac	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart06.lean	1124	c4c3bb2844532bc72c79bd1b7ec522bb1dd91ff8d861bf8bb1bbd97cf6d18053	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart07.lean	1124	71383fff2236828d4b1d6bbecd34e958d8f2311855d4ae408715a732ec935e33	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart08.lean	1124	c8e71873be2d81fa4cb86584f23bb94b961cd4d86fd9e8aa60e6e6d601e0dbaf	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart09.lean	1124	cfd8721748a6c7f59b5123cca24b2120e7fc246baa8832363ff9d509c151751e	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart10.lean	1124	a855ae6c537dc97df0afd14de95487777b3a0cd2028203ae8aa67a143ec9afbe	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart11.lean	1124	a0d4abea704598086818d404a94eb17a46e170ed22c9e6db5409ca6731e078ae	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart12.lean	1133	72856120c5ae81e179588b6c3df19b09e9b873aa190e3d9ba620ad67960089b6	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart13.lean	1141	b2f49e9e563bc01f7e54b0b89f8362615a189e9bcc8051375bd311ecc311c505	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart14.lean	1141	e74bc9823e1cef4a302bd5d23abd9a39a166e29babe8ac9cc63b3c856e62604a	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericPart15.lean	1141	7c980efe6cb376f8bc8b45d6aca5d7a1e564d5515bb84ebe1e611b49cdd63dc1	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalNumericSemantics.lean	4156	e535a208c145a9150c90cf32c643b783d8eab14c2229670d7264aa831712b77d	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalOptimality.lean	2530	f5e48aa3fc62141f5d25c60d087aed70ec31bd1e584d9c34782c46d7474ef92b	changed	2 header comment lines and 2 other comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyAssignment.lean	2897	770e577be719615926ccc29e4feeee6e7206c567c56231b9f42e679fc4d1d5fb	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyChecks.lean	5767	59e40adf88a67bfdf3037a68d1551ef786fe2c9a9b02f72524c3133d33eebf1f	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyData.lean	5137	8f1ab263bc36972c4bf56bbe840f955d42b87af90e34021bef3cbc98eb66e747	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyParameters.lean	2562	2f83af59612c6fb1942e667703937401324af26ad1015717416fc074cb393f92	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart00.lean	906	85f8da0b78c4294fd6582f7422afdd4ea45f16113aae668120158c7a0f5c0589	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart01.lean	919	0b612a0259aaffc3bceff06dfe5495b354c10dbaa84bac67aea020a2cab89ef9	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart02.lean	923	2c72d483758caea0413988e1e8e4c0301a8688e6c62e84bf5022b7eddd3acf90	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart03.lean	923	8fcd96898e943c9bc8d27898c9191e8f3250ec71d45c1b0dbbdc8687fad680e5	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart04.lean	923	f0e250846a1ee4f784655c796e7885368f74c2d7bc2efcc495786bc9be375540	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart05.lean	923	f2c4e2ce69328f29a935982ab1d6a6372ab5f588f64895862f5ae280194cffb5	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart06.lean	923	05f23a8755ad437b25aa99d9c98141abdc2431f8ef873622d829336fdb61b277	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart07.lean	923	d941aa2e053cab144d33702fac59f162acbcc524a16ac7160b6a8f6b35f15155	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart08.lean	923	4452688db08969fd7952296dd1804cb917515c4fa1ded8f72424277d77c6beb0	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart09.lean	923	ba07c4147b53036ec999e3f9eb301faa694685da1efaac59342f0221578e1e7c	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart10.lean	923	8aa2847eec5feacf0f53d08f58ffda8cf2b8d7713ae2f04e1a1adbb78127eaac	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart11.lean	923	8f2305329315547c22df9317beb3af60b5dd7087d1b68c8e7b9697915a185df2	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart12.lean	932	b5128debdcda1167d5ba67a32066c4a4e305fd2a0a6b97dd0bea7e13128141f0	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart13.lean	940	e3b07e79197ede1c09f384c7d707712240a81952f4c842f4b117379296883dec	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart14.lean	940	a900dd5ce0a5f2cb27919fa459b620e9191d140610203ac7fc237404e933abd5	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyPart15.lean	940	50a146a075436a7f2f0e1687885a6d68cf8181a6403ace2d90779eb9833cd52d	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicySemantics.lean	9591	0d0eaccb77a53d11b3daf09547e0119204c42d48d40c1ae06716dbeb5a25c22e	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyTable00.lean	132217	2256106438fd199151faf2dc016b1dd0a87b2ea3020ed4753a9fd25ae2d56dab	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyTable01.lean	132236	0db0712779c88f3758bc34fcca395c9a1fd3c36ee2c25dd87eae64672b981756	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyTable02.lean	43655	508da26e73bb35a692639741fa7de663d7c1647fe7a0f8b4bb802bd93ac554b6	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyTable03.lean	43657	d2efa5eaf2f8cdc8c8a6fac37114fa88e4b43ca99cbdb1758ba82075c7b0fdf1	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyTable04.lean	92794	278c7e4e976c4b54e22cb59877c2e455427a2e1fb6b7a9e9ff1bedb03080f400	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyTable05.lean	92796	0913af4b29d9fed41c2404bc47673385095f8e36f0dba4af3b9d58a00aa6a11b	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyTable06.lean	41984	29ce4814949d89f8e9abe134dc39cbe9fe2914726c3e4dfa5fb0fc88275001e4	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GlobalPolicyTable07.lean	42042	43255e6244fda840e06280e942bc6daee779117407dfb90c5e4909c33bad0e57	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/GraphSemanticIdentity.lean	7713	24c0481f4102ad419c6ebfbc9acfd90e1eb0aaed901c0fbfe46fdf1e484c6b49	changed	2 header comment lines and 1 other comment line, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/KernelPSD.lean	3099	a40ced93844359a7fc9d93b63b21764f31828adf74cce2470a5130260cce585c	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/KernelSubmatrix.lean	1900	646329413b1b922326133bfbdbd259bba3c7f1b95198ded8cecaacf1dac987a8	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/LegalPathIndependence.lean	4594	4d60d752d29bb003ae273d89789904e63ba316c9b28970736360e6379a5624be	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/MatrixPerturbation.lean	3764	aa0b892947c67061176eb9e27e086cb39570192d2ae114236b9f5cd16c7334be	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/Necklace.lean	13784	68824e1b378745878b639f23a77e98feb03d4557359b095ddfaccab265dc7316	changed	2 header comment lines, code the same	Lean, 26 November 2026, 1 of 4 modules
+Lean/STEMProofs/DDTResearch/NecklaceDensity.lean	5628	239c3a3318b5404a5f77f9b42d70c1b8edd38f937baf8405ec74b876364d53eb	changed	2 header comment lines, code the same	Lean, 26 November 2026, 1 of 4 modules
+Lean/STEMProofs/DDTResearch/PartialMatrixPush.lean	3253	7237c5d575166b7969eacc60e321c7e2fa57af80baf48eadf668b2e91d96bdbc	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/PentagonChain.lean	2415	b445a79c21038b756d62bb2a8de7e79123c4fc48ad3d66eeec163e91d75968c0	changed	2 header comment lines and 3 other comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/PentagonTile.lean	3985	e35994ad8dc73a4df639e0b28e8fa8cafe05ed73dc7fd266696c5e954341293c	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/PeriodThreeSum.lean	2702	dcf90f325865a2e1b46ab72a9382b31258f4abe426839d5592b8f8393dad85f3	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/PositiveExtension.lean	2883	4dc70bbfd6b069b2423d06a87c62786231aed67530d413df7ce1a6df5f5a1c80	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/PositiveThree.lean	3164	ea6389d32dd02e9d0862efe8d0f0893458db6557a5e6009942c1396e315a4a62	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/PrimalChain.lean	11146	da65849627cf38085367793924b7aa2349f0841f733a77a1da3bdec945ebcd4f	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/PrimalTile.lean	2997	e9b048b54b91bbb586b7cdd1c44b543f1267bc5be3f0804c00d018f66c93ac12	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/PSDAppend.lean	3021	a94c3d68633b1c0070333123ff3315bd71b07638fd54782167077657b2b21296	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/PSDGlue.lean	2697	c204cd92d329683b9d6b10c59cfbea699f880c502646421a0bb27120d2e91575	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/QuadraticRoot.lean	4272	1ecc2c300c769d6fab1ff0983c816331df98efeac82a0fa23de61cc8c34b43da	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/RootNumerics.lean	198763	0820ddb0a1393415ade185e69090eca082e4be15dd1cc40d650d9d7aaa490b1c	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/RootNumericSemantics.lean	8021	d5b99e31900757952be6c46548ecaee39ad8770bf9b5f173ab1c60a1fccf7b2a	changed	2 header comment lines and 2 other comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/RootPolynomialIdentity.lean	9095	0cdd4fd75f84cde27a2a64b680653c14a12e6b8ee1721533ae744369e32e328c	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/SparseBilinear.lean	3434	6906535b64ffb2a1e72802b0fe26494b13e3c94bf8264674a03c6b4ef91ff383	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/SparseMatrixIdentity.lean	838	cfc476fdaf0e52fd6620444ff722b27404ea5f3ecafca93e12810a3d40408b59	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ThetaFinite.lean	1882	ebdf9b2bf82a59a074330d22a9910d52ad2211eb22c801440add7df4f834f4df	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ThetaSDP.lean	6395	965316b968ebbfb633b08cf37b135baef7dd190393a7889210ed03575b1a7893	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/ThetaStructure.lean	15844	a699a88b350ea540e0b92fb5c4c9aa6075c7494969b8c24f5d8f0de929e69495	changed	2 header comment lines, code the same	Lean, 26 November 2026, 1 of 4 modules
+Lean/STEMProofs/DDTResearch/ThetaTileSum.lean	4520	e25037fbc13b82facf3051e80fa5b9178310b4f97b8d8f9f0a2b68b217425095	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/TransferFeasibility.lean	3744	5ecb41f3f8f1eb524f16d2cd31ed7014e1e52d6498ac56d49a47f89062ae27b1	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/TransferObjective.lean	2186	44c3c7f61bee3a7efe2efbb5e8559b440da0e77ebf51fd344dd66554c0df2f1e	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/TransferPositive.lean	7791	e155489e99d68247241739e7ce282432a1f474cfd07d4e025ce2d9cf83439f79	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/TransferPSD.lean	2625	de90dfbcc4bf50a985dfe9dc84ab83d9f49aff54e15b0f918b90df74cb4c5e25	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/TransferRoot.lean	1799	14d756c99932449a56670990c0e374d46a0bef5d100658527ae495452de6a517	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/TransferSlack.lean	4720	08f77903ef7865e0f09d6eb26afbe5389fda642cdec932f4e680ff52ef107ab0	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/TransferStationarity.lean	3128	2c73e6ca70f151b6ca4c90cea6cece357d30c7ab92cac246ba36cf9ebf22858b	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/TransferUpper.lean	7537	0e27d3d89bb867a4be60cb325dc20bf2fdeab7c4e3a9108002044e075a286164	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Lean/STEMProofs/DDTResearch/TransferWitness.lean	4536	252e60148f99a4b2fc5a69807b33a4ee0961027071b2fd44391a24eb3cd1453e	changed	2 header comment lines, code the same	Lean, 26 November 2026, 4 of 4 modules
+Generators/README.md	2803	8a3950fa6567a8215ba11b9a71ad82b4d60c8a84595d0d965062f0123ddd01ec	new	written for this folder	-
+Generators/requirements.txt	201	092aaa1b934b51f589ce851b929286ad1d8ecfdeeacf0b97c94f740592a1ea6e	new	versions of the Python packages	-
+Generators/code/common.py	854	23bd1d29a58f62f98444e26e06ca1d3ce4e6a52d868b4ea22831f65ba6eca558	changed	changed after the last run, not run again	-
+Generators/code/gencert_margin.py	6615	539e4c73d8f9b0e64a05a6ac881edc4c90baa474e5cc62d67eb5e6bb75365c18	changed	changed after the last run, not run again	-
+Generators/code/gencert_sparse.py	6231	56eb0c6987f4272a2fd1398e28bf4afd49aae259375aa87b6d15406fbe62c1a8	changed	changed after the last run, not run again	-
+Generators/code/generate_global_anchor.py	8730	2a727aa6c5367461a0c987adc01621e5ff91bf6a651614b1802cfb2fc5307148	changed	changed after the last run, not run again	-
+Generators/code/generate_global_numerics.py	9566	f3122ba4bcccd3ee5285fb597610c79ccc56179701800b666d7a2644b0c2cea1	changed	changed after the last run, not run again	-
+Generators/code/generate_global_policy.py	12953	5dfeab9770b7171a9f74019ecbf14884eafd121adf213cb54c12933ff0b10090	changed	changed after the last run, not run again	-
+Generators/code/generate_root_numerics.py	8261	68668f40f2b5068054727e7a671e6452cb7d811ca7845e093d776dab5df0f873	changed	changed after the last run, not run again	-
+Generators/code/lean_header.py	320	af140494cfc6edc5980aa1e7817e1b292bb1f7746e60401608824c5db0430347	new	the two comment lines at the top of the Lean files	-
+Generators/code/experiments/exp21_transfer_kkt.py	1988	949eb7275460167b65dcea43a64da14936e73e19f412460e090a12614cbae0b4	changed	changed after the last run, not run again	-
+Generators/certificates/ddt_parametric_global_k12.json	1029427	b1ea54d53c85dd1de1edb0969660dfed5cf74a182cc793635961e1724a076bdc	same		-
+Generators/certificates/ddt_transfer_root_box.json	229935	e5a97b0de2e1e40d46b74611108b371aa62ee41ca0f505eb9c408fb1c563cf85	same		-
+Generators/certificates/EpsilonCertificate12_rational_v3.pkl	4369418	d63f3fcc6531028b1033ed494c62e976b75066b8c7e8a8b4d64a8390179c1a0b	same		-
+DDTProof/CITATION.cff	1074	1a9f8e7d5e1ef35e201e3f6f9a68f6fc0ca02f2c53a0a1304fac1095f3b26b3d	changed	text only	-
+DDTProof/LICENSE	1070	4aff10775fac897a327d10136c360b77fd0f37aa4e990f8edda9beacec22e140	same		-
+DDTProof/PacletInfo.wl	476	6304c80937253ab2cd5c2b4e0e6cf687e54b1c5e0766975d7d9fd4bd4e2307f5	same		package run, 16 November 2026
+DDTProof/README.md	3279	4d852bae89ef426307bfada6e974a36f37ac9dd2c701300eaa618d7a3d84ab3a	changed	text only	-
+DDTProof/Checks/Certificate.wl	6924	fb210851cc51f4d0b01c6198e87bb962a4f2403ca8af522a52f434bb04946537	changed	first comment line, not run again	package run, 16 November 2026
+DDTProof/Checks/Root.wl	3527	61ac4c4aa544d1f1f6bfb5b3990c7248ed0a1d0f85d6e588b9f0f7823bf37e25	changed	first comment line, not run again	package run, 16 November 2026
+DDTProof/Checks/Structure.wl	11121	9e9523178309b96e4822224aeadbc206dd8b694d1047990bb3db0709ad3effdb	same		package run, 16 November 2026
+DDTProof/Checks/Transfer.wl	5798	a449d6af34c7604a1f2c5a051429a42b00ebe7dca4e6755e8f370e2dd0cc24c8	changed	first comment line, not run again	package run, 16 November 2026
+DDTProof/Data/global-matrices.json	1029427	b1ea54d53c85dd1de1edb0969660dfed5cf74a182cc793635961e1724a076bdc	same		package run, 16 November 2026
+DDTProof/Data/global-policy.json	1088066	54d914d95ac0d46762ddc75b07d2126facff69479a353cc8e1a00fbcdbc49d1f	same		package run, 16 November 2026
+DDTProof/Data/transfer-root.json	229935	e5a97b0de2e1e40d46b74611108b371aa62ee41ca0f505eb9c408fb1c563cf85	same		package run, 16 November 2026
+DDTProof/Kernel/Anchors.wl	558	427b7d349e90b92478db58b18381561ce7117ed87ed3db44ced4dd897ec83448	same		package run, 16 November 2026
+DDTProof/Kernel/DDTProof.wl	15930	59185a8b26a928250d097bc0c636510b9d0d79f16e1d119ad39c3a74f56ae5dc	changed	one comment line and some descriptive strings, not run again	package run, 16 November 2026
+DDTProof/Kernel/GlobalTile.wl	2391	27b60fba8f28044dbf2d7f302bf471234e8ef9bd3b7cf673dfc1fd65559b3173	same		package run, 16 November 2026
+DDTProof/Kernel/init.m	67	02557dbd97809b50e7bfeb64772236e4aaf102146cd6548742c30ed4db09a86f	same		package run, 16 November 2026
+DDTProof/Kernel/TransferSystem.wl	3142	e105ca35d9d256a21d22a2b12382414cc59772cf97b89c1e97d610fd3b7ee906	same		package run, 16 November 2026
+DDTProof/Proof/KaTeX-LICENSES.txt	7715	8ef4a529d681258c2067c59366af38bd9db5552780433886dc0f8fb224c6c609	new	licences of KaTeX and its fonts, from their public sources	-
+DDTProof/Proof/NativeScope.md	9085	f1d8332f538d936063fe90fb3becbef85c306709f0375bbea00d5ba95181e5cf	changed	text only	-
+DDTProof/Proof/Proof-EN.html	4162992	ab7bf554b2e36963d68b2132cd396ad6254cf7f0a14a6fec2c3867cc536b4a2f	same		-
+DDTProof/Proof/Proof-EN.md	1540646	b43a264678505622754a8ce065919739b4f3e922c43c3eba6073e833ba3a8677	same		package run, 16 November 2026
+DDTProof/Proof/Proof-PL.html	4166900	597e6b5e7293c00b3df279f3cbbd4d725fed68451b2e7af6953da37c5c14f19d	same		-
+DDTProof/Proof/Proof-PL.md	1544541	4a249c7ce57008ff18f78c47fd46cf2f64dd0c5257b36ef1398e3fe4e3020dae	same		package run, 16 November 2026
+DDTProof/Results/Certificate.json	3401	b0e37d503ac9535cc8398933b961189e3d886a1596b946f05ebec3a7716d3f0e	same		-
+DDTProof/Results/Root.json	2945	30f34676a400d7664870d8aadbc5fd45a7f8ca13cefd7aa07885fb4351eac808	same		-
+DDTProof/Results/Structure.json	6284	708eebe7aaadc6d742a35e6f92c090067b905330e7f66dd524d84aa2186274fa	same		-
+DDTProof/Results/Tests.json	21106	47262c7812ab2bcf680ce857b5a993c4d512c321988c07224af1e1c507d15aee	same		-
+DDTProof/Results/Transfer.json	4131	08d2797b08a86d9e80167abd357d44f8e083f239169676a003e02876a822c508	same		-
+DDTProof/Results/Verification.json	19102	16062efc815866bc3f46022ab8142a9fe0e98b10ab7d5f3739aa45890214b260	same		-
+DDTProof/Scripts/Test.wls	1866	b2caf8914ce45178dad31d75e7426c676d2e4a9915cfc76da2c4f7f71e1de369	same		package run, 16 November 2026
+DDTProof/Scripts/Verify.wls	451	179742b00fa45b8b8db1abaab4c35c6a998c38db65c34fe49588c30b40669b53	same		-
+DDTProof/Tests/Package.wlt	5953	1fc5d5cd64a00c23d61d1ab851e79df093536580cf603c4b447d015c25cf2d8b	same		package run, 16 November 2026

@@ -1,0 +1,697 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Copy Light with Symbols", "Title"],
+
+Cell["\<\
+You learn how a sender with a few classical symbols can copy an experiment \
+with light exactly, and how to find out how many symbols it takes.\
+\>", "Text"],
+
+Cell["\<\
+Everything here is calculated for ideal light. No device was measured. Sender \
+and receiver may share a random plan, and this plan is not counted.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell["Load the package", "Section"],
+
+Cell["\<\
+You need Wolfram Language 15.0 or later. Install the package first; the \
+README of the repository has the line for it. In a clone of the repository \
+you need no installation: the next input finds the package there.\
+\>", "Text"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"PacletFind", "[", "\"\<HubertKolcz/BlackBoxPhysics\>\"", "]"}], 
+     " ", "===", " ", 
+     RowBox[{"{", "}"}]}], ",", "\n", "  ", 
+    RowBox[{"PacletDirectoryLoad", "[", 
+     RowBox[{"FileNameJoin", "[", "\n", "    ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"ParentDirectory", "[", 
+         RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ",", 
+        " ", "\"\<BlackBoxPhysics\>\""}], "}"}], "]"}], "]"}]}], "]"}], 
+  ";"}], "\n", 
+ RowBox[{"Needs", "[", "\"\<HubertKolcz`BlackBoxPhysics`\>\"", 
+  "]"}]}], "Input",
+ CellLabel->"In[1]:="],
+
+Cell[TextData[{
+ "Three functions here come from the package: ",
+ Cell[BoxData[
+ "PrepareMeasureBehavior"], "InlineCode"],
+ ", ",
+ Cell[BoxData[
+ "ClassicalSimulationCertificateQ"], "InlineCode"],
+ " and ",
+ Cell[BoxData[
+ "SmallestAlphabet"], "InlineCode"],
+ ". States, settings, codes and pictures are lists and graphics in plain \
+Wolfram Language."
+}], "Text"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Four states of light", "Section"],
+
+Cell["\<\
+Take one photon on two paths. The sender prepares one of four states: path 1, \
+path 2, or both paths with equal or opposite sign. Each state is an arrow \
+with two numbers, one for each path.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"states", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", " ", "0"}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", " ", "1"}], "}"}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"1", ",", " ", "1"}], "}"}], "/", 
+      RowBox[{"Sqrt", "[", "2", "]"}]}], ",", " ", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"1", ",", " ", 
+        RowBox[{"-", "1"}]}], "}"}], "/", 
+      RowBox[{"Sqrt", "[", "2", "]"}]}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"names", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{"\"\<path 1\>\"", ",", " ", "\"\<path 2\>\"", ",", 
+     " ", "\"\<equal\>\"", ",", " ", "\"\<opposite\>\""}], "}"}]}], ";"}], "\n", 
+ RowBox[{"Graphics", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"Thick", ",", " ", "Blue", ",", " ", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Arrow", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"0", ",", " ", "0"}], "}"}], ",", " ", "v"}], "}"}], "]"}],
+        ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"v", ",", " ", "states"}], "}"}]}], "]"}], ",", "\n", "   ", 
+     "Black", ",", " ", 
+     RowBox[{"MapThread", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Text", "[", 
+         RowBox[{"#2", ",", " ", 
+          RowBox[{"1.2", " ", "#1"}]}], "]"}], " ", "&"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"states", ",", " ", "names"}], "}"}]}], "]"}]}], "}"}], ",", 
+   "\n", "  ", 
+   RowBox[{"PlotRange", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "0.3"}], ",", " ", "1.5"}], "}"}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"-", "1"}], ",", " ", "1.3"}], "}"}]}], "}"}]}], ",", " ", 
+   RowBox[{"ImageSize", " ", "->", " ", "220"}]}], "]"}]}], "Input",
+ CellLabel->"In[3]:="],
+
+Cell[BoxData[
+ GraphicsBox[
+  {RGBColor[0, 0, 1], Thickness[
+   Large], {ArrowBox[{{0, 0}, {1, 0}}], ArrowBox[{{0, 0}, {0, 1}}], 
+    ArrowBox[NCache[{{0, 0}, {2^Rational[-1, 2], 2^Rational[-1, 2]}}, {{0, 
+       0}, {0.7071067811865475, 0.7071067811865475}}]], 
+    ArrowBox[NCache[{{0, 0}, {2^Rational[-1, 2], -2^Rational[-1, 2]}}, {{0, 
+       0}, {0.7071067811865475, -0.7071067811865475}}]]}, 
+   {GrayLevel[0], InsetBox["\<\"path 1\"\>", {1.2, 0.}], 
+    InsetBox["\<\"path 2\"\>", {0., 1.2}], 
+    InsetBox["\<\"equal\"\>", {0.8485281374238569, 0.8485281374238569}], 
+    InsetBox["\<\"opposite\"\>", {0.8485281374238569, -0.8485281374238569}]}},
+  
+  ImageSize->220,
+  PlotRange->{{-0.3, 1.5}, {-1, 1.3}}]], "Output",
+ CellLabel->"Out[5]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["States and settings make a table", "Section"],
+
+Cell["\<\
+The receiver has two settings. The first looks at the two paths. The second \
+joins them on a beam splitter first. Each setting has two detectors, and each \
+detector is an arrow too.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"settings", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"1", ",", " ", "0"}], "}"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"0", ",", " ", "1"}], "}"}]}], "}"}], ",", "\n", "   ", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"1", ",", " ", "1"}], "}"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"1", ",", " ", 
+          RowBox[{"-", "1"}]}], "}"}]}], "}"}], "/", 
+      RowBox[{"Sqrt", "[", "2", "]"}]}]}], "}"}]}], ";"}]], "Input",
+ CellLabel->"In[6]:="],
+
+Cell[TextData[{
+ "With the package: ",
+ Cell[BoxData[
+ "PrepareMeasureBehavior"], "InlineCode"],
+ " gives the exact chances. Each row is one state, each column is one \
+setting, and each entry lists the chances of the two detectors."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"table", " ", "=", " ", 
+  RowBox[{"PrepareMeasureBehavior", "[", 
+   RowBox[{"states", ",", " ", "settings"}], "]"}]}]], "Input",
+ CellLabel->"In[7]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       FractionBox["1", "2"], ",", 
+       FractionBox["1", "2"]}], "}"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       FractionBox["1", "2"], ",", 
+       FractionBox["1", "2"]}], "}"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       FractionBox["1", "2"], ",", 
+       FractionBox["1", "2"]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", "0"}], "}"}]}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+       FractionBox["1", "2"], ",", 
+       FractionBox["1", "2"]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", "1"}], "}"}]}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[7]="]
+}, Open  ]],
+
+Cell[TextData[{
+ Cell[BoxData[
+ "TableForm"], "InlineCode"],
+ " shows it with names. This is plain Wolfram Language."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"TableForm", "[", 
+  RowBox[{
+   RowBox[{"Map", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Row", "[", 
+       RowBox[{"#", ",", " ", "\"\<, \>\""}], "]"}], " ", "&"}], ",", " ", 
+     "table", ",", " ", 
+     RowBox[{"{", "2", "}"}]}], "]"}], ",", " ", 
+   RowBox[{"TableHeadings", " ", "->", "\n", "   ", 
+    RowBox[{"{", 
+     RowBox[{"names", ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<setting 1\>\"", ",", " ", "\"\<setting 2\>\""}], "}"}]}], 
+     "}"}]}]}], "]"}]], "Input",
+ CellLabel->"In[8]:="],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      StyleBox["\[Null]",
+       ShowStringCharacters->False], 
+      TagBox["\<\"setting 1\"\>",
+       HoldForm], 
+      TagBox["\<\"setting 2\"\>",
+       HoldForm]},
+     {
+      TagBox["\<\"path 1\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", "1", "0"},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", 
+        FractionBox["1", "2"], 
+        FractionBox["1", "2"]},
+       "RowWithSeparators"]},
+     {
+      TagBox["\<\"path 2\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", "0", "1"},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", 
+        FractionBox["1", "2"], 
+        FractionBox["1", "2"]},
+       "RowWithSeparators"]},
+     {
+      TagBox["\<\"equal\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", 
+        FractionBox["1", "2"], 
+        FractionBox["1", "2"]},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", "1", "0"},
+       "RowWithSeparators"]},
+     {
+      TagBox["\<\"opposite\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", 
+        FractionBox["1", "2"], 
+        FractionBox["1", "2"]},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", "0", "1"},
+       "RowWithSeparators"]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {False, True, {False}, False}, 
+      "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {OutputFormsDump`HeadedRows, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {{"path 1", "path 2", "equal", "opposite"}, {
+      "setting 1", "setting 2"}}]]]], "Output",
+ CellLabel->
+  "Out[8]//TableForm="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["A copy with two symbols", "Section"],
+
+Cell["\<\
+Now there is no photon. The sender knows the state and sends the symbol a or \
+b. The receiver knows the symbol and the setting. Before each trial both read \
+the same random draw, which picks one of two plans. The code is a plain \
+association with four parts.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"code", " ", "=", " ", 
+   RowBox[{"<|", 
+    RowBox[{
+     RowBox[{"\"\<Alphabet\>\"", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<a\>\"", ",", " ", "\"\<b\>\""}], "}"}]}], ",", "\n", 
+     "   ", 
+     RowBox[{"\"\<Weights\>\"", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"1", "/", "2"}], ",", " ", 
+        RowBox[{"1", "/", "2"}]}], "}"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<Encoder\>\"", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"\"\<a\>\"", ",", " ", "\"\<b\>\"", ",", " ", "\"\<a\>\"", ",",
+           " ", "\"\<b\>\""}], "}"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"\"\<a\>\"", ",", " ", "\"\<b\>\"", ",", " ", "\"\<b\>\"", ",",
+           " ", "\"\<a\>\""}], "}"}]}], "}"}]}], ",", "\n", "   ", 
+     RowBox[{"\"\<Decoder\>\"", " ", "->", " ", 
+      RowBox[{"{", "\n", "     ", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0"}], "}"}]}], "}"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"0", ",", " ", "1"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", " ", "1"}], "}"}]}], "}"}]}], "}"}], ",", "\n",
+         "     ", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"0", ",", " ", "1"}], "}"}]}], "}"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"{", 
+             RowBox[{"0", ",", " ", "1"}], "}"}], ",", " ", 
+            RowBox[{"{", 
+             RowBox[{"1", ",", " ", "0"}], "}"}]}], "}"}]}], "}"}]}], 
+       "}"}]}]}], "|>"}]}], ";"}]], "Input",
+ CellLabel->"In[9]:="],
+
+Cell[TextData[{
+ "The encoder has one row for each plan and one symbol for each state. The \
+decoder lists, for each plan, symbol and setting, the chances of the two \
+answers. With the package: ",
+ Cell[BoxData[
+ "PrepareMeasureBehavior"], "InlineCode"],
+ " also gives the table of a code. It is the table of the light."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"PrepareMeasureBehavior", "[", "code", "]"}], " ", "===", " ", 
+  "table"}]], "Input",
+ CellLabel->"In[10]:="],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[10]="]
+}, Open  ]],
+
+Cell[TextData[{
+ Cell[BoxData[
+ "ClassicalSimulationCertificateQ"], "InlineCode"],
+ ", also from the package, makes this comparison for any table and any code, \
+with exact numbers."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ClassicalSimulationCertificateQ", "[", 
+  RowBox[{"table", ",", " ", "code"}], "]"}]], "Input",
+ CellLabel->"In[11]:="],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[11]="]
+}, Open  ]],
+
+Cell["\<\
+If the two plans are not equally likely, the copy fails. The report names the \
+first wrong chance by state, setting and detector.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"uneven", " ", "=", " ", 
+   RowBox[{"Append", "[", 
+    RowBox[{"code", ",", " ", 
+     RowBox[{"\"\<Weights\>\"", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"2", "/", "3"}], ",", " ", 
+        RowBox[{"1", "/", "3"}]}], "}"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"ClassicalSimulationCertificateQ", "[", 
+  RowBox[{"table", ",", " ", "uneven", ",", " ", "\"\<Report\>\""}], 
+  "]"}]}], "Input",
+ CellLabel->"In[12]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"Capacity\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"Used\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"UsedSymbols\"\>", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"\<\"a\"\>", ",", "\<\"b\"\>"}], "}"}]}], ",", 
+   RowBox[{"\<\"MaximumGroups\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"Draws\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"Valid\"\>", "\[Rule]", "False"}], ",", 
+   RowBox[{"\<\"Reason\"\>", "\[Rule]", "\<\"Mismatch\"\>"}], ",", 
+   RowBox[{"\<\"FirstMismatch\"\>", "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"1", ",", "2", ",", "1"}], "}"}]}], ",", 
+   RowBox[{"\<\"Target\"\>", "\[Rule]", 
+    FractionBox["1", "2"]}], ",", 
+   RowBox[{"\<\"Actual\"\>", "\[Rule]", 
+    FractionBox["2", "3"]}]}], "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[13]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["How many symbols are needed?", "Section"],
+
+Cell[TextData[{
+ "With the package: ",
+ Cell[BoxData[
+ "SmallestAlphabet"], "InlineCode"],
+ " looks for the least number of symbols. For this table two are needed and \
+two are enough."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"KeyTake", "[", 
+  RowBox[{
+   RowBox[{"SmallestAlphabet", "[", "table", "]"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"\"\<Lower\>\"", ",", " ", "\"\<Upper\>\"", ",", 
+     " ", "\"\<Minimum\>\""}], "}"}]}], "]"}]], "Input",
+ CellLabel->"In[14]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"Lower\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"Upper\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"Minimum\"\>", "\[Rule]", "2"}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[14]="]
+}, Open  ]],
+
+Cell["\<\
+One number can change the answer. Take three states A, B and C and two \
+settings with two replies. Each row of the list below is one state and gives \
+its chance of reply 1 in the two settings. A and B answer in opposite ways, \
+and C gives reply 1 with the chances 1/3 and 2/3. Two symbols are enough.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"both", "[", "rows_", "]"}], " ", ":=", " ", 
+   RowBox[{"Map", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"#", ",", " ", 
+        RowBox[{"1", " ", "-", " ", "#"}]}], "}"}], " ", "&"}], ",", " ", 
+     "rows", ",", " ", 
+     RowBox[{"{", "2", "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"SmallestAlphabet", "[", "\n", "  ", 
+   RowBox[{"both", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"0", ",", " ", "1"}], "}"}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"1", ",", " ", "0"}], "}"}], ",", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"1", "/", "3"}], ",", " ", 
+        RowBox[{"2", "/", "3"}]}], "}"}]}], "}"}], "]"}], "]"}], 
+  "[", "\"\<Minimum\>\"", "]"}]}], "Input",
+ CellLabel->"In[15]:="],
+
+Cell[BoxData["2"], "Output",
+ CellLabel->"Out[16]="]
+}, Open  ]],
+
+Cell["Change 2/3 to 3/4 and a third symbol is needed.", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"three", " ", "=", " ", 
+   RowBox[{"SmallestAlphabet", "[", 
+    RowBox[{"both", "[", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{"0", ",", " ", "1"}], "}"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"1", ",", " ", "0"}], "}"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"1", "/", "3"}], ",", " ", 
+         RowBox[{"3", "/", "4"}]}], "}"}]}], "}"}], "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"three", "[", "\"\<Minimum\>\"", "]"}]}], "Input",
+ CellLabel->"In[17]:="],
+
+Cell[BoxData["3"], "Output",
+ CellLabel->"Out[18]="]
+}, Open  ]],
+
+Cell["\<\
+Why are two symbols not enough? The search returns a list of costs for the \
+replies as a proof. Every code with two symbols pays at least the first \
+number. This table pays only the second.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"three", "[", "\"\<LowerEvidence\>\"", "]"}], 
+    "[", "\"\<ClassicalFloor\>\"", "]"}], ",", "\n", " ", 
+   RowBox[{
+    RowBox[{"three", "[", "\"\<LowerEvidence\>\"", "]"}], 
+    "[", "\"\<Target\>\"", "]"}]}], "}"}]], "Input",
+ CellLabel->"In[19]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"1", ",", 
+   FractionBox["11", "12"]}], "}"}]], "Output",
+ CellLabel->"Out[19]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["The ring of nine pentagons", "Section"],
+
+Cell["\<\
+The talk asks the same question for the ring of nine pentagons with the word \
+ddt: ten states of light on three paths, 36 settings and three detectors. If \
+the receiver is turned by 60 degrees, four symbols are needed and are enough. \
+At 30 degrees five are needed and are enough.\
+\>", "Text"],
+
+Cell[TextData[{
+ "This was calculated with exact numbers. It was not checked in Lean and has \
+no outside review yet. The question and an example with five symbols come \
+from Schl\[ODoubleDot]sser and Kleinmann, ",
+ ButtonBox["arXiv:2603.01255",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://arxiv.org/abs/2603.01255"], None},
+  ButtonNote->"https://arxiv.org/abs/2603.01255"],
+ ". The notebook FindTheSmallestAlphabet goes through a small part of this \
+ring."
+}], "Text"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Try this", "Section"],
+
+Cell["\<\
+Write your own table. Each row is one state and lists its chance of reply 1 \
+at every setting. Use exact numbers from 0 to 1. Can you change the last two \
+rows so that four symbols are needed?\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"rows", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0", ",", " ", "1"}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", " ", "0"}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"1", "/", "2"}], ",", " ", 
+       RowBox[{"1", "/", "2"}]}], "}"}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"1", "/", "3"}], ",", " ", 
+       RowBox[{"1", "/", "4"}]}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{"KeyTake", "[", 
+  RowBox[{
+   RowBox[{"SmallestAlphabet", "[", 
+    RowBox[{"both", "[", "rows", "]"}], "]"}], ",", "\n", "  ", 
+   RowBox[{"{", 
+    RowBox[{"\"\<Lower\>\"", ",", " ", "\"\<Upper\>\"", ",", 
+     " ", "\"\<Minimum\>\""}], "}"}]}], "]"}]}], "Input",
+ CellLabel->"In[20]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"Lower\"\>", "\[Rule]", "3"}], ",", 
+   RowBox[{"\<\"Upper\"\>", "\[Rule]", "3"}], ",", 
+   RowBox[{"\<\"Minimum\"\>", "\[Rule]", "3"}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[21]="]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)

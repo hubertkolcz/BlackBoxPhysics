@@ -1,0 +1,632 @@
+{
+	"PackageVersion":"0.2.1",
+	"Version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+	"CertificateChecksPassed":true,
+	"RequestedChecksPassed":true,
+	"AllStagesRecomputedThisRun":true,
+	"CheckCounts":{
+		"construction":13,
+		"certificate":29,
+		"scalar-lemma":14,
+		"identification":12
+	},
+	"Stages":{
+		"Root":{
+			"Checks":[
+				{
+					"Name":"66 equations and 66 variables",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.68e-5,
+					"Kind":"construction"
+				},
+				{
+					"Name":"Exact primal-dual objective contact identity",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":2.0708e-3,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Exact rational input only with the full stated dimensions",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":5.743e-4,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Stated root-ball radius in the data equals 1\/10^30",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.17e-4,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Root residual budget",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.0594e-3,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Preconditioner norm budget",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":6.7771e-3,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Inverse residual budget",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":4.01545e-2,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Every defining polynomial has degree at most two",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":2.41e-5,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Quadratic bilinear budget",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":4.54924e-2,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Contraction and self-map scalar budgets",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":2.98e-4,
+					"Kind":"construction"
+				},
+				{
+					"Name":"Native symbolic telescoping",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":0.1441806,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Exact quantified epsilon-bound algebra",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":0.1030492,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Vanishing boundary term",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":6.9696e-3,
+					"Kind":"scalar-lemma"
+				}
+			],
+			"AllChecksPassed":true,
+			"Scope":"Native exact arithmetic and symbolic checks; universal analytic and inductive proof is separately documented.",
+			"ExpectedChecks":13,
+			"ManifestMatched":true,
+			"KindCounts":{
+				"construction":2,
+				"certificate":8,
+				"scalar-lemma":3
+			},
+			"ExpectedKindCounts":{
+				"construction":2,
+				"certificate":8,
+				"scalar-lemma":3
+			},
+			"Stage":"Root",
+			"Version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+			"SystemID":"Windows-x86-64",
+			"InputSHA256":{
+				"Checks\/Root.wl":"50a3d10a3972494044769a82958f03e9143756980f609878161ca6eb456463a0",
+				"Kernel\/DDTProof.wl":"f3de51ce0245027ab1868d2660149227116b3d6089652c6d0692c00fa02564b1",
+				"Kernel\/TransferSystem.wl":"e105ca35d9d256a21d22a2b12382414cc59772cf97b89c1e97d610fd3b7ee906",
+				"Data\/transfer-root.json":"e5a97b0de2e1e40d46b74611108b371aa62ee41ca0f505eb9c408fb1c563cf85"
+			},
+			"Seconds":0.7549924,
+			"Reused":false,
+			"CheckedAt":"2026-11-16T19:57:36Z"
+		},
+		"Certificate":{
+			"Checks":[
+				{
+					"Name":"Complete, uniquely keyed integer matrix tables",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":2.7059e-3,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Exact dimensions and integer entries",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.5217e-3,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Exhaustive classification of the six exceptional Q nodes",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":4.77e-5,
+					"Kind":"identification"
+				},
+				{
+					"Name":"All rational and safe-centre matrices are exactly symmetric",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":4.47941e-2,
+					"Kind":"construction"
+				},
+				{
+					"Name":"All 4087 regular Q blocks have positive leading minors",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":0.8250049,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"All 4093 regular R blocks have positive leading minors",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":0.4522064,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"All six shifted safe Q centres have positive leading minors",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.5034e-3,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Anchor perturbation fits strictly inside the safe-centre margin",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.74e-5,
+					"Kind":"construction"
+				},
+				{
+					"Name":"Complete exact policy tables and declared parameter box",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.39786e-2,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Every one of 24576 chosen moves is legal and satisfies its rate bound",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":0.9406282,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Three cycle rates sum exactly to four",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.72e-5,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Every cycle affine gap vanishes under T=D0+D1+D2",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.727e-4,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"All 8189 noncycle edges have exact slack at least 1\/200000",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.13268e-2,
+					"Kind":"certificate"
+				}
+			],
+			"AllChecksPassed":true,
+			"Scope":"Native exact arithmetic and symbolic checks; universal analytic and inductive proof is separately documented.",
+			"ExpectedChecks":13,
+			"ManifestMatched":true,
+			"KindCounts":{
+				"certificate":10,
+				"identification":1,
+				"construction":2
+			},
+			"ExpectedKindCounts":{
+				"certificate":10,
+				"identification":1,
+				"construction":2
+			},
+			"Stage":"Certificate",
+			"Version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+			"SystemID":"Windows-x86-64",
+			"InputSHA256":{
+				"Checks\/Certificate.wl":"2dac545a9fb3a56b665be9b251ba14fbfdbdf305dd885a9d13f2fcb19d77ae3f",
+				"Kernel\/DDTProof.wl":"f3de51ce0245027ab1868d2660149227116b3d6089652c6d0692c00fa02564b1",
+				"Kernel\/GlobalTile.wl":"27b60fba8f28044dbf2d7f302bf471234e8ef9bd3b7cf673dfc1fd65559b3173",
+				"Kernel\/Anchors.wl":"427b7d349e90b92478db58b18381561ce7117ed87ed3db44ced4dd897ec83448",
+				"Data\/global-matrices.json":"b1ea54d53c85dd1de1edb0969660dfed5cf74a182cc793635961e1724a076bdc",
+				"Data\/global-policy.json":"54d914d95ac0d46762ddc75b07d2126facff69479a353cc8e1a00fbcdbc49d1f"
+			},
+			"Seconds":2.9626805,
+			"Reused":false,
+			"CheckedAt":"2026-11-16T19:57:39Z"
+		},
+		"Transfer":{
+			"Checks":[
+				{
+					"Name":"Exact 66-coordinate input and factor-centre magnitude bound",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":9.37e-5,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"All six Gram quadratic forms equal explicit sums of squares",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.5021e-3,
+					"Kind":"construction"
+				},
+				{
+					"Name":"Real sums of squares are nonnegative",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.4529e-3,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"All twelve shifted three-by-three charts have positive leading minors",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":9.219e-4,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"All slack entries are affine with coefficient norm at most one",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.8609e-3,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Chart perturbation is strictly smaller than its verified margin",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":6.93e-5,
+					"Kind":"construction"
+				},
+				{
+					"Name":"All nine pivot coordinates are positive throughout the root box",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":2.319e-4,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Two-column pivot determinants have their claimed exact factorization",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.5377e-3,
+					"Kind":"construction"
+				},
+				{
+					"Name":"Symmetry supplies the missing stationarity equation",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.4543e-3,
+					"Kind":"identification"
+				},
+				{
+					"Name":"S and W have the identical common V,B,P block",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":7.45e-5,
+					"Kind":"identification"
+				},
+				{
+					"Name":"Outgoing charts match the next incoming charts with the d,d,t orientation",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":7.42e-5,
+					"Kind":"identification"
+				},
+				{
+					"Name":"All five actual pentagon edges have zero primal entries",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":5.29e-5,
+					"Kind":"construction"
+				},
+				{
+					"Name":"All fifteen centre anchors lie within 1\/10^12 of the stated rationals",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":9.347e-4,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Product perturbation identity and its scalar budget",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.6116e-3,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Each anchor is a homogeneous quadratic with at most three unit-coefficient products",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.4135e-3,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Root-box anchor perturbation fits inside the 2\/10^12 enclosure",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":8.11e-5,
+					"Kind":"construction"
+				},
+				{
+					"Name":"Anchor apices imply the exact global-value enclosure",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":6.2884e-3,
+					"Kind":"certificate"
+				}
+			],
+			"AllChecksPassed":true,
+			"Scope":"Native exact arithmetic and symbolic checks; universal analytic and inductive proof is separately documented.",
+			"ExpectedChecks":17,
+			"ManifestMatched":true,
+			"KindCounts":{
+				"certificate":7,
+				"construction":5,
+				"scalar-lemma":2,
+				"identification":3
+			},
+			"ExpectedKindCounts":{
+				"certificate":7,
+				"construction":5,
+				"scalar-lemma":2,
+				"identification":3
+			},
+			"Stage":"Transfer",
+			"Version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+			"SystemID":"Windows-x86-64",
+			"InputSHA256":{
+				"Checks\/Transfer.wl":"b8dc4f935a9e66615589039050e4dad63f27e85c6b8795ec13667d52b03e1637",
+				"Kernel\/DDTProof.wl":"f3de51ce0245027ab1868d2660149227116b3d6089652c6d0692c00fa02564b1",
+				"Kernel\/TransferSystem.wl":"e105ca35d9d256a21d22a2b12382414cc59772cf97b89c1e97d610fd3b7ee906",
+				"Kernel\/Anchors.wl":"427b7d349e90b92478db58b18381561ce7117ed87ed3db44ced4dd897ec83448",
+				"Data\/transfer-root.json":"e5a97b0de2e1e40d46b74611108b371aa62ee41ca0f505eb9c408fb1c563cf85"
+			},
+			"Seconds":5.98515e-2,
+			"Reused":false,
+			"CheckedAt":"2026-11-16T19:57:39Z"
+		},
+		"Structure":{
+			"Checks":[
+				{
+					"Name":"Package transition matrices (from the four new-edge constraints (A22)) equal the D5 matrices",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.6723e-3,
+					"Kind":"identification"
+				},
+				{
+					"Name":"Every allowed ddt move satisfies the periodic upper potential bound",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":9.828e-4,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"The periodic lower path closes with gains 2,1,1 and equality at every step",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.277e-4,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Uniform state-potential bounds and seed cardinality budget",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":2.49e-5,
+					"Kind":"construction"
+				},
+				{
+					"Name":"Generic global tile has exactly the required diagonal and handle masses",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":6.6e-5,
+					"Kind":"identification"
+				},
+				{
+					"Name":"All five local nonedge entries vanish and apex has the claimed value",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.65e-5,
+					"Kind":"identification"
+				},
+				{
+					"Name":"All memory edges identify the shared interface and the next letter",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":4.4596e-2,
+					"Kind":"identification"
+				},
+				{
+					"Name":"Seed memories have interface zero and the correct current letter",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.34e-5,
+					"Kind":"construction"
+				},
+				{
+					"Name":"Cycle transfer masses equal global-interface masses modulo the literal root equations",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.711e-4,
+					"Kind":"identification"
+				},
+				{
+					"Name":"Cycle support identities are exactly defining constraints",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":4.05e-5,
+					"Kind":"construction"
+				},
+				{
+					"Name":"All 8192 memory edges: shared-vertex diagonal and handle masses of consecutive tiles sum to one in the orientation of the literal graph",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":0.2247327,
+					"Kind":"identification"
+				},
+				{
+					"Name":"All phase apex enclosures imply the policy parameter box",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":0.1034954,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"Universal scalar perturbation estimate used in the row-sum proof",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":7.1909e-3,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Universal augmented-primal scalar inequality",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":2.7271e-3,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Scalar identity used in the positive-apex Schur-complement step",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":6.87e-5,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Interval affine upper-bound rule for either coefficient sign",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":3.553e-3,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Combining the two local inequalities eliminates the intermediate rate",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":2.0867e-3,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Telescoping increment induction step and base",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":8.44e-5,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Universal word-independent epsilon algebra",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":4.1538e-3,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Periodic sums have mean one third of their total in every residue class",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.37977e-2,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Independence upper and lower bounds have the same limit",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":2.3183e-3,
+					"Kind":"scalar-lemma"
+				},
+				{
+					"Name":"Difference of the periodic means is the stated gap",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":5.84e-5,
+					"Kind":"construction"
+				},
+				{
+					"Name":"Portable data consist of exactly 110918 integers in the nine printed-table conventions",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":6.4872e-3,
+					"Kind":"certificate"
+				},
+				{
+					"Name":"All nine EN exposition tables equal the actual portable native input data",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.5938658,
+					"Kind":"identification"
+				},
+				{
+					"Name":"All nine PL exposition tables equal the actual portable native input data",
+					"Passed":true,
+					"Result":"True",
+					"Seconds":1.4245108,
+					"Kind":"identification"
+				}
+			],
+			"AllChecksPassed":true,
+			"Scope":"Finite exhaustive object identifications and explicit real-algebra\/limit\/induction-step identities; not an interpreted proof of all universal graph and analysis assertions.",
+			"ExpectedChecks":25,
+			"ManifestMatched":true,
+			"KindCounts":{
+				"identification":8,
+				"certificate":4,
+				"construction":4,
+				"scalar-lemma":9
+			},
+			"ExpectedKindCounts":{
+				"identification":8,
+				"certificate":4,
+				"construction":4,
+				"scalar-lemma":9
+			},
+			"Stage":"Structure",
+			"Version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+			"SystemID":"Windows-x86-64",
+			"InputSHA256":{
+				"Checks\/Structure.wl":"9e9523178309b96e4822224aeadbc206dd8b694d1047990bb3db0709ad3effdb",
+				"Kernel\/DDTProof.wl":"f3de51ce0245027ab1868d2660149227116b3d6089652c6d0692c00fa02564b1",
+				"Kernel\/TransferSystem.wl":"e105ca35d9d256a21d22a2b12382414cc59772cf97b89c1e97d610fd3b7ee906",
+				"Kernel\/GlobalTile.wl":"27b60fba8f28044dbf2d7f302bf471234e8ef9bd3b7cf673dfc1fd65559b3173",
+				"Kernel\/Anchors.wl":"427b7d349e90b92478db58b18381561ce7117ed87ed3db44ced4dd897ec83448",
+				"Data\/transfer-root.json":"e5a97b0de2e1e40d46b74611108b371aa62ee41ca0f505eb9c408fb1c563cf85",
+				"Data\/global-matrices.json":"b1ea54d53c85dd1de1edb0969660dfed5cf74a182cc793635961e1724a076bdc",
+				"Data\/global-policy.json":"54d914d95ac0d46762ddc75b07d2126facff69479a353cc8e1a00fbcdbc49d1f",
+				"Proof\/Proof-EN.md":"b43a264678505622754a8ce065919739b4f3e922c43c3eba6073e833ba3a8677",
+				"Proof\/Proof-PL.md":"4a249c7ce57008ff18f78c47fd46cf2f64dd0c5257b36ef1398e3fe4e3020dae"
+			},
+			"Seconds":4.1433302,
+			"Reused":false,
+			"CheckedAt":"2026-11-16T19:57:43Z"
+		}
+	},
+	"FullNativeFormalProofVerified":false,
+	"OpenNativeFormalObligations":[
+		"Interpreted native proof of contraction, completeness and the isolated root's existence and uniqueness",
+		"Interpreted arbitrary-dimension PSD, theta and positive-definite-block completion arguments",
+		"Interpreted induction linking the literal graphs and all finite certificate paths for every length",
+		"Native composition of these universal arguments into the all-word theorem and attainment"
+	],
+	"TrustScope":"Exact WL computations plus separately supplied analytic and inductive mathematical arguments. Finite success does not certify the complete theorem as a native proof object. Reused stage records are trusted files, not recomputations."
+}

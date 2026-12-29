@@ -1,0 +1,213 @@
+{
+	"Checks":[
+		{
+			"Name":"Package transition matrices (from the four new-edge constraints (A22)) equal the D5 matrices",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.6723e-3,
+			"Kind":"identification"
+		},
+		{
+			"Name":"Every allowed ddt move satisfies the periodic upper potential bound",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":9.828e-4,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"The periodic lower path closes with gains 2,1,1 and equality at every step",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.277e-4,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Uniform state-potential bounds and seed cardinality budget",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":2.49e-5,
+			"Kind":"construction"
+		},
+		{
+			"Name":"Generic global tile has exactly the required diagonal and handle masses",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":6.6e-5,
+			"Kind":"identification"
+		},
+		{
+			"Name":"All five local nonedge entries vanish and apex has the claimed value",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.65e-5,
+			"Kind":"identification"
+		},
+		{
+			"Name":"All memory edges identify the shared interface and the next letter",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":4.4596e-2,
+			"Kind":"identification"
+		},
+		{
+			"Name":"Seed memories have interface zero and the correct current letter",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.34e-5,
+			"Kind":"construction"
+		},
+		{
+			"Name":"Cycle transfer masses equal global-interface masses modulo the literal root equations",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.711e-4,
+			"Kind":"identification"
+		},
+		{
+			"Name":"Cycle support identities are exactly defining constraints",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":4.05e-5,
+			"Kind":"construction"
+		},
+		{
+			"Name":"All 8192 memory edges: shared-vertex diagonal and handle masses of consecutive tiles sum to one in the orientation of the literal graph",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":0.2247327,
+			"Kind":"identification"
+		},
+		{
+			"Name":"All phase apex enclosures imply the policy parameter box",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":0.1034954,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Universal scalar perturbation estimate used in the row-sum proof",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":7.1909e-3,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Universal augmented-primal scalar inequality",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":2.7271e-3,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Scalar identity used in the positive-apex Schur-complement step",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":6.87e-5,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Interval affine upper-bound rule for either coefficient sign",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.553e-3,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Combining the two local inequalities eliminates the intermediate rate",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":2.0867e-3,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Telescoping increment induction step and base",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":8.44e-5,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Universal word-independent epsilon algebra",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":4.1538e-3,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Periodic sums have mean one third of their total in every residue class",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.37977e-2,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Independence upper and lower bounds have the same limit",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":2.3183e-3,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Difference of the periodic means is the stated gap",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":5.84e-5,
+			"Kind":"construction"
+		},
+		{
+			"Name":"Portable data consist of exactly 110918 integers in the nine printed-table conventions",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":6.4872e-3,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"All nine EN exposition tables equal the actual portable native input data",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.5938658,
+			"Kind":"identification"
+		},
+		{
+			"Name":"All nine PL exposition tables equal the actual portable native input data",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.4245108,
+			"Kind":"identification"
+		}
+	],
+	"AllChecksPassed":true,
+	"Scope":"Finite exhaustive object identifications and explicit real-algebra\/limit\/induction-step identities; not an interpreted proof of all universal graph and analysis assertions.",
+	"ExpectedChecks":25,
+	"ManifestMatched":true,
+	"KindCounts":{
+		"identification":8,
+		"certificate":4,
+		"construction":4,
+		"scalar-lemma":9
+	},
+	"ExpectedKindCounts":{
+		"identification":8,
+		"certificate":4,
+		"construction":4,
+		"scalar-lemma":9
+	},
+	"Stage":"Structure",
+	"Version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+	"SystemID":"Windows-x86-64",
+	"InputSHA256":{
+		"Checks\/Structure.wl":"9e9523178309b96e4822224aeadbc206dd8b694d1047990bb3db0709ad3effdb",
+		"Kernel\/DDTProof.wl":"f3de51ce0245027ab1868d2660149227116b3d6089652c6d0692c00fa02564b1",
+		"Kernel\/TransferSystem.wl":"e105ca35d9d256a21d22a2b12382414cc59772cf97b89c1e97d610fd3b7ee906",
+		"Kernel\/GlobalTile.wl":"27b60fba8f28044dbf2d7f302bf471234e8ef9bd3b7cf673dfc1fd65559b3173",
+		"Kernel\/Anchors.wl":"427b7d349e90b92478db58b18381561ce7117ed87ed3db44ced4dd897ec83448",
+		"Data\/transfer-root.json":"e5a97b0de2e1e40d46b74611108b371aa62ee41ca0f505eb9c408fb1c563cf85",
+		"Data\/global-matrices.json":"b1ea54d53c85dd1de1edb0969660dfed5cf74a182cc793635961e1724a076bdc",
+		"Data\/global-policy.json":"54d914d95ac0d46762ddc75b07d2126facff69479a353cc8e1a00fbcdbc49d1f",
+		"Proof\/Proof-EN.md":"b43a264678505622754a8ce065919739b4f3e922c43c3eba6073e833ba3a8677",
+		"Proof\/Proof-PL.md":"4a249c7ce57008ff18f78c47fd46cf2f64dd0c5257b36ef1398e3fe4e3020dae"
+	},
+	"Seconds":4.1433302,
+	"Reused":false,
+	"CheckedAt":"2026-11-16T19:57:43Z"
+}

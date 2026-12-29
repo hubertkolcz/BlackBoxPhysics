@@ -1,0 +1,152 @@
+{
+	"Checks":[
+		{
+			"Name":"Exact 66-coordinate input and factor-centre magnitude bound",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":9.37e-5,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"All six Gram quadratic forms equal explicit sums of squares",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.5021e-3,
+			"Kind":"construction"
+		},
+		{
+			"Name":"Real sums of squares are nonnegative",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.4529e-3,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"All twelve shifted three-by-three charts have positive leading minors",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":9.219e-4,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"All slack entries are affine with coefficient norm at most one",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.8609e-3,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Chart perturbation is strictly smaller than its verified margin",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":6.93e-5,
+			"Kind":"construction"
+		},
+		{
+			"Name":"All nine pivot coordinates are positive throughout the root box",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":2.319e-4,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Two-column pivot determinants have their claimed exact factorization",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":3.5377e-3,
+			"Kind":"construction"
+		},
+		{
+			"Name":"Symmetry supplies the missing stationarity equation",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.4543e-3,
+			"Kind":"identification"
+		},
+		{
+			"Name":"S and W have the identical common V,B,P block",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":7.45e-5,
+			"Kind":"identification"
+		},
+		{
+			"Name":"Outgoing charts match the next incoming charts with the d,d,t orientation",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":7.42e-5,
+			"Kind":"identification"
+		},
+		{
+			"Name":"All five actual pentagon edges have zero primal entries",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":5.29e-5,
+			"Kind":"construction"
+		},
+		{
+			"Name":"All fifteen centre anchors lie within 1\/10^12 of the stated rationals",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":9.347e-4,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Product perturbation identity and its scalar budget",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.6116e-3,
+			"Kind":"scalar-lemma"
+		},
+		{
+			"Name":"Each anchor is a homogeneous quadratic with at most three unit-coefficient products",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":1.4135e-3,
+			"Kind":"certificate"
+		},
+		{
+			"Name":"Root-box anchor perturbation fits inside the 2\/10^12 enclosure",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":8.11e-5,
+			"Kind":"construction"
+		},
+		{
+			"Name":"Anchor apices imply the exact global-value enclosure",
+			"Passed":true,
+			"Result":"True",
+			"Seconds":6.2884e-3,
+			"Kind":"certificate"
+		}
+	],
+	"AllChecksPassed":true,
+	"Scope":"Native exact arithmetic and symbolic checks; universal analytic and inductive proof is separately documented.",
+	"ExpectedChecks":17,
+	"ManifestMatched":true,
+	"KindCounts":{
+		"certificate":7,
+		"construction":5,
+		"scalar-lemma":2,
+		"identification":3
+	},
+	"ExpectedKindCounts":{
+		"certificate":7,
+		"construction":5,
+		"scalar-lemma":2,
+		"identification":3
+	},
+	"Stage":"Transfer",
+	"Version":"15.0.1 for Microsoft Windows (64-bit) (July 2, 2026)",
+	"SystemID":"Windows-x86-64",
+	"InputSHA256":{
+		"Checks\/Transfer.wl":"b8dc4f935a9e66615589039050e4dad63f27e85c6b8795ec13667d52b03e1637",
+		"Kernel\/DDTProof.wl":"f3de51ce0245027ab1868d2660149227116b3d6089652c6d0692c00fa02564b1",
+		"Kernel\/TransferSystem.wl":"e105ca35d9d256a21d22a2b12382414cc59772cf97b89c1e97d610fd3b7ee906",
+		"Kernel\/Anchors.wl":"427b7d349e90b92478db58b18381561ce7117ed87ed3db44ced4dd897ec83448",
+		"Data\/transfer-root.json":"e5a97b0de2e1e40d46b74611108b371aa62ee41ca0f505eb9c408fb1c563cf85"
+	},
+	"Seconds":5.98515e-2,
+	"Reused":false,
+	"CheckedAt":"2026-11-16T19:57:39Z"
+}

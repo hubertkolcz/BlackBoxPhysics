@@ -1,0 +1,2588 @@
+{
+ "Schema": "BlackBoxPhysics.Slides.v1",
+ "Slides": 83,
+ "Pages": {
+  "7": [
+   {
+    "Shows": "The set on the slide has 31 directions, one for each question.",
+    "Origin": "recomputed",
+    "Case": "noise",
+    "Fields": [
+     "Directions.Directions"
+    ]
+   },
+   {
+    "Shows": "Three of the 31 directions are at right angles to each other, and the list on the slide fails for these three.",
+    "Origin": "certificate",
+    "Case": "reference",
+    "Fields": [
+     "KS.Axes",
+     "KS.DrawnList.FailingDirections"
+    ]
+   }
+  ],
+  "8": [
+   {
+    "Shows": "The 31 directions contain 17 triples and 71 pairs at right angles.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "KS.Triples",
+     "KS.Pairs"
+    ]
+   },
+   {
+    "Shows": "One list of yes and no answers obeys both rules in 16 of the 17 triples and fails in the last one.",
+    "Origin": "certificate",
+    "Case": "reference",
+    "Fields": [
+     "KS.DrawnList.Yes",
+     "KS.DrawnList.PairsWithTwoYes",
+     "KS.DrawnList.TriplesWithOneYes",
+     "KS.DrawnList.FailingTriples",
+     "KS.DrawnList.IsPartialSolution",
+     "KS.PartialSolutions",
+     "KS.Checks.drawnListHasNoDoubleYes",
+     "KS.Checks.drawnListFillsSixteenTriples",
+     "KS.Checks.drawnListFailsOnTheAxes",
+     "KS.Checks.drawnListIsAPartialSolution",
+     "KS.Checks.negative: any yes turned into no spoils a triple",
+     "KS.Checks.negative: any added yes makes a pair with two"
+    ]
+   },
+   {
+    "Shows": "In the failing triple P, Q, R every yes would stand at right angles to another yes.",
+    "Origin": "certificate",
+    "Case": "reference",
+    "Fields": [
+     "KS.Axes",
+     "KS.DrawnList.FailingTriples",
+     "KS.DrawnList.FailingDirections",
+     "KS.DrawnList.AxisControls.P.AxisYes.PairsWithTwoYes",
+     "KS.DrawnList.AxisControls.Q.AxisYes.PairsWithTwoYes",
+     "KS.DrawnList.AxisControls.R.AxisYes.PairsWithTwoYes",
+     "KS.Checks.controlAxisYesMakesDoubleYes"
+    ]
+   },
+   {
+    "Shows": "P must be no, because a direction at right angles to P already has a yes.",
+    "Origin": "certificate",
+    "Case": "reference",
+    "Fields": [
+     "KS.DrawnList.BlockingPairs.P",
+     "KS.Checks.drawnPartnersBlockTheAxes",
+     "KS.DrawnList.AxisControls.P.YesAtRightAngles",
+     "KS.DrawnList.AxisControls.P.FailingTriplesWithoutPartner",
+     "KS.DrawnList.AxisControls.P.AxisYesTheOthersNo.PairsWithTwoYes",
+     "KS.Checks.controlPartnerIsNotTheOnlyOne",
+     "KS.Checks.controlPartnerNoSpoilsOtherTriples",
+     "KS.Checks.controlAxisIsFreeWithoutAllOfThem"
+    ]
+   },
+   {
+    "Shows": "Q must be no, because a direction at right angles to Q already has a yes.",
+    "Origin": "certificate",
+    "Case": "reference",
+    "Fields": [
+     "KS.DrawnList.BlockingPairs.Q",
+     "KS.Checks.drawnPartnersBlockTheAxes",
+     "KS.DrawnList.AxisControls.Q.YesAtRightAngles",
+     "KS.DrawnList.AxisControls.Q.FailingTriplesWithoutPartner",
+     "KS.DrawnList.AxisControls.Q.AxisYesTheOthersNo.PairsWithTwoYes",
+     "KS.Checks.controlPartnerIsNotTheOnlyOne",
+     "KS.Checks.controlPartnerNoSpoilsOtherTriples",
+     "KS.Checks.controlAxisIsFreeWithoutAllOfThem"
+    ]
+   },
+   {
+    "Shows": "R must be no as well, so the triple P, Q, R has three answers no and the list fails.",
+    "Origin": "certificate",
+    "Case": "reference",
+    "Fields": [
+     "KS.DrawnList.BlockingPairs.R",
+     "KS.DrawnList.FailingTriples",
+     "KS.DrawnList.FailingDirections",
+     "KS.Checks.drawnListFailsOnTheAxes",
+     "KS.Checks.drawnPartnersBlockTheAxes",
+     "KS.DrawnList.AxisControls.R.YesAtRightAngles",
+     "KS.DrawnList.AxisControls.R.FailingTriplesWithoutPartner",
+     "KS.DrawnList.AxisControls.R.AxisYesTheOthersNo.PairsWithTwoYes",
+     "KS.Checks.controlPartnerIsNotTheOnlyOne",
+     "KS.Checks.controlPartnerNoSpoilsOtherTriples",
+     "KS.Checks.controlAxisIsFreeWithoutAllOfThem"
+    ]
+   },
+   {
+    "Shows": "There are 31 directions, so there are 2^31 lists of answers.",
+    "Origin": "recomputed",
+    "Case": "noise",
+    "Fields": [
+     "Directions.Directions"
+    ]
+   },
+   {
+    "Shows": "No list of answers obeys both rules for all 31 directions; without the rule for triples a list exists.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "KS.Satisfiable",
+     "KS.Checks.controlPairRuleAloneCanBeMet"
+    ]
+   }
+  ],
+  "9": [
+   {
+    "Shows": "The set on the slide has 31 directions, and five of them are numbered.",
+    "Origin": "recomputed",
+    "Case": "noise",
+    "Fields": [
+     "Directions.Directions"
+    ]
+   },
+   {
+    "Shows": "Five of the 31 directions form a pentagon in which neighbours are at right angles.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "KS.InducedPentagon",
+     "KS.Valid"
+    ]
+   },
+   {
+    "Shows": "For five questions in a pentagon there are lists that obey the rules.",
+    "Origin": "recomputed",
+    "Case": "foundations",
+    "Fields": [
+     "Events.Lists"
+    ]
+   }
+  ],
+  "12": [
+   {
+    "Shows": "The five yes events and their exclusive pairs form a pentagon.",
+    "Origin": "recomputed",
+    "Case": "foundations",
+    "Fields": [
+     "Events.Events",
+     "Events.Edges",
+     "Events.Checks.eventsFormThePentagon"
+    ]
+   }
+  ],
+  "14": [
+   {
+    "Shows": "A fixed list can mark at most two events of the pentagon.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Independent.Size"
+    ]
+   },
+   {
+    "Shows": "Five lists reach two marks.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Independent.Count",
+     "Independent.Sets"
+    ]
+   },
+   {
+    "Shows": "One of the best lists marks the events 1 and 3.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Independent.Sets.1"
+    ]
+   }
+  ],
+  "15": [
+   {
+    "Shows": "The sum of the five yes chances is at most 2 for every mixture of fixed lists.",
+    "Origin": "recomputed",
+    "Case": "foundations",
+    "Fields": [
+     "Events.Inequality",
+     "Events.Bound"
+    ]
+   },
+   {
+    "Shows": "The best lists have two marks, and no list has more.",
+    "Origin": "recomputed",
+    "Case": "foundations",
+    "Fields": [
+     "Events.LargestLists",
+     "Events.Bound"
+    ]
+   }
+  ],
+  "16": [
+   {
+    "Shows": "If only the five pairs limit the chances, the sum can reach 5/2, with the chance 1/2 for every event.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "ThreeBounds.Exclusivity",
+     "HalfRow.Rate",
+     "HalfRow.Sum",
+     "HalfRow.SumExact"
+    ]
+   },
+   {
+    "Shows": "The list limit of the pentagon is 2.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "ThreeBounds.Classical"
+    ]
+   }
+  ],
+  "17": [
+   {
+    "Shows": "The three limits of the pentagon are 2 for lists, Sqrt[5] for quantum theory and 5/2 for the pairs alone.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "ThreeBounds.Classical",
+     "ThreeBounds.QuantumExact",
+     "ThreeBounds.Exclusivity"
+    ]
+   },
+   {
+    "Shows": "The gap of the pentagon is the quantum limit minus the list limit, Sqrt[5] - 2.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "ThreeBounds.Gap",
+     "ThreeBounds.GapExact"
+    ]
+   }
+  ],
+  "18": [
+   {
+    "Shows": "No graph with fewer than five vertices has a gap, and the triangle and the square show why.",
+    "Origin": "recomputed",
+    "Case": "foundations",
+    "Fields": [
+     "SmallGraphs.GraphsChecked",
+     "SmallGraphs.GraphsWithRoomForAGap",
+     "SmallGraphs.Triangle.Classical",
+     "SmallGraphs.Triangle.CliqueCover",
+     "SmallGraphs.Square.Classical",
+     "SmallGraphs.Square.CliqueCover"
+    ]
+   },
+   {
+    "Shows": "The pentagon has the list limit 2, the quantum limit Sqrt[5] and a gap of about 0.236.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "ThreeBounds.Classical",
+     "ThreeBounds.QuantumExact",
+     "ThreeBounds.Gap"
+    ]
+   }
+  ],
+  "20": [
+   {
+    "Shows": "The chance of yes is the squared length of the projection of one unit arrow on another.",
+    "Origin": "recomputed",
+    "Case": "foundations",
+    "Fields": [
+     "Projection.ChanceFormula",
+     "Projection.HeightFormula",
+     "Projection.ChanceAtSixtyDegrees"
+    ]
+   }
+  ],
+  "21": [
+   {
+    "Shows": "If the state lies along arrow 1, the question of an arrow at a right angle never gets yes.",
+    "Origin": "recomputed",
+    "Case": "foundations",
+    "Fields": [
+     "Projection.OrthogonalChance",
+     "Projection.ZeroOverlapDegrees.1",
+     "Projection.TiltedChance"
+    ]
+   }
+  ],
+  "22": [
+   {
+    "Shows": "Seen along the axis, neighbours in the pentagon are two steps of 72 degrees apart, which is 144 degrees.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Umbrella.StepDegrees",
+     "Umbrella.Checks.stepsOf144",
+     "Umbrella.Checks.twoRimSteps"
+    ]
+   },
+   {
+    "Shows": "In space the arrows of neighbours are at right angles.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Umbrella.DotOfVectorsOneAndTwo",
+     "Umbrella.Checks.neighboursOrthogonal"
+    ]
+   }
+  ],
+  "23": [
+   {
+    "Shows": "The right angle between neighbours fixes the height h of the arrows by h^2 = 1/Sqrt[5].",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Umbrella.GoldLengthSquaredExact",
+     "Umbrella.SolvedHeightSquaredExact",
+     "Umbrella.StepDegrees.1",
+     "Umbrella.DotOfVectorsOneAndTwo",
+     "Umbrella.Checks.goldLengthSquared",
+     "Umbrella.Checks.vectorsOneAndTwoAtRightAngle",
+     "Umbrella.Checks.cosineOf144",
+     "Umbrella.Checks.equationGivesTheHeight"
+    ]
+   },
+   {
+    "Shows": "A smaller height opens the angle to more than 90 degrees, and a larger height closes it to less.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Umbrella.DrawnHeights",
+     "Umbrella.DrawnDots",
+     "Umbrella.DrawnAngleDegrees",
+     "Umbrella.Checks.lowHeightOpensMoreThan90",
+     "Umbrella.Checks.highHeightOpensLessThan90",
+     "Umbrella.Checks.drawnHeightsOnBothSides"
+    ]
+   }
+  ],
+  "24": [
+   {
+    "Shows": "All five arrows have the height at which neighbours are at right angles.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Umbrella.GoldLengthSquaredExact",
+     "Umbrella.DotOfVectorsOneAndTwo",
+     "Umbrella.Checks.initialViewHolds1To3",
+     "Umbrella.Checks.stepsOf144",
+     "Umbrella.Checks.twoRimSteps"
+    ]
+   },
+   {
+    "Shows": "Turning the view about the axis changes neither the height nor the right angles.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Umbrella.HeightSquaredByHold",
+     "Umbrella.ViewAngleDegrees",
+     "Umbrella.Checks.heightFixedOnEveryHold",
+     "Umbrella.Checks.shapeFixedOnEveryHold"
+    ]
+   },
+   {
+    "Shows": "After a full turn the picture is the same as at the start.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Umbrella.HeightSquaredByHold.73",
+     "Umbrella.Checks.returnedHolds73To75",
+     "Umbrella.DotOfVectorsOneAndTwo",
+     "Umbrella.Checks.stepsOf144",
+     "Umbrella.Checks.twoRimSteps"
+    ]
+   }
+  ],
+  "25": [
+   {
+    "Shows": "Ideal light gives every question the yes chance 1/Sqrt[5], and the five chances add to Sqrt[5].",
+    "Origin": "recomputed",
+    "Case": "early",
+    "Fields": [
+     "tables.exclusiveRow.2",
+     "tables.idealSum",
+     "checks.fixedListAndPairSampler"
+    ]
+   },
+   {
+    "Shows": "The two bars and their difference are the list limit 2, the quantum limit Sqrt[5] and the gap.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "ThreeBounds.Classical",
+     "ThreeBounds.QuantumExact",
+     "ThreeBounds.Gap"
+    ]
+   },
+   {
+    "Shows": "All five arrows have the same squared height 1/Sqrt[5] and the same angle to the state.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Umbrella.GoldLengthSquaredExact",
+     "Umbrella.AngleToStateDegrees",
+     "Umbrella.Checks.goldLengthSquared"
+    ]
+   }
+  ],
+  "26": [
+   {
+    "Shows": "As the noise grows, the yes chances fall and the chance of neither event rises.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Noise.VisibilityPercent",
+     "Noise.YesThousandths",
+     "Noise.NeitherThousandths",
+     "Noise.Checks.noiseSharesOnHolds7And8"
+    ]
+   },
+   {
+    "Shows": "Five equal chances of 2/5 give exactly the list limit 2.",
+    "Origin": "recomputed",
+    "Case": "noise",
+    "Fields": [
+     "Pentagon.ListSum",
+     "Pentagon.ListMeanExact"
+    ]
+   },
+   {
+    "Shows": "With 15 percent noise each yes chance is 0.85/Sqrt[5] + 0.15/3.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Noise.YesAt85Exact",
+     "Noise.Checks.exactAt85"
+    ]
+   },
+   {
+    "Shows": "With 15 percent noise every yes chance is still above 2/5, so the sum is above 2.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Noise.YesAt85Exact",
+     "Noise.YesThousandths.9",
+     "Noise.NeitherThousandths.9",
+     "Noise.SumAt85",
+     "Noise.Checks.eachYesAboveTwoFifths",
+     "Noise.Checks.sumAboveTwo",
+     "Noise.Checks.rowsSumToOne"
+    ]
+   }
+  ],
+  "27": [
+   {
+    "Shows": "Without a phase difference every click goes to the sum output.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Phase.LabelDegrees.1",
+     "Phase.SumPort.1",
+     "Phase.DifferencePort.1"
+    ]
+   },
+   {
+    "Shows": "The chances at the two outputs follow the phase difference from 0 to 180 degrees.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Phase.LabelDegrees",
+     "Phase.SumPort",
+     "Phase.DifferencePort"
+    ]
+   },
+   {
+    "Shows": "At a quarter turn both outputs have the chance 1/2.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Phase.LabelDegrees.24",
+     "Phase.SumPort.24",
+     "Phase.DifferencePort.24",
+     "Phase.Checks.quarterTurn"
+    ]
+   },
+   {
+    "Shows": "At half a turn every click goes to the difference output.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Phase.LabelDegrees.50",
+     "Phase.SumPort.50",
+     "Phase.DifferencePort.50",
+     "Phase.Checks.zeroAndHalfTurn"
+    ]
+   }
+  ],
+  "28": [
+   {
+    "Shows": "Three beam splitters with these angles measure setting 1.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Splitters.SettingOneDegrees",
+     "Splitters.Checks.settingOneAngles"
+    ]
+   }
+  ],
+  "29": [
+   {
+    "Shows": "The beam splitter angles of setting 1 and of setting 5 send event 1 to different detectors.",
+    "Origin": "recomputed",
+    "Case": "opening",
+    "Fields": [
+     "Splitters.SettingOneDegrees",
+     "Splitters.SettingFiveDegrees",
+     "Splitters.Checks.settingOneAngles",
+     "Splitters.Checks.settingFiveAngles"
+    ]
+   },
+   {
+    "Shows": "With ideal light event 1 has the same chance in both of its settings.",
+    "Origin": "recomputed",
+    "Case": "receiver",
+    "Fields": [
+     "Copies.IdealTable.1.1.1",
+     "Copies.IdealTable.1.5.2"
+    ]
+   },
+   {
+    "Shows": "In the published experiment event 1 has two slightly different rates, and the lower one is counted.",
+    "Origin": "measured",
+    "Case": "early",
+    "Fields": [
+     "published.eventRateAndErrorThousandths",
+     "published.firstMismatchThousandths",
+     "published.selectedThousandths"
+    ],
+    "Limit": "The readings were published by other authors in 2011. The author of this package measured nothing."
+   }
+  ],
+  "30": [
+   {
+    "Shows": "The ten published yes rates with their errors, two for each event.",
+    "Origin": "measured",
+    "Case": "early",
+    "Fields": [
+     "published.source",
+     "published.eventRateAndErrorThousandths",
+     "published.cyclicPairsThousandths"
+    ],
+    "Limit": "The readings were published by other authors in 2011. The author of this package measured nothing."
+   },
+   {
+    "Shows": "All ten published rates are above 2/5, the list limit per event.",
+    "Origin": "recomputed",
+    "Case": "early",
+    "Fields": [
+     "published.eventRateAndErrorThousandths",
+     "published.selectedThousandths"
+    ]
+   },
+   {
+    "Shows": "Divided by five, the list limit is 0.4 and the quantum limit is about 0.447.",
+    "Origin": "recomputed",
+    "Case": "noise",
+    "Fields": [
+     "Pentagon.ListMeanExact",
+     "Pentagon.ListMean",
+     "Pentagon.QuantumMeanEstimate",
+     "Pentagon.ListSum"
+    ]
+   },
+   {
+    "Shows": "The quantum limit of the pentagon is exactly Sqrt[5], with a matching bound from both sides.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.Maximum",
+     "Gluing.Checks.dualPositiveSemidefinite",
+     "Gluing.Checks.feasibleSumRootFive"
+    ]
+   },
+   {
+    "Shows": "The five lower published rates add to more than the list limit 2.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "Published.Sum",
+     "Published.Minima",
+     "Published.Excess",
+     "Published.Checks.sum",
+     "Published.Checks.fiveLowerReadings",
+     "Published.QuadratureError"
+    ]
+   }
+  ],
+  "31": [
+   {
+    "Shows": "The mean scores of two simulated devices, an optical model and a table for each pair, are close to each other.",
+    "Origin": "seeded",
+    "Case": "early",
+    "Fields": [
+     "simulation.openingMeanScores",
+     "simulation.runsPerEntry",
+     "simulation.recordsPerSetting",
+     "simulation.seedPerEntry",
+     "checks.openingDisplay",
+     "checks.simulationAgreement"
+    ],
+    "Limit": "This is a simulation, not a measurement."
+   }
+  ],
+  "32": [
+   {
+    "Shows": "The table for each pair scores a little higher than the optical model.",
+    "Origin": "seeded",
+    "Case": "early",
+    "Fields": [
+     "simulation.openingMeanScores",
+     "checks.controlDoubledPhaseError"
+    ],
+    "Limit": "This is a simulation, not a measurement."
+   },
+   {
+    "Shows": "The number of runs, the spread of the runs and the standard error of the two means.",
+    "Origin": "seeded",
+    "Case": "early",
+    "Fields": [
+     "simulation.runsPerEntry",
+     "simulation.runSpread",
+     "simulation.standardErrorOfMean.1",
+     "simulation.standardErrorOfMean.2",
+     "checks.openingStandardErrors"
+    ],
+    "Limit": "This is a simulation, not a measurement."
+   },
+   {
+    "Shows": "The table scores just below Sqrt[5], because the score takes the lower of two random rates.",
+    "Origin": "seeded",
+    "Case": "early",
+    "Fields": [
+     "simulation.openingMeanScores.2",
+     "tables.exclusiveRow"
+    ],
+    "Limit": "This is a simulation, not a measurement."
+   }
+  ],
+  "33": [
+   {
+    "Shows": "For one pair the table gives yes to the first, yes to the second or no to both, with fixed chances.",
+    "Origin": "recomputed",
+    "Case": "early",
+    "Fields": [
+     "tables.exclusiveRow"
+    ]
+   }
+  ],
+  "34": [
+   {
+    "Shows": "Two pentagons that share an edge have 8 events and 9 settings.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "firstJoin.events",
+     "firstJoin.settings"
+    ]
+   },
+   {
+    "Shows": "The number of events, step by step, when a second pentagon is joined along an edge.",
+    "Origin": "recomputed",
+    "Case": "joins",
+    "Fields": [
+     "Join.Shown.Cells",
+     "Join.Shown.Events",
+     "Join.Shown.ExclusivePairs",
+     "Join.EventsByStep"
+    ]
+   }
+  ],
+  "35": [
+   {
+    "Shows": "Event 4 has two exclusive partners in one pentagon and a third one after the join.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "firstJoin.partnersOf4InOnePentagon",
+     "firstJoin.partnersOf4"
+    ]
+   }
+  ],
+  "36": [
+   {
+    "Shows": "Along the rim of a ring of five twists the five pentagons appear in the order 1, 3, 5, 2, 4.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Order.Order"
+    ]
+   }
+  ],
+  "37": [
+   {
+    "Shows": "An open chain of five pentagons joined by twists has the list limit 8 and almost no gap.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "fiveCells.openTwists.list",
+     "fiveCells.openTwists.thetaEstimate",
+     "fiveCells.openTwists.gapEstimate"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds."
+   },
+   {
+    "Shows": "Closed to a ring, the five pentagons have the list limit 6 and a gap of about 0.770.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "fiveCells.closedTwists.list",
+     "fiveCells.closedTwists.thetaEstimate",
+     "fiveCells.closedTwists.gapEstimate"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds."
+   },
+   {
+    "Shows": "Closing the chain lowers the list limit more than the quantum limit.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "fiveCells.openTwists",
+     "fiveCells.closedTwists"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds."
+   }
+  ],
+  "40": [
+   {
+    "Shows": "A ring of five direct joins has the list limit 7 and a gap of about 0.236.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "fiveCells.closedDirect.list",
+     "fiveCells.closedDirect.thetaEstimate",
+     "fiveCells.closedDirect.gapEstimate"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds."
+   },
+   {
+    "Shows": "A ring of five twists has the list limit 6 and a gap of about 0.770.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "fiveCells.closedTwists.list",
+     "fiveCells.closedTwists.thetaEstimate",
+     "fiveCells.closedTwists.gapEstimate"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds."
+   },
+   {
+    "Shows": "The ring with the higher quantum limit has the smaller gap.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "fiveCells.closedDirect",
+     "fiveCells.closedTwists"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds."
+   }
+  ],
+  "41": [
+   {
+    "Shows": "A ring of nine pentagons has 36 settings, four for each pentagon.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "ringNine.settings",
+     "ringNine.settingsPerBlock",
+     "nine.choices.1.cells",
+     "nine.choices.2.cells",
+     "nine.choices.3.cells",
+     "ok"
+    ]
+   },
+   {
+    "Shows": "Each pentagon shares two of its five settings, which leaves 36 settings, and the pairs alone allow the sum 27/2.",
+    "Origin": "recomputed",
+    "Case": "fraction",
+    "Fields": [
+     "CompatibleCap",
+     "Contexts"
+    ]
+   }
+  ],
+  "42": [
+   {
+    "Shows": "Changing the second letter of the ring replaces two settings by two others.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Letters.D",
+     "Letters.T",
+     "Letters.Letter",
+     "Letters.Checks.secondLetterD",
+     "Letters.Checks.secondLetterT"
+    ]
+   },
+   {
+    "Shows": "The other 34 of the 36 settings stay the same.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Letters.Stay",
+     "Letters.Total"
+    ]
+   },
+   {
+    "Shows": "In all rings of nine a letter changes two settings, and 18 settings never change.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Letters.ChangesPerLetter",
+     "Letters.NeverChange",
+     "Letters.Total",
+     "Letters.RingsTested"
+    ]
+   },
+   {
+    "Shows": "The new pairs are not at right angles for the old directions, so a new ring needs new directions.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Letters.BetweenT",
+     "Letters.Checks.rightAnglesForD"
+    ]
+   }
+  ],
+  "43": [
+   {
+    "Shows": "The word ddt, repeated three times, builds a ring of nine pentagons.",
+    "Origin": "recomputed",
+    "Case": "joins",
+    "Fields": [
+     "Words.Shown.Events",
+     "Words.Shown.ExclusivePairs",
+     "Words.Checks.ninePentagons",
+     "Words.Checks.pageSettings",
+     "Words.Checks.sameRingAsTheConstructor",
+     "Words.WordClasses.ddt"
+    ]
+   },
+   {
+    "Shows": "Three rings of nine pentagons, with only direct joins, with only twists and with repeated ddt, have 36 settings each.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "nine.choices.1.word",
+     "nine.choices.1.cells",
+     "nine.choices.2.word",
+     "nine.choices.2.cells",
+     "nine.choices.3.word",
+     "nine.choices.3.cells",
+     "ringNine.settings",
+     "ok"
+    ]
+   }
+  ],
+  "44": [
+   {
+    "Shows": "List limit, quantum limit and gap of three rings of nine; repeated ddt has the largest gap of the three.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "nine.choices.1.list",
+     "nine.choices.1.theta",
+     "nine.choices.1.gap",
+     "nine.choices.2.list",
+     "nine.choices.2.theta",
+     "nine.choices.2.gap",
+     "nine.choices.3.list",
+     "nine.choices.3.theta",
+     "nine.choices.3.gap",
+     "nine.matrixControl"
+    ]
+   },
+   {
+    "Shows": "Each of the three rings has 36 settings.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "ringNine.settings",
+     "nine.choices.1.cells",
+     "nine.choices.2.cells",
+     "nine.choices.3.cells",
+     "ok"
+    ]
+   },
+   {
+    "Shows": "Three groups of events in each block limit a list to 12 marks on the ring of repeated ddt.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "blocks.cover",
+     "blocks.marks",
+     "nine.choices.3.list"
+    ]
+   }
+  ],
+  "45": [
+   {
+    "Shows": "The ring of nine with repeated ddt has a gap of about 0.6275, which is about 0.0697 per pentagon.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "nine.choices.3.list",
+     "nine.choices.3.theta",
+     "nine.choices.3.gap",
+     "nine.choices.3.perCell"
+    ]
+   },
+   {
+    "Shows": "The gap of one pentagon and half of it.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Single.Gap",
+     "Limits.Single.GapText",
+     "Limits.HalfLine.Exact",
+     "Limits.HalfLine.Text"
+    ]
+   }
+  ],
+  "46": [
+   {
+    "Shows": "The gap per pentagon of a ring of five twists is about 0.154.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "fiveCells.closedTwists.list",
+     "fiveCells.closedTwists.gapEstimate"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds."
+   },
+   {
+    "Shows": "A ring of five twists keeps more gap per pentagon than any ring of nine.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "fiveCells.closedTwists.gapEstimate",
+     "nine.winner.word",
+     "nine.winner.perCell",
+     "nine.largestOtherUpper.word",
+     "nine.largestOtherUpper.perCell",
+     "nine.ddtLengths.3.perCell",
+     "nine.ddtPlace"
+    ],
+    "Limit": "The value for five twists is a numerical solution. The values for rings of nine come from stored exact certificates."
+   },
+   {
+    "Shows": "Rings with four, five and eight twists compared with the ring of nine of repeated ddt.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "otherShortRings.tttt.perCell",
+     "otherShortRings.ttttt.perCell",
+     "otherShortRings.tttttttt.perCell",
+     "nine.ddtLengths.3.perCell"
+    ],
+    "Limit": "The values for the rings of twists are numerical solutions."
+   },
+   {
+    "Shows": "The gap of one pentagon, Sqrt[5] - 2.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Single.Gap",
+     "Limits.Single.GapText"
+    ]
+   },
+   {
+    "Shows": "The gap per pentagon of rings of repeated ddt with 3, 6, 9 and 12 pentagons.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "nine.ddtLengths.1.perCell",
+     "nine.ddtLengths.2.perCell",
+     "nine.ddtLengths.3.perCell",
+     "nine.ddtLengths.4.perCell"
+    ]
+   },
+   {
+    "Shows": "Half of the gap of one pentagon.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.HalfLine.Exact",
+     "Limits.HalfLine.Text"
+    ]
+   },
+   {
+    "Shows": "The gap per pentagon that long rings of twists keep.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Twist.Gap4"
+    ],
+    "Limit": "The limits for long rings are numerical values of the package function GluingAdvantage, not certified bounds."
+   }
+  ],
+  "47": [
+   {
+    "Shows": "The gap per pentagon in long rings of direct joins, of twists and of repeated ddt.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Direct.Gap4",
+     "Limits.Twist.Gap4",
+     "Limits.Ddt.Gap4"
+    ],
+    "Limit": "The limits for long rings are numerical values of the package function GluingAdvantage, not certified bounds."
+   },
+   {
+    "Shows": "A pentagon in a long ring of repeated ddt keeps about 30 percent of the gap of one pentagon alone.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.RetainedFraction",
+     "Limits.RetainedPercent"
+    ],
+    "Limit": "The limits for long rings are numerical values of the package function GluingAdvantage, not certified bounds."
+   },
+   {
+    "Shows": "The gap of one pentagon and half of it.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Single.GapText",
+     "Limits.HalfLine.Text"
+    ]
+   }
+  ],
+  "48": [
+   {
+    "Shows": "There are 297 repeating patterns with up to eleven letters, if patterns that differ only by the starting point or the direction count once.",
+    "Origin": "recomputed",
+    "Case": "survey",
+    "Fields": [
+     "Survey.ClassesThroughEleven",
+     "Survey.All.Classes"
+    ]
+   },
+   {
+    "Shows": "The gap per pentagon of repeated ddt in long rings.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Certificate.Gap"
+    ]
+   },
+   {
+    "Shows": "The best patterns with one and with two letters.",
+    "Origin": "recomputed",
+    "Case": "survey",
+    "Fields": [
+     "Survey.LeaderByLength.1.GapText",
+     "Survey.LeaderByLength.2.GapText",
+     "Survey.LeaderByLength.2.Word",
+     "Survey.Checks.agreesWithStoredSurvey"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds. Patterns with more than eleven letters are not covered."
+   },
+   {
+    "Shows": "The pattern ddt has the largest gap per pentagon among all patterns with three to eight letters.",
+    "Origin": "recomputed",
+    "Case": "survey",
+    "Fields": [
+     "Survey.LeaderByLength.3.Word",
+     "Survey.LeaderByLength.8.Word",
+     "Survey.LeaderByLength.8.GapText",
+     "Survey.Checks.ddtLeadsThreeToEight",
+     "Survey.Checks.ddtLeadsTheRunnerUpStrictly",
+     "Survey.Checks.sixtyTwoClassesThroughEight",
+     "Survey.Checks.agreesWithStoredSurvey"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds. Patterns with more than eleven letters are not covered."
+   },
+   {
+    "Shows": "The runner-up among all 297 patterns has nine letters and stays below ddt.",
+    "Origin": "recomputed",
+    "Case": "survey",
+    "Fields": [
+     "Survey.All.RunnerUp.Word",
+     "Survey.All.RunnerUp.Length",
+     "Survey.All.RunnerUp.GapText",
+     "Survey.DdtGap",
+     "Survey.All.LeaderAheadBy"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds. Patterns with more than eleven letters are not covered."
+   },
+   {
+    "Shows": "All 297 patterns are solved again and agree with the stored survey.",
+    "Origin": "recomputed",
+    "Case": "survey",
+    "Fields": [
+     "Survey.All.Classes",
+     "Survey.All.LargestDifferenceFromStored",
+     "Survey.Checks.all297AgreeWithStoredSurvey"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds. Patterns with more than eleven letters are not covered."
+   },
+   {
+    "Shows": "The pattern ddt has the largest gap per pentagon of all 297 patterns.",
+    "Origin": "recomputed",
+    "Case": "survey",
+    "Fields": [
+     "Survey.All.Classes",
+     "Survey.All.LeaderByLength.11.Word",
+     "Survey.All.LeaderByLength.11.GapText",
+     "Survey.Checks.ddtLeadsAll297"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds. Patterns with more than eleven letters are not covered."
+   }
+  ],
+  "49": [
+   {
+    "Shows": "The gap per pentagon that repeated ddt keeps in long rings, as the survey finds it.",
+    "Origin": "recomputed",
+    "Case": "survey",
+    "Fields": [
+     "Survey.DdtGap"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds. Patterns with more than eleven letters are not covered."
+   }
+  ],
+  "50": [
+   {
+    "Shows": "Each block of three pentagons in the ring of repeated ddt brings nine new events.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "ringNine.events",
+     "blocks.cover"
+    ]
+   }
+  ],
+  "51": [
+   {
+    "Shows": "A list can mark the events 3, 4, 6 and 9 of a block and leave both end edges empty.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "blocks.marks",
+     "ok"
+    ]
+   },
+   {
+    "Shows": "The three pentagons of a block gain 2, 1 and 1 marks, which is four marks in all.",
+    "Origin": "certificate",
+    "Case": "ring",
+    "Fields": [
+     "Lists.Triples.2.Marks",
+     "Lists.Triples.2.Gains",
+     "Lists.Triples.2.Total",
+     "Lists.Triples.2.Legal"
+    ]
+   }
+  ],
+  "52": [
+   {
+    "Shows": "On one block alone a list can mark five events, and two of them lie on the end edges.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "blocks.otherList",
+     "blocks.otherListEdges"
+    ]
+   },
+   {
+    "Shows": "If every event is counted once, a list has at most four marks for each block.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "BlockBound.ListLimits",
+     "BlockBound.Checks.listLimits",
+     "BlockBound.Checks.groupsDisjoint"
+    ]
+   },
+   {
+    "Shows": "The nine new events of a block split into a pair, a pentagon and another pair.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "BlockBound.Groups",
+     "BlockBound.ListLimits",
+     "BlockBound.Checks.groupsDisjoint"
+    ]
+   },
+   {
+    "Shows": "The three groups allow 1, 2 and 1 marks.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "blocks.cover",
+     "blocks.marks",
+     "ok"
+    ]
+   },
+   {
+    "Shows": "In long rings of repeated ddt the list limit is 4/3 per pentagon.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "BlockBound.ListLimits",
+     "Lists.Triples.2.Total",
+     "Lists.MarksPerPentagon"
+    ]
+   }
+  ],
+  "53": [
+   {
+    "Shows": "For every order of three joins there is a list with four new marks that leaves the end edge empty.",
+    "Origin": "certificate",
+    "Case": "ring",
+    "Fields": [
+     "Lists.Triples"
+    ]
+   },
+   {
+    "Shows": "In long rings every order of joins allows a list with 4/3 marks per pentagon.",
+    "Origin": "certificate",
+    "Case": "ring",
+    "Fields": [
+     "Lists.MarksPerPentagon",
+     "Lists.Checks.allEightTriplesFourMarks",
+     "Lists.Checks.endEdgesEmpty"
+    ]
+   },
+   {
+    "Shows": "No order of joins has a lower list limit in long rings than repeated ddt.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Lists.MarksPerPentagon",
+     "Lists.Checks.allEightTriplesFourMarks",
+     "BlockBound.ListLimits"
+    ]
+   },
+   {
+    "Shows": "Long rings of twists have the same list limit as repeated ddt but a smaller gap.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Ddt.ListRate",
+     "Limits.Twist.ListRate",
+     "Limits.Ddt.Gap4",
+     "Limits.Twist.Gap4"
+    ],
+    "Limit": "The limits for long rings are numerical values of the package function GluingAdvantage, not certified bounds."
+   }
+  ],
+  "54": [
+   {
+    "Shows": "In each block the quantum limit is 1 for each of the two pairs and Sqrt[5] for the pentagon.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "BlockBound.Groups",
+     "BlockBound.ListLimits",
+     "BlockBound.QuantumLimits",
+     "BlockBound.Checks.quantumLimits"
+    ]
+   },
+   {
+    "Shows": "Three pentagons of repeated ddt keep at most the gap of one pentagon.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "BlockBound.BlockGain",
+     "BlockBound.Checks.blockGain"
+    ]
+   },
+   {
+    "Shows": "Only the pentagon of a block can have a gap, the two pairs have none.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "BlockBound.GroupGains",
+     "BlockBound.Checks.listLimits",
+     "BlockBound.Checks.quantumLimits"
+    ]
+   },
+   {
+    "Shows": "The gap per pentagon of repeated ddt is at most (Sqrt[5] - 2)/3, which is less than half of the gap of one pentagon.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "BlockBound.PerPentagon",
+     "BlockBound.PerPentagonDecimal",
+     "BlockBound.HalfOfSingle",
+     "BlockBound.HalfDecimal"
+    ]
+   }
+  ],
+  "55": [
+   {
+    "Shows": "Closed rings with one empty block come close to the limit, and the loss per pentagon falls with the length.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Gram.Closed.1.LossPerPentagon",
+     "Gram.Closed.3.LossPerPentagon",
+     "Gram.Checks.closedRingsOrthogonal",
+     "Gram.Checks.lossFalls",
+     "Gram.Rule"
+    ]
+   },
+   {
+    "Shows": "A lower bound for the quantum limit per pentagon in long rings of repeated ddt.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Certificate.Lower",
+     "Certificate.LowerText",
+     "Certificate.FiveDecimals"
+    ]
+   },
+   {
+    "Shows": "An upper bound for the same quantum limit, written as a sum of squares.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Certificate.Upper",
+     "Certificate.UpperText",
+     "Certificate.FiveDecimals",
+     "Certificate.Checks.upperSumOfSquares"
+    ]
+   },
+   {
+    "Shows": "The quantum limit minus 4/3 gives the gap per pentagon g of repeated ddt, about 0.0699.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Certificate.FiveDecimals",
+     "Certificate.ListRate",
+     "Certificate.Gap.FourDecimals",
+     "Certificate.Checks.pageGapFourDecimals",
+     "BlockBound.ListLimits",
+     "Lists.Triples.2.Total"
+    ]
+   }
+  ],
+  "56": [
+   {
+    "Shows": "Each new pentagon brings three new events and four new settings.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "firstJoin.events",
+     "firstJoin.settings",
+     "ringNine.events",
+     "ringNine.settings"
+    ]
+   }
+  ],
+  "57": [
+   {
+    "Shows": "A memory is a row of the last twelve joins, so there are 4,096 memories.",
+    "Origin": "recomputed",
+    "Case": "records",
+    "Fields": [
+     "Light.Memories",
+     "Rule.Memories"
+    ]
+   },
+   {
+    "Shows": "The rule for marks allows five ways to mark a new pentagon if the shared edge is empty, and three ways if one of its ends is marked.",
+    "Origin": "recomputed",
+    "Case": "records",
+    "Fields": [
+     "Marks.Continuation",
+     "Marks.Checks.moveCountsPerEdgeState"
+    ]
+   },
+   {
+    "Shows": "For every record and every next join the proof fixes one of these ways, so no order of joins gets stuck and there are finitely many cases.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "Marks.Checks.every stored move is one of the legal ways",
+     "Rule.Checks.every chosen step is legal",
+     "Rule.Cases"
+    ]
+   },
+   {
+    "Shows": "With twelve joins in the memory the limit per pentagon is g, about 0.0699.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "Rule.LimitPerPentagon",
+     "Rule.Checks.every case keeps the rule for marks",
+     "Rule.Checks.no case has negative room"
+    ],
+    "Limit": "The value is the middle of the stored bounds for g; the exact g is not calculated again. The limits on the slide for seven to eleven joins are not calculated in this package. The step from the finite check to every length is in the Lean proof."
+   }
+  ],
+  "58": [
+   {
+    "Shows": "The two tables of the memory with twelve direct joins, rounded.",
+    "Origin": "recomputed",
+    "Case": "records",
+    "Fields": [
+     "Light.Memory",
+     "Light.FirstTable",
+     "Light.SecondTable"
+    ]
+   },
+   {
+    "Shows": "Two corner cells add up to the number for light: 0.520 + 1.008 = 1.528.",
+    "Origin": "recomputed",
+    "Case": "records",
+    "Fields": [
+     "Light.FirstCorner",
+     "Light.SecondCorner",
+     "Light.LightNumber",
+     "Light.Checks.corners add to the number for light"
+    ]
+   },
+   {
+    "Shows": "The nine framed parts of these two tables have positive determinants.",
+    "Origin": "recomputed",
+    "Case": "records",
+    "Fields": [
+     "Light.FirstDeterminants",
+     "Light.SecondDeterminants"
+    ]
+   },
+   {
+    "Shows": "Each of the 4,096 memories has its own two tables. Of these 8,192 tables, 8,186 are tested here and are sums of squares.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "Light.Memories",
+     "Light.Tables",
+     "Light.TablesTested",
+     "Light.NotTested",
+     "Light.Checks.4087 first tables have positive leading determinants",
+     "Light.Checks.4093 second tables have positive leading determinants",
+     "Light.Checks.six first tables beside the ddt pattern keep a margin",
+     "Light.BesideDdt.TableError",
+     "Light.BesideDdt.Margin"
+    ],
+    "Limit": "The six tables of the three memories of repeated ddt are not tested here. They hold the exact numbers of the ddt limit and have their own argument in the Lean proof. For six more tables one fact is taken from the Lean proof: twelve exact numbers lie within 2/10^12 of the values used."
+   }
+  ],
+  "59": [
+   {
+    "Shows": "The gap per pentagon g of repeated ddt in long rings, about 0.0699.",
+    "Origin": "certificate",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Ddt.Gap4",
+     "Limits.Ddt.Gap8"
+    ],
+    "Limit": "Gap4 is a numerical value of the package function GluingAdvantage. Gap8 comes from stored exact bounds, which the calculation Ring finds again."
+   },
+   {
+    "Shows": "The end marked before and the new marks of both pentagons form a legal list, and the edge between the two pentagons stays empty.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "TwoSteps.NewMarks",
+     "TwoSteps.Checks.prefixLegal",
+     "TwoSteps.Checks.firstStepAddsOne",
+     "TwoSteps.Checks.secondStepAddsTwo",
+     "TwoSteps.Checks.sharedEdgeEmpty",
+     "TwoSteps.Checks.secondStartsWhereFirstEnds"
+    ]
+   },
+   {
+    "Shows": "The first step is 1.528 for light minus one mark, so 0.528. That is above g.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "TwoSteps.LightNumber",
+     "TwoSteps.NewMarks.1",
+     "TwoSteps.Differences.1.Value",
+     "TwoSteps.Checks.firstStepAboveG"
+    ]
+   },
+   {
+    "Shows": "The second step is 1.528 for light minus two marks, so -0.472. That is below g.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "TwoSteps.LightNumber",
+     "TwoSteps.NewMarks.2",
+     "TwoSteps.Differences.2.Value",
+     "TwoSteps.Checks.secondStepBelowG"
+    ]
+   },
+   {
+    "Shows": "Both steps together use 0.056. Allowed for two steps is 2 g, about 0.140.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "TwoSteps.Together",
+     "TwoSteps.TogetherAllowed",
+     "TwoSteps.Checks.togetherBelowTwoG"
+    ],
+    "Limit": "This is one example after a long run of direct joins. It is not a rule that every second step pays back."
+   }
+  ],
+  "60": [
+   {
+    "Shows": "The balance F is one stored number for each record. A computer search found these numbers; here they are only checked.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "Balance.Records",
+     "Balance.Checks.the balance is one finite list",
+     "Balance.SmallestBalance",
+     "Balance.LargestBalance"
+    ]
+   },
+   {
+    "Shows": "The two steps of the example keep the rule: 0.5281 is at most 0.5704, and -0.4719 is at most -0.4306.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "TwoSteps.Differences.1.Text",
+     "TwoSteps.Differences.1.AllowedText",
+     "TwoSteps.Differences.2.Text",
+     "TwoSteps.Differences.2.AllowedText",
+     "TwoSteps.Checks.bothStepsKeepTheRule",
+     "TwoSteps.Checks.balancesCancel"
+    ]
+   },
+   {
+    "Shows": "The two ends of an open chain cost at most a fixed number C, which is less than 4.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "Balance.EndConstant",
+     "Balance.EndConstantBound",
+     "Balance.Checks.the ends cost less than 4",
+     "Balance.Checks.guaranteed: the ends cost less than 4 for the exact constants"
+    ],
+    "Limit": "The number is calculated from the tables. The Lean theorem has a larger constant and gives no number for it. The bounds for the exact numbers of ddt are taken from the Lean proof."
+   }
+  ],
+  "61": [
+   {
+    "Shows": "4,096 memories, 3 ways to mark the shared edge and 2 next joins make 24,576 cases.",
+    "Origin": "recomputed",
+    "Case": "records",
+    "Fields": [
+     "Rule.Memories",
+     "Rule.EdgeStates",
+     "Rule.NextJoins",
+     "Rule.Cases"
+    ]
+   },
+   {
+    "Shows": "Every case obeys the rule. As a control, a little more light in one memory breaks it.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "Rule.Checks.every chosen step is legal",
+     "Rule.Checks.every case keeps the rule for marks",
+     "Rule.Checks.the three ddt windows keep the rule with equality",
+     "Rule.Checks.every other window leaves at least 1/200000",
+     "Rule.Checks.no case has negative room",
+     "Rule.MinimumRoom",
+     "Rule.Control.RoomBefore",
+     "Rule.Control.RoomAfter"
+    ],
+    "Limit": "The bounds for the exact numbers of ddt are taken from the Lean proof. The step from these cases to chains and rings of every length is in the Lean proof too."
+   },
+   {
+    "Shows": "The picture has one cell for each of the 8,192 windows of thirteen joins, shaded by the room that the window leaves.",
+    "Origin": "recomputed",
+    "Case": "records",
+    "Fields": [
+     "Rule.Windows",
+     "Rule.WindowsByRoom",
+     "Rule.LargestRoom",
+     "Rule.Checks.the drawn list agrees"
+    ]
+   },
+   {
+    "Shows": "Only three windows leave no room. They are the three steps of repeated ddt.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "Rule.Touching",
+     "Rule.TouchingWindows",
+     "Rule.Checks.only the ddt windows touch g",
+     "Rule.Checks.the three ddt windows keep the rule with equality"
+    ]
+   },
+   {
+    "Shows": "Every other window leaves room, at least 1/200000.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "Rule.SmallestOtherRoom",
+     "Rule.CertifiedOtherRoom",
+     "Rule.Checks.every other window leaves at least 1/200000"
+    ]
+   }
+  ],
+  "62": [
+   {
+    "Shows": "Take two events from the ring and four from the open chain of the same pentagons: the same graph remains.",
+    "Origin": "recomputed",
+    "Case": "records",
+    "Fields": [
+     "Seam.eventsRemovedFromRing",
+     "Seam.eventsRemovedFromChain",
+     "Seam.Checks.the same graph remains for every word",
+     "Seam.wordsTested",
+     "Seam.lengths"
+    ],
+    "Limit": "Tested for every order of three to nine joins. The Lean proof has the statement for every length."
+   },
+   {
+    "Shows": "Closing the ring adds at most 6 to the gap.",
+    "Origin": "recomputed",
+    "Case": "records",
+    "Fields": [
+     "Seam.ClosingCost",
+     "Seam.Rule"
+    ],
+    "Limit": "The six events are counted here. That one event changes the gap by at most 1 is a general argument; the Lean proof has the bound 6 for every length."
+   },
+   {
+    "Shows": "The two ends and the closing together cost less than 10, once for the whole ring.",
+    "Origin": "certificate",
+    "Case": "records",
+    "Fields": [
+     "Balance.WithClosing",
+     "Balance.WithClosingBound",
+     "Balance.Checks.ends and closing cost less than 10",
+     "Balance.Checks.guaranteed: ends and closing cost less than 10 for the exact constants"
+    ],
+    "Limit": "The bounds for the exact numbers of ddt are taken from the Lean proof."
+   }
+  ],
+  "63": [
+   {
+    "Shows": "The gap per pentagon g of repeated ddt in long rings.",
+    "Origin": "certificate",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Ddt.Gap4",
+     "Limits.Ddt.Gap8"
+    ],
+    "Limit": "Gap4 is a numerical value of the package function GluingAdvantage. Gap8 comes from stored exact bounds, which the calculation Ring finds again."
+   }
+  ],
+  "64": [
+   {
+    "Shows": "The gap per pentagon of all 297 patterns with up to eleven letters, with ddt on top.",
+    "Origin": "recomputed",
+    "Case": "survey",
+    "Fields": [
+     "Survey.All.Classes",
+     "Survey.Checks.all297ClassesSolved",
+     "Survey.Checks.all297AgreeWithStoredSurvey",
+     "Survey.All.LargestDifferenceFromStored",
+     "Survey.Checks.ddtLeadsAll297",
+     "Survey.All.LeaderByLength.11.Word",
+     "Survey.All.LeaderByLength.11.Gap"
+    ],
+    "Limit": "The quantum limits are numerical solutions, not certified bounds. Patterns with more than eleven letters are not covered."
+   },
+   {
+    "Shows": "The gap per pentagon of repeated ddt in long rings.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Ddt.Gap4"
+    ],
+    "Limit": "The limits for long rings are numerical values of the package function GluingAdvantage, not certified bounds."
+   },
+   {
+    "Shows": "The gap of one pentagon alone.",
+    "Origin": "recomputed",
+    "Case": "steps",
+    "Fields": [
+     "Limits.Single.GapText"
+    ]
+   }
+  ],
+  "65": [
+   {
+    "Shows": "There are 512 words of nine joins.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "nine.patterns"
+    ]
+   },
+   {
+    "Shows": "Words that differ only by the starting point give 60 different rings of nine pentagons.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "nine.rotationClasses"
+    ]
+   },
+   {
+    "Shows": "The two rings of nine with the largest gaps, and the ring of repeated ddt.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "nine.winner.word",
+     "nine.winner.list",
+     "nine.winner.gap",
+     "nine.largestOtherUpper.word",
+     "nine.largestOtherUpper.list",
+     "nine.largestOtherUpper.gap",
+     "nine.choices.3.word",
+     "nine.choices.3.list",
+     "nine.choices.3.gap",
+     "nine.places.ddddttttt",
+     "nine.places.ddddttdtt",
+     "nine.runnerUp",
+     "nine.matrixControl"
+    ]
+   },
+   {
+    "Shows": "Repeated ddt has place 7 among the rings of nine.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "nine.ddtPlace",
+     "nine.rotationClasses",
+     "nine.choices.3.gap",
+     "nine.runnerUp.nextPlace"
+    ]
+   },
+   {
+    "Shows": "Written twice around one ring of eighteen, the best order of nine has a gap below 1.",
+    "Origin": "certificate",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.DoubledGapUpper",
+     "Gluing.Values.JoinsAndList.Doubled.1",
+     "Gluing.Values.JoinsAndList.Doubled.2",
+     "Gluing.Values.Rate",
+     "Gluing.Checks.disjointCover",
+     "Gluing.Checks.closedOnceTwentyFive",
+     "Gluing.Checks.doubledGapBelowOne",
+     "Gluing.Checks.ddtListAtEighteen"
+    ]
+   }
+  ],
+  "66": [
+   {
+    "Shows": "The best order of nine pentagons allows 12 marks, so two separate rings allow 24.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.JoinsAndList.Short.1",
+     "Gluing.Values.JoinsAndList.Short.2",
+     "Gluing.Checks.winnerListTwelve"
+    ]
+   },
+   {
+    "Shows": "The same order written twice closes one ring of 18 pentagons.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.JoinsAndList.Doubled.1",
+     "Gluing.Checks.doubledRingEighteenJoins"
+    ]
+   },
+   {
+    "Shows": "A fixed list reaches 12 marks on one ring of nine with this order.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "nine.winner.list"
+    ]
+   },
+   {
+    "Shows": "On the ring of 18 pentagons a list reaches 25 marks.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.JoinsAndList.Doubled.2",
+     "Gluing.Checks.closedOnceTwentyFive",
+     "Gluing.Checks.oneMarkMoreThanTwoShortRings"
+    ]
+   },
+   {
+    "Shows": "One long ring allows one mark more than two short rings.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.JoinsAndList.Short.2",
+     "Gluing.Values.JoinsAndList.Doubled.2",
+     "Gluing.Checks.oneMarkMoreThanTwoShortRings"
+    ]
+   }
+  ],
+  "67": [
+   {
+    "Shows": "On 18 pentagons the best order of nine has the list limit 25 and a gap below 1.",
+    "Origin": "certificate",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.JoinsAndList.Doubled.1",
+     "Gluing.Values.JoinsAndList.Doubled.2",
+     "Gluing.Checks.closedOnceTwentyFive",
+     "Gluing.Checks.disjointCover",
+     "Gluing.Values.DoubledQuantumUpper",
+     "Gluing.Values.DoubledGapUpper",
+     "Gluing.Checks.doubledGapBelowOne"
+    ]
+   },
+   {
+    "Shows": "On 18 pentagons repeated ddt keeps the list limit 24 and a gap above 1.25.",
+    "Origin": "certificate",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Checks.ddtListAtEighteen",
+     "Gluing.Checks.periodicDirectionsRepeat",
+     "Gluing.Values.DdtEighteenGapLower",
+     "Gluing.Checks.ddtGapAboveOnePointTwoFive",
+     "Gluing.Checks.doubledGapBelowOne"
+    ]
+   }
+  ],
+  "68": [
+   {
+    "Shows": "In long rings every order of joins allows a list with at least 4/3 marks per pentagon.",
+    "Origin": "certificate",
+    "Case": "ring",
+    "Fields": [
+     "Lists.MarksPerPentagon",
+     "Lists.Checks.allEightTriplesFourMarks",
+     "Lists.Checks.endEdgesEmpty"
+    ]
+   },
+   {
+    "Shows": "Long rings of repeated ddt need a visibility of about 82.7 percent to pass the list limit.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.LongDdtThreshold.1",
+     "Gluing.Values.LongDdtThreshold.2",
+     "Gluing.Checks.longDdtCrossing"
+    ],
+    "Limit": "The quantum limit of repeated ddt is read from stored exact bounds, which the calculation Ring finds again."
+   },
+   {
+    "Shows": "Long rings of twists need a visibility of about 88.5 percent.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.LongTwistThreshold",
+     "Gluing.Values.LongTwistListRate",
+     "Gluing.Values.LongTwistGap",
+     "Gluing.Checks.longTwistCrossing",
+     "Gluing.Checks.longTwistListRate",
+     "Gluing.Checks.twistRingsFollowTheRate"
+    ],
+    "Limit": "The limits for long rings are numerical values of the package function GluingAdvantage, not certified bounds."
+   },
+   {
+    "Shows": "One pentagon needs a visibility of about 58.5 percent.",
+    "Origin": "recomputed",
+    "Case": "reference",
+    "Fields": [
+     "Gluing.Values.SingleThreshold",
+     "Gluing.Checks.singleCrossing"
+    ]
+   }
+  ],
+  "69": [
+   {
+    "Shows": "The ring of nine has 27 events and 36 settings.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "ringNine.events",
+     "ringNine.settings",
+     "ringNine.settingsPerBlock"
+    ]
+   },
+   {
+    "Shows": "The three blocks of the ring are alike, so the events 4, 13 and 22 have the same place.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "rotation.orbit",
+     "nine.choices.3.word",
+     "nine.choices.3.cells"
+    ]
+   },
+   {
+    "Shows": "A copy of ten states needs 4 symbols at the receiver angle of 60 degrees and 5 at 30 degrees.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.Minimum",
+     "Cases.30-add24.Minimum",
+     "Cases.60-full.States"
+    ],
+    "Limit": "This is a calculation for ideal light, not a measurement."
+   },
+   {
+    "Shows": "Turning the receiver about the axis changes neither the row of the state ψ on the axis nor the sum of its 27 chances.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "psiRow.RingSum",
+     "psiRow.Checks.ringSumFreeOfAngle",
+     "psiRow.Checks.rowFreeOfAngle"
+    ]
+   }
+  ],
+  "70": [
+   {
+    "Shows": "For the state ψ on the axis the setting (6, 8) has three chances: event 6, event 8 and neither.",
+    "Origin": "recomputed",
+    "Case": "early",
+    "Fields": [
+     "ideal.axisRow",
+     "checks.axisAtSixEight"
+    ]
+   },
+   {
+    "Shows": "The state of the ring lies along the third axis.",
+    "Origin": "certificate",
+    "Case": "fraction",
+    "Fields": [
+     "Reference"
+    ]
+   },
+   {
+    "Shows": "The events 4, 5, 6, 8 and 7 form one pentagon of the ring.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "blocks.cover.1",
+     "ringNine.events"
+    ]
+   }
+  ],
+  "71": [
+   {
+    "Shows": "The 27 chances of the state ψ on the axis add to about 12.63.",
+    "Origin": "recomputed",
+    "Case": "fraction",
+    "Fields": [
+     "BinaryQuestions",
+     "EventSum.floor6"
+    ]
+   },
+   {
+    "Shows": "A fixed list reaches at most 12.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "blocks.cover",
+     "nine.choices.3.list"
+    ]
+   },
+   {
+    "Shows": "Three light paths reach the quantum limit of this ring to six decimals.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "nine.choices.3.theta",
+     "threePaths.periodAchieved",
+     "rotation.archiveFit"
+    ]
+   },
+   {
+    "Shows": "The ring has nine pentagons, 27 directions and 36 pairs at right angles.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "nine.choices.3.word",
+     "nine.choices.3.cells",
+     "ringNine.events",
+     "ringNine.settings"
+    ]
+   },
+   {
+    "Shows": "The state of the ring lies along the third axis.",
+    "Origin": "certificate",
+    "Case": "fraction",
+    "Fields": [
+     "Reference"
+    ]
+   },
+   {
+    "Shows": "The 27 directions differ from each other, and exactly the 36 settings are at right angles.",
+    "Origin": "certificate",
+    "Case": "tables",
+    "Fields": [
+     "directions.Directions",
+     "directions.PerpendicularPairs",
+     "directions.Checks.allDirectionsDiffer",
+     "directions.Checks.perpendicularPairsAreTheEdges",
+     "directions.RepeatedSeed",
+     "directions.Checks.controlRepeatedSeedIsRefused"
+    ]
+   },
+   {
+    "Shows": "The directions drawn on the slide agree with the exact ones after one common turn.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "directions.Drawn.LargestDistance",
+     "directions.Drawn.Tolerance",
+     "directions.Drawn.CommonTurnDegrees",
+     "directions.Drawn.MirrorImageDistance",
+     "directions.Checks.drawnDirectionsAgreeWithRays",
+     "directions.Checks.controlMirrorImageDoesNotAgree"
+    ]
+   },
+   {
+    "Shows": "A turn of 120 degrees about the axis moves event 4 to event 13 and maps the directions to themselves.",
+    "Origin": "recomputed",
+    "Case": "graph",
+    "Fields": [
+     "rotation.orbit",
+     "rotation.fourToThirteenError",
+     "rotation.maxTurnError",
+     "rotation.tolerance"
+    ]
+   }
+  ],
+  "72": [
+   {
+    "Shows": "The three chances of the setting (6, 8) for the state ψ on the axis.",
+    "Origin": "recomputed",
+    "Case": "early",
+    "Fields": [
+     "ideal.axisRow"
+    ]
+   },
+   {
+    "Shows": "A fixed list is told nothing about the setting and stops at 12.",
+    "Origin": "certificate",
+    "Case": "graph",
+    "Fields": [
+     "blocks.cover",
+     "nine.choices.3.list"
+    ]
+   }
+  ],
+  "74": [
+   {
+    "Shows": "The copy is asked for ten states: nine directions of the ring and the state ψ on the axis.",
+    "Origin": "recomputed",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.States",
+     "Cases.60-full.Shape"
+    ]
+   },
+   {
+    "Shows": "Turning the receiver about the axis changes the table of chances but not the sum of the ring.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "psiRow.Checks.ringSumFreeOfAngle",
+     "psiRow.Checks.controlOtherAxisChangesSum",
+     "eventEight.Light.1.V6Decimal",
+     "eventEight.Light.21.V6Decimal"
+    ]
+   },
+   {
+    "Shows": "The nine states coincide with receiver directions at 0 degrees and with none at 30 and 60 degrees.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "coincidences.At0",
+     "coincidences.At30",
+     "coincidences.At60"
+    ]
+   },
+   {
+    "Shows": "When the receiver turns from 60 to 30 degrees, the row of the state ψ on the axis stays and other rows change.",
+    "Origin": "recomputed",
+    "Case": "joins",
+    "Fields": [
+     "Turn.Altered.Degrees",
+     "Turn.Shown.Degrees",
+     "Turn.Altered.Table",
+     "Turn.Shown.Table",
+     "Turn.Checks.agreesAt60",
+     "Turn.Checks.agreesAt30",
+     "Turn.Checks.psiRowStays"
+    ]
+   }
+  ],
+  "75": [
+   {
+    "Shows": "Ten states, 36 settings and three replies make a table of 1,080 chances.",
+    "Origin": "recomputed",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.Shape",
+     "Cases.60-full.Checked"
+    ]
+   },
+   {
+    "Shows": "The 1,080 numbers drawn on the slide agree with the calculated table.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "drawnTable.Bars",
+     "drawnTable.NumbersCompared",
+     "drawnTable.LargestDifference",
+     "drawnTable.Tolerance",
+     "drawnTable.Checks.sameStatesInOrder",
+     "drawnTable.Checks.sameSettingsInOrder",
+     "drawnTable.Checks.targetAgreesWithWitness",
+     "drawnTable.Checks.all1080NumbersAgree",
+     "drawnTable.LargestDifferenceAfterAChange",
+     "drawnTable.Checks.controlEachChangeIsNoticed"
+    ]
+   },
+   {
+    "Shows": "The three chances of the setting (6, 8) for the state ψ on the axis.",
+    "Origin": "recomputed",
+    "Case": "early",
+    "Fields": [
+     "ideal.axisRow"
+    ]
+   },
+   {
+    "Shows": "The row of the state ψ on the axis adds to more than 12, the best score of a fixed list.",
+    "Origin": "recomputed",
+    "Case": "fraction",
+    "Fields": [
+     "EventSum.floor6",
+     "ListMaximum"
+    ]
+   }
+  ],
+  "76": [
+   {
+    "Shows": "At 60 degrees a code with four symbols gives all 1,080 chances exactly.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.Checked",
+     "Cases.60-full.Shape",
+     "Cases.60-full.Valid",
+     "Cases.60-full.Used"
+    ],
+    "Limit": "This is a calculation for ideal light, not a measurement."
+   },
+   {
+    "Shows": "The bars drawn on the slide agree with the calculated table.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "drawnTable.Bars",
+     "drawnTable.LargestDifference",
+     "drawnTable.Tolerance",
+     "drawnTable.Checks.all1080NumbersAgree",
+     "drawnTable.Checks.controlEachChangeIsNoticed"
+    ]
+   },
+   {
+    "Shows": "The code uses four symbols.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.Used",
+     "Cases.60-full.Upper"
+    ]
+   },
+   {
+    "Shows": "Three symbols are too few for the ten states at 60 degrees.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.Lower",
+     "Cases.60-full.Minimum"
+    ]
+   },
+   {
+    "Shows": "The code uses 156 shared plans, each with its own chance.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.Draws",
+     "Cases.60-full.SenderTotal",
+     "Cases.60-full.Checked",
+     "Cases.60-full.Valid"
+    ]
+   },
+   {
+    "Shows": "The first shared plan puts the ten states into four groups.",
+    "Origin": "certificate",
+    "Case": "receiver",
+    "Fields": [
+     "Copies.FirstGrouping"
+    ]
+   },
+   {
+    "Shows": "The call FullRingCopies[] checks all 1,080 chances with exact numbers.",
+    "Origin": "certificate",
+    "Case": "receiver",
+    "Fields": [
+     "Copies.FullTableChecked",
+     "Copies.Checks.printedCallReturnsTrue"
+    ]
+   }
+  ],
+  "77": [
+   {
+    "Shows": "The chances of event 8 for the states v6 and v24 move apart as the receiver turns from 60 to 30 degrees.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "eventEight.Light"
+    ]
+   },
+   {
+    "Shows": "At 60 degrees event 8 has these chances for the state ψ on the axis, for v6 and for v24.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "eventEight.Light.1"
+    ]
+   },
+   {
+    "Shows": "The same three chances at 30 degrees.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "eventEight.Light.21"
+    ]
+   },
+   {
+    "Shows": "At 30 degrees the states v6 and v24 can share a symbol in at most 13.4 percent of the trials.",
+    "Origin": "recomputed",
+    "Case": "receiver",
+    "Fields": [
+     "Sixty.Cap30.Decimal",
+     "Sixty.CapParts.1.Decimal",
+     "Sixty.CapParts.2.Decimal"
+    ]
+   }
+  ],
+  "78": [
+   {
+    "Shows": "The penalty test at 30 degrees charges one point for certain clicks of six states at six settings.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.ChargedIndices"
+    ]
+   },
+   {
+    "Shows": "The mean charge that ideal light pays for each of the six states.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "charges.RowCostMillionths"
+    ]
+   },
+   {
+    "Shows": "At the setting (7, 8) no reply is free for both v6 and v24.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.ChargedIndices",
+     "Ideal.30.Conflicts"
+    ]
+   },
+   {
+    "Shows": "Over all six states ideal light pays about 1.942 points.",
+    "Origin": "recomputed",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.Penalty.WholeTrillionths"
+    ]
+   }
+  ],
+  "79": [
+   {
+    "Shows": "For every pair of the six states there is a setting where no reply is free for both.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.SourceIDs",
+     "Ideal.30.Pairs",
+     "Ideal.30.Conflicts"
+    ]
+   },
+   {
+    "Shows": "For v6 and v24 this is the setting (7, 8).",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.Conflicts.12"
+    ]
+   },
+   {
+    "Shows": "A rule that fixes one reply for every setting is free for at most one of the six states.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.SourceIDs",
+     "Ideal.30.Pairs"
+    ]
+   }
+  ],
+  "80": [
+   {
+    "Shows": "The mean charge that ideal light pays for each of the six states.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "charges.RowCostMillionths"
+    ]
+   },
+   {
+    "Shows": "The six charges add to about 1.942.",
+    "Origin": "recomputed",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.Penalty.WholeTrillionths"
+    ]
+   },
+   {
+    "Shows": "Four symbols can be free for at most four of the six states, so every such code pays at least 2.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.Pairs",
+     "Ideal.30.CapacityTested",
+     "Ideal.30.Floor"
+    ]
+   },
+   {
+    "Shows": "Ideal light pays less than 2, the least charge of a code with four symbols.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.Penalty.ExclusiveUpperTrillionths",
+     "Ideal.30.CapacityTested",
+     "Ideal.30.Floor"
+    ]
+   },
+   {
+    "Shows": "The six states therefore need at least five symbols at 30 degrees.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.Lower"
+    ]
+   }
+  ],
+  "81": [
+   {
+    "Shows": "At 30 degrees a code with four symbols gives the nine rows without v24 exactly.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.30-omit24.Checked",
+     "Cases.30-omit24.Valid",
+     "Cases.30-omit24.Used",
+     "Cases.30-omit24.States"
+    ],
+    "Limit": "This is a calculation for ideal light, not a measurement."
+   },
+   {
+    "Shows": "A fifth symbol for v24 gives all ten rows exactly.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.30-add24.RestoredState",
+     "Cases.30-add24.Valid",
+     "Cases.30-add24.Checked"
+    ],
+    "Limit": "This is a calculation for ideal light, not a measurement."
+   },
+   {
+    "Shows": "Only the state v24 uses the fifth symbol.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.30-omit24.Used",
+     "Cases.30-add24.Used",
+     "Cases.30-add24.RestoredState"
+    ]
+   },
+   {
+    "Shows": "The penalty test with six states excludes four symbols.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.30.Floor",
+     "Ideal.30.Lower"
+    ]
+   },
+   {
+    "Shows": "Five symbols are enough for all ten states at 30 degrees.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.30-add24.Used",
+     "Cases.30-add24.Upper",
+     "Cases.30-add24.Checked"
+    ]
+   }
+  ],
+  "82": [
+   {
+    "Shows": "Without v6 and v24 the other eight states need four symbols at both angles.",
+    "Origin": "certificate",
+    "Case": "tables",
+    "Fields": [
+     "bases.Menus.Base60.Minimum",
+     "bases.Menus.Base30.Minimum",
+     "bases.Menus.Base60.States",
+     "bases.Menus.Base30.States"
+    ]
+   },
+   {
+    "Shows": "At 60 degrees four symbols are still enough after v6 or v24 is added.",
+    "Origin": "certificate",
+    "Case": "tables",
+    "Fields": [
+     "bases.Menus.Add6At60.Minimum",
+     "bases.Menus.Add24At60.Minimum"
+    ]
+   },
+   {
+    "Shows": "At 30 degrees four symbols are enough if only one of v6 and v24 is added.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.30-omit24.Minimum",
+     "Cases.30-omit6.Minimum"
+    ]
+   },
+   {
+    "Shows": "All ten states need 4 symbols at 60 degrees and 5 at 30 degrees; the shared plan is not counted.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.Minimum",
+     "Cases.30-add24.Minimum",
+     "Cases.60-full.Shape",
+     "Cases.30-add24.Shape"
+    ],
+    "Limit": "This is a calculation for ideal light, not a measurement."
+   },
+   {
+    "Shows": "A penalty test with the four states v1, v2, v11 and v15 excludes three symbols.",
+    "Origin": "certificate",
+    "Case": "tables",
+    "Fields": [
+     "bases.Menus.Base60.Lower",
+     "bases.Menus.Base30.Lower",
+     "bases.Checks.rowsAreFourNamedStates",
+     "bases.Checks.allSixPairsCovered"
+    ]
+   },
+   {
+    "Shows": "In this test ideal light pays less than 1, and every code with three symbols pays at least 1.",
+    "Origin": "certificate",
+    "Case": "tables",
+    "Fields": [
+     "bases.BoundSum60Billionths",
+     "bases.Light30.Millionths",
+     "bases.Checks.floorOneAt60",
+     "bases.Checks.floorOneAt30",
+     "bases.Checks.light30Below0625"
+    ]
+   },
+   {
+    "Shows": "The charges of this test at 60 degrees, and a control in which one broken pair is refused.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Ideal.60.SourceIDs",
+     "Ideal.60.ChargedIndices",
+     "Ideal.60.CapacityTested",
+     "Ideal.60.Floor",
+     "Ideal.60.Penalty.ExclusiveUpperTrillionths",
+     "Ideal.60.BrokenPairRejected"
+    ]
+   },
+   {
+    "Shows": "Codes checked with exact numbers reach every number in the table.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.Lower",
+     "Cases.60-full.Valid",
+     "Cases.60-full.Checked",
+     "Cases.30-omit24.Lower",
+     "Cases.30-omit24.Valid",
+     "Cases.30-omit24.Checked",
+     "Cases.30-omit6.Lower",
+     "Cases.30-omit6.Valid",
+     "Cases.30-omit6.Checked",
+     "Cases.30-add24.Lower",
+     "Cases.30-add24.Valid",
+     "Cases.30-add24.Checked"
+    ]
+   },
+   {
+    "Shows": "The sum of the 27 chances does not depend on the receiver angle.",
+    "Origin": "recomputed",
+    "Case": "tables",
+    "Fields": [
+     "psiRow.RingSum",
+     "psiRow.Checks.ringSumFreeOfAngle"
+    ]
+   },
+   {
+    "Shows": "If 5 percent of the trials give no click, four symbols are enough at both angles.",
+    "Origin": "certificate",
+    "Case": "loss",
+    "Fields": [
+     "Draws",
+     "Erasure.30.Upper",
+     "Erasure.60.Upper",
+     "Erasure.30.Checked",
+     "Erasure.60.Checked"
+    ],
+    "Limit": "This is a calculation for ideal light, not a measurement."
+   }
+  ],
+  "83": [
+   {
+    "Shows": "The gap per pentagon g of repeated ddt in long rings, about 0.0699.",
+    "Origin": "recomputed",
+    "Case": "ring",
+    "Fields": [
+     "Certificate.ListRate",
+     "Certificate.Gap.FourDecimals"
+    ]
+   },
+   {
+    "Shows": "The least number of symbols for a copy of ten states is 4 at 60 degrees and 5 at 30 degrees.",
+    "Origin": "certificate",
+    "Case": "ideal",
+    "Fields": [
+     "Cases.60-full.Lower",
+     "Cases.60-full.Upper",
+     "Cases.60-full.Minimum",
+     "Cases.30-add24.Lower",
+     "Cases.30-add24.Upper",
+     "Cases.30-add24.Minimum",
+     "Cases.60-full.States"
+    ],
+    "Limit": "This is a calculation for ideal light, not a measurement."
+   }
+  ]
+ }
+}

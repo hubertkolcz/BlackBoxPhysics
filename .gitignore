@@ -1,0 +1,6 @@
+build/
+*.paclet
+*.mx
+.DS_Store
+Thumbs.db
+*~

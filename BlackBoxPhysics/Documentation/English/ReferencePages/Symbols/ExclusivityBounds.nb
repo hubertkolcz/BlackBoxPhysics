@@ -1,0 +1,330 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+
+ Notebook[
+  {
+   Cell[
+    BoxData[GridBox[{{GridBox[{{ItemBox[Cell[BoxData[RowBox[{TemplateBox[{12}, "Spacer1"], Cell["BLACKBOXPHYSICS \
+SYMBOL", "PacletNameCell", TextAlignment -> Center], TemplateBox[{8}, "Spacer1"]}]], TextAlignment -> Center], 
+            Background -> LightDarkSwitched[RGBColor[0.490196, 0.576471, 0.690196]], ItemSize -> Full], ""}}, 
+         GridBoxAlignment -> {"Rows" -> {{Center}}}, GridBoxItemSize -> {"Columns" -> {Full, Scaled[0.02]}, 
+           "Rows" -> {{2.5}}}], Cell[TextData[{Cell[BoxData[TagBox[ActionMenuBox[FrameBox[
+                Cell[TextData[{"See Also", " ", Cell[BoxData[GraphicsBox[{GrayLevel[0.66667], Thickness[0.13], 
+                       LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, ImageSize -> 20, PlotRange -> 
+                       {{-3, 4}, {-1, 1}}]]]}]], StripOnInput -> False], {StyleBox["\"FindIndependentVertexSet\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:ref/FindIndependentVertexSet"], StyleBox["\"SemidefiniteOptimization\"", "SeeAlsoRelated", 
+                  StripOnInput -> False] :> Documentation`HelpLookup["paclet:ref/SemidefiniteOptimization"], 
+                StyleBox["\"FindClique\"", "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:ref/FindClique"], StyleBox["\"LinearOptimization\"", "SeeAlsoRelated", StripOnInput -> 
+                   False] :> Documentation`HelpLookup["paclet:ref/LinearOptimization"], StyleBox["\"SimpleGraph\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup["paclet:ref/SimpleGraph"], 
+                StyleBox["\"RelationGraph\"", "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:ref/RelationGraph"], StyleBox["\"GraphData\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+                 Documentation`HelpLookup["paclet:ref/GraphData"], Delimiter, StyleBox["\"Functions\"", 
+                  "SeeAlsoSection", FontSize -> 14, FontSlant -> "Italic", StripOnInput -> False] :> 
+                 NotebookFind[EvaluationNotebook[], "SeeAlsoSection", All, CellStyle], 
+                StyleBox[StyleBox["\"PentagonRingGraph\"", "SeeAlsoRelated", StripOnInput -> False], "SeeAlsoRelated", 
+                  StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/PentagonRingGraph"], StyleBox[StyleBox["\"GluedGraph\"", 
+                   "SeeAlsoRelated", StripOnInput -> False], "SeeAlsoRelated", StripOnInput -> False] :> 
+                 Documentation`HelpLookup["paclet:HubertKolcz/BlackBoxPhysics/ref/GluedGraph"], 
+                StyleBox[StyleBox["\"GluingAdvantage\"", "SeeAlsoRelated", StripOnInput -> False], "SeeAlsoRelated", 
+                  StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/GluingAdvantage"], StyleBox[StyleBox["\"QutritRealization\"", 
+                   "SeeAlsoRelated", StripOnInput -> False], "SeeAlsoRelated", StripOnInput -> False] :> 
+                 Documentation`HelpLookup["paclet:HubertKolcz/BlackBoxPhysics/ref/QutritRealization"]}, Appearance -> 
+                None, MenuAppearance -> Automatic, MenuStyle -> "SeeAlso"], MouseAppearanceTag["LinkHand"]]], 
+            LineSpacing -> {1.4, 0}], "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]", 
+           Cell[BoxData[TagBox[ActionMenuBox[FrameBox[Cell[TextData[{"Related Guides", " ", Cell[BoxData[
+                     GraphicsBox[{GrayLevel[0.66667], Thickness[0.13], LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, 
+                      AspectRatio -> 1, ImageSize -> 20, PlotRange -> {{-3, 4}, {-1, 1}}]]]}]], StripOnInput -> False], 
+               {"\"BlackBoxPhysics\"" :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/guide/BlackBoxPhysics"]}, Appearance -> None, MenuAppearance -> 
+                Automatic, MenuStyle -> "MoreAbout"], MouseAppearanceTag["LinkHand"]]], LineSpacing -> {1.4, 0}], 
+           "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]"}], "AnchorBar", 
+         CacheGraphics -> False]}}]], "AnchorBarGrid", CellID -> 1], Cell["HubertKolcz`BlackBoxPhysics`", 
+    "ContextNameCell"], 
+   Cell[CellGroupData[
+     {Cell[BoxData[GridBox[{{Cell[TextData[{Cell["ExclusivityBounds", "ObjectName"], Cell[BoxData[TemplateBox[{8}, 
+                 "Spacer1"]]], Cell[BoxData[""], "ObjectNameTranslation"]}]], "\[SpanFromLeft]"}}]], "ObjectNameGrid"], 
+      Cell[BoxData[GridBox[{{"", Cell[TextData["Says how large the sum of the chances of all events can be: for fixed \
+lists, for quantum theory, and for the rule of exclusion alone."]]}, 
+          {"", Cell[TextData[{Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData["ExclusivityBounds"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds", "HubertKolcz Package Symbol"}, 
+                   "PackageLink", BaseStyle -> "InlineFormula"], "[", StyleBox["g", "TI"], "]"}]], "InlineFormula", 
+               FontFamily -> "Source Sans Pro"], " \[LineSeparator]", "gives the largest sum of the probabilities of \
+all events of the exclusivity graph g for classical behaviors (the independence number), for quantum behaviors (the \
+Lov\[AAcute]sz number, a numerical value) and for behaviors that only respect exclusivity (the fractional packing \
+number)."}]]}, {"", Cell[TextData[{Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData["ExclusivityBounds"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds", "HubertKolcz Package Symbol"}, 
+                   "PackageLink", BaseStyle -> "InlineFormula"], "[", RowBox[{StyleBox["g", "TI"], ",", " ", 
+                    StyleBox["key", "TI"]}], "]"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              " \[LineSeparator]", 
+              "gives one of these bounds, where key is \"Classical\", \"Quantum\" or \"Exclusivity\"."}]]}, 
+          {"", Cell[TextData[{Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData["ExclusivityBounds"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds", "HubertKolcz Package Symbol"}, 
+                   "PackageLink", BaseStyle -> "InlineFormula"], "[", RowBox[{StyleBox["g", "TI"], ",", " ", 
+                    "\"Inequality\""}], "]"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], " \[LineSeparator]", 
+              "gives a function that turns the probabilities p into the inequality that every model with fixed answers \
+fulfills: the sum of p[v] over all events v of g is at most the classical bound."}]]}, 
+          {"", Cell[TextData[{Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData["ExclusivityBounds"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds", "HubertKolcz Package Symbol"}, 
+                   "PackageLink", BaseStyle -> "InlineFormula"], "[", StyleBox["word", "TI"], "]"}]], "InlineFormula", 
+               FontFamily -> "Source Sans Pro"], " \[LineSeparator]", "and ", Cell[BoxData[
+                RowBox[{TemplateBox[{Cell[TextData["ExclusivityBounds"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds", "HubertKolcz Package Symbol"}, 
+                   "PackageLink", BaseStyle -> "InlineFormula"], "[", RowBox[{StyleBox["word", "TI"], ",", " ", 
+                    StyleBox["key", "TI"]}], "]"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              " do the same for the ring of a word of at least three letters d and t."}]]}}]], "Usage", CellID -> 2]}, 
+     Open]], 
+   Cell[CellGroupData[
+     {Cell[TextData[Cell[BoxData[Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[CurrentValue[EvaluationCell[], 
+                    "CellGroupOpen"] =!= Closed, Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 
+                      0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+                    PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+                  Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                      Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                     ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]], 
+                ImageSizeCache -> {13.600000000000001, {-0.16630120645742785, 13.76630120645743}}]]], 
+             Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Details and Options"}], "NotesFrameText"]]]], "NotesSection", 
+       ShowGroupOpener -> "Thumbnail", WholeCellGroupOpener -> True, CellGroupingRules -> {"SectionGrouping", 50}, 
+       CacheGraphics -> False, CellID -> 3], Cell[TextData[{Cell[BoxData[StyleBox["g", "TI"]], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], 
+         " is an undirected graph of events. A word of at least three letters stands for its ring."}], "Notes", 
+       CellID -> 4], Cell[TextData[{Cell[BoxData[StyleBox["key", "TI"]], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], " is ", Cell[BoxData["\"Classical\""], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], ", ", Cell[BoxData["\"Quantum\""], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], ", ", Cell[BoxData["\"Exclusivity\""], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], " or ", Cell[BoxData["\"Inequality\""], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], "."}], "Notes", CellID -> 5], 
+      Cell[TextData[{Cell[BoxData[StyleBox["p", "TI"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " is a symbol or a function. ", Cell[BoxData[RowBox[{StyleBox["p", "TI"], "[", StyleBox["v", "TI"], "]"}]], 
+          "InlineFormula", FontFamily -> "Source Sans Pro"], " stands for the chance of the event ", 
+         Cell[BoxData[StyleBox["v", "TI"]], "InlineFormula", FontFamily -> "Source Sans Pro"], "."}], "Notes", 
+       CellID -> 6], Cell[TextData[{"Without ", Cell[BoxData[StyleBox["key", "TI"]], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], " an association with three limits. ", Cell[BoxData["\"Classical\""], 
+          "InlineFormula", FontFamily -> "Source Sans Pro"], " is the list limit, ", Cell[BoxData["\"Quantum\""], 
+          "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " the quantum limit. The gap is the difference of the two. ", Cell[BoxData["\"Exclusivity\""], 
+          "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " is the limit if only one rule holds: the chances of events that exclude each other add up to at most 1."}], 
+       "Notes", CellID -> 7], Cell["With one of these three keys, one number.", "Notes", CellID -> 8], 
+      Cell[TextData[{"With ", Cell[BoxData["\"Inequality\""], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " a function. Apply it to ", Cell[BoxData[StyleBox["p", "TI"]], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], 
+         " to get the inequality that every fixed list obeys. With numbers for all ", 
+         Cell[BoxData[RowBox[{StyleBox["p", "TI"], "[", StyleBox["v", "TI"], "]"}]], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], " it becomes ", 
+         Cell[BoxData[TemplateBox[{Cell[TextData["True"]], "paclet:ref/True"}, "RefLink", 
+            BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], " or ", 
+         Cell[BoxData[TemplateBox[{Cell[TextData["False"]], "paclet:ref/False"}, "RefLink", 
+            BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], "."}], "Notes", 
+       CellID -> 9], Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["FindIndependentVertexSet"]], 
+             "paclet:ref/FindIndependentVertexSet"}, "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], " gives the list limit, ", 
+         Cell[BoxData[TemplateBox[{Cell[TextData["SemidefiniteOptimization"]], "paclet:ref/SemidefiniteOptimization"}, 
+            "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " the quantum limit, ", Cell[BoxData[TemplateBox[{Cell[TextData["FindClique"]], "paclet:ref/FindClique"}, 
+            "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], " and ", 
+         Cell[BoxData[TemplateBox[{Cell[TextData["LinearOptimization"]], "paclet:ref/LinearOptimization"}, "RefLink", 
+            BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], " the limit of \
+exclusion. This function adds the conditions for these programs and gives the three limits and the inequality of any \
+such graph in one call. ", Cell[BoxData[TemplateBox[{Cell[TextData["GraphData"]], "paclet:ref/GraphData"}, "RefLink", 
+            BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " also has Lov\[AAcute]sz numbers, but only for graphs with a name."}], "Notes", CellID -> 10], 
+      Cell[TextData[{Cell[BoxData["\"Classical\""], "InlineFormula", FontFamily -> "Source Sans Pro"], " and ", 
+         Cell[BoxData["\"Exclusivity\""], "InlineFormula", FontFamily -> "Source Sans Pro"], " are exact. ", 
+         Cell[BoxData["\"Quantum\""], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " is a decimal number from a semidefinite program with about six correct digits. It is not a proved bound."}], 
+       "Notes", CellID -> 11], Cell["A sum above the list limit excludes fixed lists and all mixtures of them. A sum \
+below it excludes nothing. No sum proves that light was used.", "Notes", CellID -> 12], 
+      Cell["The quantum limit allows any number of light paths. A device with three paths can stay below it.", "Notes", 
+       CellID -> 13], Cell["The function does not check whether a real device can measure the settings of a graph.", 
+       "Notes", CellID -> 14], Cell["All events have the weight 1. The time grows quickly with the size of the graph.", 
+       "Notes", CellID -> 15]}, Closed]], Cell["", "PageDelimiter"], 
+   Cell[CellGroupData[
+     {Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[MatchQ[CurrentValue[EvaluationNotebook[], {TaggingRules, 
+                 "Openers", "PrimaryExamplesSection"}, Open], True | Open], Style[Graphics[{Thickness[0.18], 
+                 RGBColor[0.8509803921568627, 0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, 
+                AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+              Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                  Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                 ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]], 
+            ImageSizeCache -> {13.600000000000001, {4.253698793542572, 9.34630120645743}}]]], 
+         Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Examples", "\[NonBreakingSpace]\[NonBreakingSpace]", 
+         Cell["(2)", "ExampleCount"]}], "PrimaryExamplesSection", WholeCellGroupOpener -> True, CacheGraphics -> False, 
+       CellID -> 16], Cell[BoxData[RowBox[{"Needs", "[", "\"HubertKolcz`BlackBoxPhysics`\"", "]"}]], "Input", 
+       "ExampleInitialization", CellLabel -> "In[1]:=", CellID -> 17], 
+      Cell[CellGroupData[{Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[CurrentValue[EvaluationCell[], 
+                   "CellGroupOpen"] =!= Closed, Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 
+                     0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+                   PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+                 Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                     Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                    ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]]]]], 
+            Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Basic Examples", "\[NonBreakingSpace]\[NonBreakingSpace]", 
+            Cell["(1)", "ExampleCount"]}], "ExampleSection", "ExampleSection", WholeCellGroupOpener -> True, 
+          CacheGraphics -> False, CellID -> 18], Cell["One pentagon:", "ExampleText", CellID -> 19], 
+         Cell[CellGroupData[{Cell[BoxData[RowBox[{"ExclusivityBounds", "[", RowBox[{"CycleGraph", "[", "5", "]"}], 
+                "]"}]], "Input", CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", 
+             CellID -> 20], Cell[BoxData[RowBox[{"\[LeftAssociation]", RowBox[{RowBox[{"\"Classical\"", "\[Rule]", 
+                    "2"}], ",", RowBox[{"\"Quantum\"", "\[Rule]", "2.2360679791605103`"}], ",", 
+                  RowBox[{"\"Exclusivity\"", "\[Rule]", FractionBox["5", "2"]}]}], "\[RightAssociation]"}]], "Output", 
+             CellLabel -> "Out[1]=", CellID -> 21]}, Open]], 
+         Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["\t", "ExampleDelimiter"], $Line = 0; ]], 
+             "ExampleDelimiter", CellID -> 22], Cell["A ring of nine pentagons, as a graph and as a word:", 
+             "ExampleText", CellID -> 23], Cell[CellGroupData[{Cell[BoxData[RowBox[{"ExclusivityBounds", "[", 
+                   RowBox[{"PentagonRingGraph", "[", RowBox[{"\"ddt\"", ",", " ", "3"}], "]"}], "]"}]], "Input", 
+                CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", CellID -> 24], Cell[
+                BoxData[RowBox[{"\[LeftAssociation]", RowBox[{RowBox[{"\"Classical\"", "\[Rule]", "12"}], ",", 
+                     RowBox[{"\"Quantum\"", "\[Rule]", "12.627522242628551`"}], ",", RowBox[{"\"Exclusivity\"", 
+                       "\[Rule]", FractionBox["27", "2"]}]}], "\[RightAssociation]"}]], "Output", 
+                CellLabel -> "Out[1]=", CellID -> 25]}, Open]], Cell[CellGroupData[
+              {Cell[BoxData[RowBox[{"ExclusivityBounds", "[", RowBox[{"\"ddtddtddt\"", ",", " ", "\"Classical\""}], 
+                   "]"}]], "Input", CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[2]:=", 
+                CellID -> 26], Cell[BoxData["12"], "Output", CellLabel -> "Out[2]=", CellID -> 27]}, Open]]}, Open]], 
+         Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["\t", "ExampleDelimiter"], $Line = 0; ]], 
+             "ExampleDelimiter", CellID -> 28], Cell["The inequality of Klyachko, Can, Binicio\:011flu and Shumovsky \
+(KCBS). Light on three paths gives every event the chance 1/Sqrt[5] and breaks it:", "ExampleText", CellID -> 29], 
+            Cell[CellGroupData[{Cell[BoxData[RowBox[{RowBox[{"ExclusivityBounds", "[", RowBox[{RowBox[{"CycleGraph", 
+                         "[", "5", "]"}], ",", " ", "\"Inequality\""}], "]"}], "[", "p", "]"}]], "Input", 
+                CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", CellID -> 30], Cell[
+                BoxData[RowBox[{RowBox[{RowBox[{"p", "[", "1", "]"}], "+", RowBox[{"p", "[", "2", "]"}], "+", 
+                     RowBox[{"p", "[", "3", "]"}], "+", RowBox[{"p", "[", "4", "]"}], "+", RowBox[{"p", "[", "5", 
+                       "]"}]}], "\[LessEqual]", "2"}]], "Output", CellLabel -> "Out[1]=", CellID -> 31]}, Open]], 
+            Cell[CellGroupData[{Cell[BoxData[RowBox[{RowBox[{RowBox[{"ExclusivityBounds", "[", RowBox[
+                        {RowBox[{"CycleGraph", "[", "5", "]"}], ",", " ", "\"Inequality\""}], "]"}], "[", "p", "]"}], 
+                   " ", "/.", " ", RowBox[{RowBox[{"p", "[", "_", "]"}], " ", "->", " ", RowBox[{"1", "/", 
+                       RowBox[{"Sqrt", "[", "5", "]"}]}]}]}]], "Input", CellProlog :> Needs[
+                  "HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[2]:=", CellID -> 32], Cell[BoxData["False"], 
+                "Output", CellLabel -> "Out[2]=", CellID -> 33]}, Open]]}, Open]], 
+         Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["\t", "ExampleDelimiter"], $Line = 0; ]], 
+             "ExampleDelimiter", CellID -> 34], Cell["Your own test: list its settings, and join the events of each \
+setting. Here one setting has three events and one has two. The three limits agree, so this test has no gap:", 
+             "ExampleText", CellID -> 35], Cell[BoxData[RowBox[{RowBox[{"settings", " ", "=", " ", 
+                  RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"\"a\"", ",", " ", "\"b\"", ",", " ", "\"c\""}], "}"}], 
+                      ",", " ", RowBox[{"{", RowBox[{"\"c\"", ",", " ", "\"e\""}], "}"}]}], "}"}]}], ";"}]], "Input", 
+             CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", CellID -> 36], 
+            Cell[BoxData[RowBox[{RowBox[{"g", " ", "=", " ", RowBox[{"SimpleGraph", "[", RowBox[{"UndirectedEdge", " ", 
+                      "@@@", " ", RowBox[{"Catenate", "[", RowBox[{RowBox[{RowBox[{"Subsets", "[", RowBox[{"#", ",", 
+                                " ", RowBox[{"{", "2", "}"}]}], "]"}], " ", "&"}], " ", "/@", " ", "settings"}], 
+                        "]"}]}], "]"}]}], ";"}]], "Input", CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], 
+             CellLabel -> "In[2]:=", CellID -> 37], Cell[CellGroupData[{Cell[BoxData[RowBox[{"ExclusivityBounds", "[", 
+                   "g", "]"}]], "Input", CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[3]:=", 
+                CellID -> 38], Cell[BoxData[RowBox[{"\[LeftAssociation]", RowBox[{RowBox[{"\"Classical\"", "\[Rule]", 
+                       "2"}], ",", RowBox[{"\"Quantum\"", "\[Rule]", "1.999999988411488`"}], ",", RowBox[
+                      {"\"Exclusivity\"", "\[Rule]", "2"}]}], "\[RightAssociation]"}]], "Output", 
+                CellLabel -> "Out[3]=", CellID -> 39]}, Open]]}, Open]], 
+         Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["\t", "ExampleDelimiter"], $Line = 0; ]], 
+             "ExampleDelimiter", CellID -> 40], Cell["For an odd cycle there is a formula for the quantum limit:", 
+             "ExampleText", CellID -> 41], Cell[CellGroupData[{Cell[BoxData[RowBox[{"{", RowBox[
+                    {RowBox[{"ExclusivityBounds", "[", RowBox[{RowBox[{"CycleGraph", "[", "7", "]"}], ",", " ", 
+                         "\"Quantum\""}], "]"}], ",", " ", RowBox[{"N", "[", RowBox[{"7", " ", RowBox[
+                          {RowBox[{"Cos", "[", RowBox[{"Pi", "/", "7"}], "]"}], "/", RowBox[{"(", RowBox[{"1", " ", 
+                               "+", " ", RowBox[{"Cos", "[", RowBox[{"Pi", "/", "7"}], "]"}]}], ")"}]}]}], "]"}]}], 
+                   "}"}]], "Input", CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", 
+                CellID -> 42], Cell[BoxData[RowBox[{"{", RowBox[{"3.3176672064328665`", ",", "3.317667207394096`"}], 
+                   "}"}]], "Output", CellLabel -> "Out[1]=", CellID -> 43]}, Open]]}, Open]]}, Open]], 
+      Cell[CellGroupData[{Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[CurrentValue[EvaluationCell[], 
+                   "CellGroupOpen"] =!= Closed, Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 
+                     0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+                   PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+                 Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                     Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                    ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]]]]], 
+            Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Possible Issues", "\[NonBreakingSpace]\[NonBreakingSpace]", 
+            Cell["(1)", "ExampleCount"]}], "ExampleSection", "ExampleSection", WholeCellGroupOpener -> True, 
+          CacheGraphics -> False, CellID -> 44], Cell["A number is not a graph:", "ExampleText", CellID -> 45], 
+         Cell[CellGroupData[{Cell[BoxData[RowBox[{"ExclusivityBounds", "[", "5", "]"}]], "Input", 
+             CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", CellID -> 46], 
+            Cell["ExclusivityBounds::graph: 5 should be a simple undirected graph with\nat least one vertex, or a word \
+of at least three letters d and t.", "Message", "MSG", CellLabel -> "During evaluation of In[1]:=", CellID -> 47], 
+            Cell[BoxData["$Failed"], "Output", CellLabel -> "Out[1]=", CellID -> 48]}, Open]]}, Closed]]}, Open]], 
+   Cell[BoxData[GridBox[{{DynamicBox[FEPrivate`ImportImage[FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+           "RelatedFunction.png"]], ImageSizeCache -> {50., {26.472656144876964, 33.527343855123036}}], 
+        GridBox[{{StyleBox[RowBox[{"See", " ", "Also"}], "SeeAlsoSection"]}, 
+          {Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["PentagonRingGraph"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/PentagonRingGraph", "HubertKolcz Package Symbol"}, 
+                 "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["GluedGraph"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/GluedGraph", "HubertKolcz Package Symbol"}, "PackageLink", 
+                 BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["GluingAdvantage"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/GluingAdvantage", "HubertKolcz Package Symbol"}, 
+                 "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["QutritRealization"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/QutritRealization", "HubertKolcz Package Symbol"}, 
+                 "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["FindIndependentVertexSet"]], 
+                  "paclet:ref/FindIndependentVertexSet"}, "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", 
+               FontFamily -> "Source Sans Pro"], "\[NonBreakingSpace]", StyleBox[
+               "\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", "InlineSeparator"], " ", 
+              Cell[BoxData[TemplateBox[{Cell[TextData["SemidefiniteOptimization"]], 
+                  "paclet:ref/SemidefiniteOptimization"}, "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", 
+               FontFamily -> "Source Sans Pro"], "\[NonBreakingSpace]", StyleBox[
+               "\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", "InlineSeparator"], " ", 
+              Cell[BoxData[TemplateBox[{Cell[TextData["FindClique"]], "paclet:ref/FindClique"}, "RefLink", 
+                 BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["LinearOptimization"]], 
+                  "paclet:ref/LinearOptimization"}, "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", 
+               FontFamily -> "Source Sans Pro"], "\[NonBreakingSpace]", StyleBox[
+               "\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", "InlineSeparator"], " ", 
+              Cell[BoxData[TemplateBox[{Cell[TextData["SimpleGraph"]], "paclet:ref/SimpleGraph"}, "RefLink", 
+                 BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["RelationGraph"]], 
+                  "paclet:ref/RelationGraph"}, "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", 
+               FontFamily -> "Source Sans Pro"], "\[NonBreakingSpace]", StyleBox[
+               "\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", "InlineSeparator"], " ", 
+              Cell[BoxData[TemplateBox[{Cell[TextData["GraphData"]], "paclet:ref/GraphData"}, "RefLink", 
+                 BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"]}], 
+            "SeeAlso"]}}]}}]], "SeeAlsoSection"], 
+   Cell[BoxData[GridBox[{{DynamicBox[FEPrivate`ImportImage[FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+           "RelatedGuide.png"]], ImageSizeCache -> {50., {26.472656144876964, 33.527343855123036}}], 
+        GridBox[{{StyleBox[RowBox[{"Related", " ", "Guides"}], "MoreAboutSection"]}, 
+          {RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[TemplateBox[{Cell[TextData["BlackBoxPhysics"]], 
+                 "paclet:HubertKolcz/BlackBoxPhysics/guide/BlackBoxPhysics"}, "RefLinkPlain", BaseStyle -> 
+                 {"MoreAbout"}]], "MoreAbout"]}]}}]}}]], "MoreAboutSection"], 
+   Cell[BoxData[GridBox[{{TemplateBox[{29}, "Spacer1"], 
+        GridBox[{{RowBox[{TemplateBox[{17}, "Spacer1"], StyleBox[RowBox[{"Related", " ", "Links"}], 
+              "RelatedLinksSection"]}]}, {Cell[TextData[Cell[BoxData[TemplateBox[
+                {Cell[TextData[Cell[TextData[{Cell[BoxData[DynamicBox[FEPrivate`ImportImage[FrontEnd`FileName[
+                           {"Documentation", "FooterIcons"}, "RelatedLinks-MathWorld.png"]]]]], Cell[BoxData[
+                        TemplateBox[{4}, "Spacer1"]]], "MathWorld: Independence Number"}]]]], 
+                 "https://mathworld.wolfram.com/IndependenceNumber.html"}, "WebLink", BaseStyle -> 
+                 {"RelatedLinks"}]]]], "RelatedLinks"]}, 
+          {Cell[TextData[Cell[BoxData[TemplateBox[{Cell[TextData[Cell[TextData[{Cell[BoxData[DynamicBox[
+                         FEPrivate`ImportImage[FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+                           "RelatedLinks-MathWorld.png"]]]]], Cell[BoxData[TemplateBox[{4}, "Spacer1"]]], 
+                      "MathWorld: Lov\[AAcute]sz Number"}]]]], "https://mathworld.wolfram.com/LovaszNumber.html"}, 
+                "WebLink", BaseStyle -> {"RelatedLinks"}]]]], "RelatedLinks"]}}]}}]], "RelatedLinksSection"], 
+   Cell[" ", "FooterCell"]}, Saveable -> False, ScreenStyleEnvironment -> "Working", 
+  WindowTitle -> "ExclusivityBounds", Visible -> True, 
+  TaggingRules -> {"ModificationHighlight" -> False, "ColorType" -> "", "LinkTrails" -> "", "ExampleCounter" -> 1, 
+    "Openers" -> {"PrimaryExamplesSection" -> Open, "ExampleSection" -> {"0" -> Open}, "AllOptsTable" -> Closed}, 
+    "NewStyles" -> True, "CitationPopupData" -> $Failed, "ShowCitation" -> False, "HasOptions" -> True, 
+    "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, "Metadata" -> {"history" -> {"0.5.0", "", "", ""}, 
+      "context" -> "HubertKolcz`BlackBoxPhysics`", "keywords" -> {"exclusivity graph", "context", "event", 
+        "independence number", "Lovasz number", "theta function", "fractional packing number", "KCBS inequality", 
+        "gap"}, "specialkeywords" -> {}, "tutorialcollectionlinks" -> {}, "index" -> True, 
+      "label" -> "BlackBoxPhysics Symbol", "language" -> "en", "paclet" -> "HubertKolcz/BlackBoxPhysics", 
+      "status" -> "None", "summary" -> "ExclusivityBounds[g] gives the largest sum of the probabilities of all events \
+of the exclusivity graph g for classical behaviors (the independence number), for quantum behaviors (the Lov\[AAcute]sz \
+number, a numerical value) and for behaviors that only respect exclusivity (the fractional packing number). \
+ExclusivityBounds[g, key] gives one of these bounds, where key is Classical, Quantum or Exclusivity. \
+ExclusivityBounds[g, Inequality] gives a function that turns the probabilities p into the inequality that every model \
+with fixed answers fulfills: the sum of p[v] over all events v of g is at most the classical bound. \
+ExclusivityBounds[word] and ExclusivityBounds[word, key] do the same for the ring of a word of at least three letters d \
+and t.", "synonyms" -> {}, "tabletags" -> {}, "title" -> "ExclusivityBounds", "titlemodifier" -> "", 
+      "metadescription" -> "", "windowtitle" -> "ExclusivityBounds", "type" -> "Symbol", 
+      "uri" -> "HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds"}}, 
+  StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "Reference.nb"]]

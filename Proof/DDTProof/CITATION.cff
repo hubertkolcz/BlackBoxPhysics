@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below."
+type: software
+title: "DDTProof: native Wolfram Language certificate checks for global ddt optimality on open pentagon chains"
+version: 0.2.1
+authors:
+  - family-names: "Kołcz"
+    given-names: "Hubert"
+license: MIT
+abstract: >-
+  Wolfram Language package with exact native checks of the finite certificate for
+  the theta-alpha gap of seeded open pentagon chains (Lovasz theta minus
+  independence number per pentagon): the isolated transfer root, primal and dual
+  transfer witnesses, positivity of all global matrices, the policy and memory
+  inequalities, object identifications with the literal graph, and the certified
+  value enclosure [69897535903/10^12, 69897535907/10^12]. Includes the complete
+  standalone mathematical proof in English and Polish. Finite checks are not a
+  full native formalization of the analytic and inductive arguments.
+keywords:
+  - Lovasz theta
+  - independence number
+  - pentagon chains
+  - exact certificate
+  - quantum contextuality
+  - Wolfram Language

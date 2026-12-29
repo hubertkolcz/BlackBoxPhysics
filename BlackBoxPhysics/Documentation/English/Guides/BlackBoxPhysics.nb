@@ -1,0 +1,126 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+
+ Notebook[
+  {
+   Cell[
+    BoxData[GridBox[
+      {{GridBox[{{ItemBox[Cell[BoxData[RowBox[{TemplateBox[{12}, "Spacer1"], Cell["BLACKBOXPHYSICS GUIDE", 
+                 "PacletNameCell", TextAlignment -> Center], TemplateBox[{8}, "Spacer1"]}]], TextAlignment -> Center], 
+            Background -> LightDarkSwitched[RGBColor[0.85098, 0.396078, 0]], ItemSize -> Full], ""}}, 
+         GridBoxAlignment -> {"Rows" -> {{Center}}}, GridBoxItemSize -> {"Columns" -> {Full, Scaled[0.02]}, 
+           "Rows" -> {{2.5}}}], Cell[TextData[{Cell[BoxData[TagBox[ActionMenuBox[FrameBox[
+                Cell[TextData[{"Functions", " ", Cell[BoxData[GraphicsBox[{GrayLevel[0.66667], Thickness[0.13], 
+                       LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, ImageSize -> 20, PlotRange -> 
+                       {{-3, 4}, {-1, 1}}]]]}]], StripOnInput -> False], {StyleBox["\"ClassicalSimulationBounds\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/ClassicalSimulationBounds"], 
+                StyleBox["\"ClassicalSimulationCertificateQ\"", "SeeAlsoRelated", StripOnInput -> False] :> 
+                 Documentation`HelpLookup["paclet:HubertKolcz/BlackBoxPhysics/ref/ClassicalSimulationCertificateQ"], 
+                StyleBox["\"ExclusivityBounds\"", "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds"], StyleBox["\"GluedGraph\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/GluedGraph"], StyleBox["\"GluingAdvantage\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/GluingAdvantage"], StyleBox["\"PentagonRingGraph\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/PentagonRingGraph"], StyleBox["\"PrepareMeasureBehavior\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/PrepareMeasureBehavior"], StyleBox["\"QutritRealization\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/QutritRealization"], StyleBox["\"RuleLab\"", 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/RuleLab"], StyleBox["\"SmallestAlphabet\"", "SeeAlsoRelated", 
+                  StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/SmallestAlphabet"]}, Appearance -> None, MenuAppearance -> 
+                Automatic, MenuStyle -> "GuideFunction"], MouseAppearanceTag["LinkHand"]]], LineSpacing -> {1.4, 0}], 
+           "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]"}], "AnchorBar", 
+         CacheGraphics -> False]}}]], "AnchorBarGrid", GridBoxOptions -> 
+     {GridBoxItemSize -> {"Columns" -> {Scaled[0.65], {Scaled[0.34]}}, "ColumnsIndexed" -> {}, "Rows" -> {{1.}}, 
+        "RowsIndexed" -> {}}}, CellID -> 1], Cell[CellGroupData[{Cell["BlackBoxPhysics", "GuideTitle", CellID -> 2], 
+      Cell["A black box is a device that we know only by its answers. This package joins pentagons of yes-or-no \
+questions into rings, calculates how many answers \"yes\" fixed lists and light allow, and finds how many symbols a \
+classical copy of light needs. Other figures and other joins work too.", "GuideAbstract", CellID -> 3], 
+      Cell[CellGroupData[{Cell["Rings and limits", "GuideFunctionsSubsection", CellID -> 4], 
+         Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["PentagonRingGraph"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/PentagonRingGraph", "HubertKolcz Package Symbol"}, 
+               "PackageLink", BaseStyle -> "InlineFunctionSans"]], "InlineFunctionSans"], " ", 
+            StyleBox["\[LongDash]", "GuideEmDash"], " ", "a ring of pentagons, or an open chain"}], "GuideText", 
+          CellID -> 5], Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["GluedGraph"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/GluedGraph", "HubertKolcz Package Symbol"}, "PackageLink", 
+               BaseStyle -> "InlineFunctionSans"]], "InlineFunctionSans"], " ", StyleBox["\[LongDash]", "GuideEmDash"], 
+            " ", "rings, chains and nets of any cell and any joins"}], "GuideText", CellID -> 6], 
+         Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["ExclusivityBounds"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/ExclusivityBounds", "HubertKolcz Package Symbol"}, 
+               "PackageLink", BaseStyle -> "InlineFunctionSans"]], "InlineFunctionSans"], " ", 
+            StyleBox["\[LongDash]", "GuideEmDash"], " ", 
+            "the list limit, the quantum limit and the inequality of a test"}], "GuideText", CellID -> 7], 
+         Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["GluingAdvantage"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/GluingAdvantage", "HubertKolcz Package Symbol"}, "PackageLink", 
+               BaseStyle -> "InlineFunctionSans"]], "InlineFunctionSans"], " ", StyleBox["\[LongDash]", "GuideEmDash"], 
+            " ", "the gap per cell of a ring, or of long rings"}], "GuideText", CellID -> 8]}, Open]], 
+      Cell[CellGroupData[{Cell["Light on three paths", "GuideFunctionsSubsection", CellID -> 9], 
+         Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["QutritRealization"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/QutritRealization", "HubertKolcz Package Symbol"}, 
+               "PackageLink", BaseStyle -> "InlineFunctionSans"]], "InlineFunctionSans"], " ", 
+            StyleBox["\[LongDash]", "GuideEmDash"], " ", 
+            "a state and arrows on three paths that reach the quantum limit"}], "GuideText", CellID -> 10]}, Open]], 
+      Cell[CellGroupData[{Cell["Copies of light", "GuideFunctionsSubsection", CellID -> 11], 
+         Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["PrepareMeasureBehavior"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/PrepareMeasureBehavior", "HubertKolcz Package Symbol"}, 
+               "PackageLink", BaseStyle -> "InlineFunctionSans"]], "InlineFunctionSans"], " ", 
+            StyleBox["\[LongDash]", "GuideEmDash"], " ", "the table of chances of light, or of a classical code"}], 
+          "GuideText", CellID -> 12], 
+         Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["ClassicalSimulationCertificateQ"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/ClassicalSimulationCertificateQ", 
+                "HubertKolcz Package Symbol"}, "PackageLink", BaseStyle -> "InlineFunctionSans"]], 
+             "InlineFunctionSans"], " ", StyleBox["\[LongDash]", "GuideEmDash"], " ", 
+            "whether a code copies a table exactly"}], "GuideText", CellID -> 13], 
+         Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["ClassicalSimulationBounds"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/ClassicalSimulationBounds", "HubertKolcz Package Symbol"}, 
+               "PackageLink", BaseStyle -> "InlineFunctionSans"]], "InlineFunctionSans"], " ", 
+            StyleBox["\[LongDash]", "GuideEmDash"], " ", 
+            "how many symbols a copy of a small table needs, with all the evidence"}], "GuideText", CellID -> 14], 
+         Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["SmallestAlphabet"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/SmallestAlphabet", "HubertKolcz Package Symbol"}, 
+               "PackageLink", BaseStyle -> "InlineFunctionSans"]], "InlineFunctionSans"], " ", 
+            StyleBox["\[LongDash]", "GuideEmDash"], " ", 
+            "a search for the copy with the fewest symbols, also for tables with roots"}], "GuideText", CellID -> 15]}, 
+        Open]], Cell[CellGroupData[{Cell["Slides", "GuideFunctionsSubsection", CellID -> 16], 
+         Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["RuleLab"]], 
+                "paclet:HubertKolcz/BlackBoxPhysics/ref/RuleLab", "HubertKolcz Package Symbol"}, "PackageLink", 
+               BaseStyle -> "InlineFunctionSans"]], "InlineFunctionSans"], " ", StyleBox["\[LongDash]", "GuideEmDash"], 
+            " ", "the numbers on a slide of the talk, calculated again"}], "GuideText", CellID -> 17], 
+         Cell["\t", "GuideDelimiterSubsection"]}, Open]]}, Open]], 
+   Cell[BoxData[GridBox[{{TemplateBox[{29}, "Spacer1"], 
+        GridBox[{{RowBox[{TemplateBox[{17}, "Spacer1"], StyleBox[RowBox[{"Related", " ", "Links"}], 
+              "GuideRelatedLinksSection"]}]}, {Cell[TextData[Cell[BoxData[RowBox[{TemplateBox[{16}, "Spacer1"], 
+                 "\[FilledVerySmallSquare]", Cell[BoxData[TemplateBox[{Cell[TextData[Cell[TextData[
+                         {Cell[BoxData[TemplateBox[{2}, "Spacer1"]]], 
+                          "BlackBoxPhysics on GitHub, with the slides and a guide"}]]]], 
+                     "https://github.com/hubertkolcz/BlackBoxPhysics"}, "WebLink", BaseStyle -> 
+                     {"GuideRelatedLinks"}]]]}]]]], "GuideRelatedLinks"]}, 
+          {Cell[TextData[Cell[BoxData[TemplateBox[{Cell[TextData[Cell[TextData[{Cell[BoxData[DynamicBox[
+                         FEPrivate`ImportImage[FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+                           "RelatedLinks-Community.png"]]]]], Cell[BoxData[TemplateBox[{4}, "Spacer1"]]], 
+                      "The essay: Evaluating Black-Box Physics Through Optical Emulation"}]]]], 
+                 "https://community.wolfram.com/groups/-/m/t/3763738"}, "WebLink", BaseStyle -> 
+                 {"GuideRelatedLinks"}]]]], "GuideRelatedLinks"]}}]}}]], "GuideRelatedLinksSection"], 
+   Cell[" ", "FooterCell"]}, Saveable -> False, ScreenStyleEnvironment -> "Working", WindowTitle -> "BlackBoxPhysics", 
+  Visible -> True, TaggingRules -> {"ModificationHighlight" -> False, "ColorType" -> "", "LinkTrails" -> "", 
+    "ExampleCounter" -> 1, "Openers" -> {"PrimaryExamplesSection" -> Open, "ExampleSection" -> {"0" -> Open}}, 
+    "NewStyles" -> True, "CitationPopupData" -> {$Failed, ""}, "ShowCitation" -> False, "RootCaptions" -> "", 
+    "HeaderCoreAreaLink" -> {}, "Metadata" -> {"history" -> {"0.5.0", "", "", ""}, 
+      "context" -> "HubertKolcz`BlackBoxPhysics`", "keywords" -> {"quantum contextuality", "KCBS inequality", 
+        "exclusivity graph", "Lovasz number", "prepare and measure"}, "specialkeywords" -> {}, 
+      "tutorialcollectionlinks" -> {}, "index" -> True, "label" -> "BlackBoxPhysics Guide", "language" -> "en", 
+      "paclet" -> "HubertKolcz/BlackBoxPhysics", "status" -> "None", "summary" -> "A black box is a device that we know \
+only by its answers. This package joins pentagons of yes-or-no questions into rings, calculates how many answers yes \
+fixed lists and light allow, and finds how many symbols a classical copy of light needs. Other figures and other joins \
+work too.", "synonyms" -> {}, "tabletags" -> {}, "title" -> "BlackBoxPhysics", "titlemodifier" -> "", 
+      "metadescription" -> "", "windowtitle" -> "BlackBoxPhysics", "type" -> "Guide", 
+      "uri" -> "HubertKolcz/BlackBoxPhysics/guide/BlackBoxPhysics"}}, CacheGraphics -> False, 
+  StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "Reference.nb"]]

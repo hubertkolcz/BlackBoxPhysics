@@ -1,0 +1,931 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["Find the Smallest Alphabet", "Title"],
+
+Cell["\<\
+You learn how to find the least number of symbols that copies a table of \
+exact chances, and how to read the proof that fewer symbols are not enough.\
+\>", "Text"],
+
+Cell["\<\
+These are the rules. In each trial the sender sees the state and sends one \
+symbol. The receiver sees the setting and the symbol and gives an outcome. \
+Both share a random draw that is made before the choices and is not counted. \
+The copy must give every chance of the table exactly. The notebook \
+CopyLightWithSymbols shows such a copy step by step.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell["Load the package", "Section"],
+
+Cell["\<\
+You need Wolfram Language 15.0 or later. Install the package first; the \
+README of the repository has the line for it. In a clone of the repository \
+you need no installation: the next input finds the package there.\
+\>", "Text"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"PacletFind", "[", "\"\<HubertKolcz/BlackBoxPhysics\>\"", "]"}], 
+     " ", "===", " ", 
+     RowBox[{"{", "}"}]}], ",", "\n", "  ", 
+    RowBox[{"PacletDirectoryLoad", "[", 
+     RowBox[{"FileNameJoin", "[", "\n", "    ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"ParentDirectory", "[", 
+         RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ",", 
+        " ", "\"\<BlackBoxPhysics\>\""}], "}"}], "]"}], "]"}]}], "]"}], 
+  ";"}], "\n", 
+ RowBox[{"Needs", "[", "\"\<HubertKolcz`BlackBoxPhysics`\>\"", 
+  "]"}]}], "Input",
+ CellLabel->"In[1]:="],
+
+Cell[TextData[{
+ "Four functions here come from the package: ",
+ Cell[BoxData[
+ "PrepareMeasureBehavior"], "InlineCode"],
+ ", ",
+ Cell[BoxData[
+ "SmallestAlphabet"], "InlineCode"],
+ ", ",
+ Cell[BoxData[
+ "ClassicalSimulationCertificateQ"], "InlineCode"],
+ " and ",
+ Cell[BoxData[
+ "ClassicalSimulationBounds"], "InlineCode"],
+ ". Arrows, turns, tables on the screen and pictures are plain Wolfram \
+Language."
+}], "Text"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["A part of the ring of nine", "Section"],
+
+Cell["\<\
+The talk copies light for the ring of nine pentagons: ten states and 36 \
+settings. Here are four of these states and two of the settings, as plain \
+lists. Each arrow has three whole numbers, one for each path of the photon.\
+\>", "Text"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"states", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"0", ",", " ", "0", ",", " ", "1"}], "}"}], ",", "\n", "   ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "78759037551963"}], ",", " ", "13058146710893", ",", " ", 
+       
+       RowBox[{"-", "60220418533628"}]}], "}"}], ",", "\n", "   ", 
+     RowBox[{"{", 
+      RowBox[{
+      "36788192927385", ",", " ", "48688978847739", ",", " ", 
+       "79221286280279"}], "}"}], ",", "\n", "   ", 
+     RowBox[{"{", 
+      RowBox[{"23771796102773", ",", " ", 
+       RowBox[{"-", "56203999058308"}], ",", " ", "79221286280279"}], "}"}]}],
+     "}"}]}], ";"}]], "Input",
+ CellLabel->"In[3]:="],
+
+Cell[TextData[{
+ "A setting asks two events that exclude each other: their arrows are at \
+right angles. A third detector, at right angles to both, clicks for \"neither\
+\". The first event of our two settings has the arrow of state 3 or of state \
+4. ",
+ Cell[BoxData[
+ "Cross"], "InlineCode"],
+ " gives an arrow at right angles to two others. So the second event follows \
+from the first one and from another event of the ring, called ",
+ Cell[BoxData[
+ "other"], "InlineCode"],
+ " here."
+}], "Text"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"other", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"48023278883637", ",", " ", 
+       RowBox[{"-", "53736760814751"}], ",", " ", 
+       RowBox[{"-", "69326223194421"}]}], "}"}], ",", "\n", "   ", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "70549039424481"}], ",", " ", 
+       RowBox[{"-", "14720999078879"}], ",", " ", 
+       RowBox[{"-", "69326223194421"}]}], "}"}]}], "}"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"setting", "[", 
+    RowBox[{"a_", ",", " ", "b_"}], "]"}], " ", ":=", " ", 
+   RowBox[{"{", 
+    RowBox[{"a", ",", " ", 
+     RowBox[{"Cross", "[", 
+      RowBox[{"a", ",", " ", "b"}], "]"}], ",", " ", 
+     RowBox[{"Cross", "[", 
+      RowBox[{"a", ",", " ", 
+       RowBox[{"Cross", "[", 
+        RowBox[{"a", ",", " ", "b"}], "]"}]}], "]"}]}], "}"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"settings", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"setting", "[", 
+      RowBox[{
+       RowBox[{"states", "[", 
+        RowBox[{"[", "3", "]"}], "]"}], ",", " ", 
+       RowBox[{"other", "[", 
+        RowBox[{"[", "1", "]"}], "]"}]}], "]"}], ",", "\n", "   ", 
+     RowBox[{"setting", "[", 
+      RowBox[{
+       RowBox[{"states", "[", 
+        RowBox[{"[", "4", "]"}], "]"}], ",", " ", 
+       RowBox[{"other", "[", 
+        RowBox[{"[", "2", "]"}], "]"}]}], "]"}]}], "}"}]}], ";"}]}], "Input",
+ CellLabel->"In[4]:="],
+
+Cell[TextData[{
+ "The receiver is turned by an angle around the third axis. ",
+ Cell[BoxData[
+ "RotationMatrix"], "InlineCode"],
+ " makes this turn and ",
+ Cell[BoxData[
+ "Normalize"], "InlineCode"],
+ " gives every arrow the length 1. Both are plain Wolfram Language. With the \
+package: ",
+ Cell[BoxData[
+ "PrepareMeasureBehavior"], "InlineCode"],
+ " gives the table of exact chances."
+}], "Text"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"turn", "[", "angle_", "]"}], " ", ":=", " ", 
+   RowBox[{"RotationMatrix", "[", 
+    RowBox[{"angle", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"0", ",", " ", "0", ",", " ", "1"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"table", "[", "angle_", "]"}], " ", ":=", " ", 
+   RowBox[{"PrepareMeasureBehavior", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"Map", "[", 
+      RowBox[{"Normalize", ",", " ", "states"}], "]"}], ",", "\n", "   ", 
+     RowBox[{"Map", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"turn", "[", "angle", "]"}], " ", ".", " ", 
+         RowBox[{"Normalize", "[", "#", "]"}]}], " ", "&"}], ",", " ", 
+       "settings", ",", " ", 
+       RowBox[{"{", "2", "}"}]}], "]"}]}], "]"}]}], ";"}]}], "Input",
+ CellLabel->"In[7]:="],
+
+Cell["\<\
+This is the table at 60 degrees, rounded. Each entry lists the chances of the \
+three detectors.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"show", "[", "t_", "]"}], " ", ":=", " ", 
+   RowBox[{"TableForm", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"Map", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{"Row", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{
+            RowBox[{"NumberForm", "[", 
+             RowBox[{
+              RowBox[{"N", "[", "#", "]"}], ",", " ", 
+              RowBox[{"{", 
+               RowBox[{"4", ",", " ", "3"}], "}"}]}], "]"}], " ", "&"}], " ", 
+           "/@", " ", "#"}], ",", " ", "\"\<, \>\""}], "]"}], " ", "&"}], ",",
+        " ", "t", ",", " ", 
+       RowBox[{"{", "2", "}"}]}], "]"}], ",", "\n", "   ", 
+     RowBox[{"TableHeadings", " ", "->", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"\"\<state 1\>\"", ",", " ", "\"\<state 2\>\"", ",", 
+          " ", "\"\<state 3\>\"", ",", " ", "\"\<state 4\>\""}], "}"}], ",", 
+        "\n", "     ", 
+        RowBox[{"{", 
+         RowBox[{"\"\<setting 1\>\"", ",", " ", "\"\<setting 2\>\""}], 
+         "}"}]}], "}"}]}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"show", "[", 
+  RowBox[{"table", "[", 
+   RowBox[{"60", " ", "Degree"}], "]"}], "]"}]}], "Input",
+ CellLabel->"In[9]:="],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      StyleBox["\[Null]",
+       ShowStringCharacters->False], 
+      TagBox["\<\"setting 1\"\>",
+       HoldForm], 
+      TagBox["\<\"setting 2\"\>",
+       HoldForm]},
+     {
+      TagBox["\<\"state 1\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.628\"", ShowStringCharacters -> False], 
+          0.6276012199901924, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.311\"", ShowStringCharacters -> False], 
+          0.31146691774301494`, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.061\"", ShowStringCharacters -> False], 
+          0.06093186226679273, AutoDelete -> True], NumberForm[#, {4, 3}]& ]},
+       
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.628\"", ShowStringCharacters -> False], 
+          0.6276012199901909, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.311\"", ShowStringCharacters -> False], 
+          0.31146691774301644`, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.061\"", ShowStringCharacters -> False], 
+          0.06093186226679275, AutoDelete -> True], NumberForm[#, {4, 3}]& ]},
+       
+       "RowWithSeparators"]},
+     {
+      TagBox["\<\"state 2\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.047\"", ShowStringCharacters -> False], 
+          0.04685385663085184, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.843\"", ShowStringCharacters -> False], 
+          0.8433467243175674, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.110\"", ShowStringCharacters -> False], 
+          0.10979941905158078`, AutoDelete -> True], NumberForm[#, {4, 3}]& ]},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.929\"", ShowStringCharacters -> False], 
+          0.9290102351467491, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.052\"", ShowStringCharacters -> False], 
+          0.05228191799488917, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.019\"", ShowStringCharacters -> False], 
+          0.018707846858361743`, AutoDelete -> True], 
+         NumberForm[#, {4, 3}]& ]},
+       "RowWithSeparators"]},
+     {
+      TagBox["\<\"state 3\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.662\"", ShowStringCharacters -> False], 
+          0.6622714328283906, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.189\"", ShowStringCharacters -> False], 
+          0.1890831447837531, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.149\"", ShowStringCharacters -> False], 
+          0.14864542238785627`, AutoDelete -> True], NumberForm[#, {4, 3}]& ]},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.662\"", ShowStringCharacters -> False], 
+          0.6622714328283925, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.000\"", ShowStringCharacters -> False], 
+          0.000053157397486514046`, AutoDelete -> True], 
+         NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.338\"", ShowStringCharacters -> False], 
+          0.337675409774121, AutoDelete -> True], NumberForm[#, {4, 3}]& ]},
+       "RowWithSeparators"]},
+     {
+      TagBox["\<\"state 4\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.065\"", ShowStringCharacters -> False], 
+          0.0651282853719411, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.782\"", ShowStringCharacters -> False], 
+          0.7819080702484069, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.153\"", ShowStringCharacters -> False], 
+          0.15296364437965201`, AutoDelete -> True], NumberForm[#, {4, 3}]& ]},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.662\"", ShowStringCharacters -> False], 
+          0.6622714328283893, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.189\"", ShowStringCharacters -> False], 
+          0.18908314478375338`, AutoDelete -> True], NumberForm[#, {4, 3}]& ], 
+        TagBox[
+         InterpretationBox[
+          StyleBox["\"0.149\"", ShowStringCharacters -> False], 
+          0.14864542238785725`, AutoDelete -> True], NumberForm[#, {4, 3}]& ]},
+       "RowWithSeparators"]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {False, True, {False}, False}, 
+      "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {OutputFormsDump`HeadedRows, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {{"state 1", "state 2", "state 3", "state 4"}, {
+      "setting 1", "setting 2"}}]]]], "Output",
+ CellLabel->
+  "Out[10]//TableForm="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["At 60 degrees two symbols are enough", "Section"],
+
+Cell[TextData[{
+ "With the package: ",
+ Cell[BoxData[
+ "SmallestAlphabet"], "InlineCode"],
+ " looks for a code with few symbols and for a proof that fewer are not \
+enough. \"Lower\" and \"Upper\" are the bounds that it has proved."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"sixty", " ", "=", " ", 
+   RowBox[{"SmallestAlphabet", "[", 
+    RowBox[{"table", "[", 
+     RowBox[{"60", " ", "Degree"}], "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"KeyTake", "[", 
+  RowBox[{"sixty", ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"\"\<Lower\>\"", ",", " ", "\"\<Upper\>\"", ",", 
+     " ", "\"\<Minimum\>\"", ",", " ", "\"\<Status\>\""}], "}"}]}], 
+  "]"}]}], "Input",
+ CellLabel->"In[11]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"Lower\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"Upper\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"Minimum\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"Status\"\>", "\[Rule]", "\<\"Proved\"\>"}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[12]="]
+}, Open  ]],
+
+Cell[TextData[{
+ "\"Construction\" is the code. ",
+ Cell[BoxData[
+ "ArrayPlot"], "InlineCode"],
+ ", plain Wolfram Language, draws it. In the picture each row is one shared \
+draw, with its rounded weight on the left. The last draw is so rare that its \
+weight rounds to 0. Each column is a state. The colour says which of the two \
+symbols the sender sends."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"code", " ", "=", " ", 
+   RowBox[{"sixty", "[", "\"\<Construction\>\"", "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"weights", " ", "=", " ", 
+   RowBox[{"Round", "[", 
+    RowBox[{
+     RowBox[{"N", "[", 
+      RowBox[{"code", "[", "\"\<Weights\>\"", "]"}], "]"}], ",", " ", 
+     "0.001"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"ArrayPlot", "[", 
+  RowBox[{
+   RowBox[{"code", "[", "\"\<Encoder\>\"", "]"}], ",", " ", 
+   RowBox[{"Mesh", " ", "->", " ", "All"}], ",", " ", 
+   RowBox[{"Frame", " ", "->", " ", "True"}], ",", "\n", "  ", 
+   RowBox[{"AspectRatio", " ", "->", " ", 
+    RowBox[{"3", "/", "5"}]}], ",", " ", 
+   RowBox[{"ImageSize", " ", "->", " ", "340"}], ",", "\n", "  ", 
+   RowBox[{"ColorRules", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"1", " ", "->", " ", "LightBlue"}], ",", " ", 
+      RowBox[{"2", " ", "->", " ", "Orange"}]}], "}"}]}], ",", "\n", "  ", 
+   RowBox[{"FrameTicks", " ", "->", " ", 
+    RowBox[{"{", "\n", "    ", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"MapIndexed", "[", 
+         RowBox[{
+          RowBox[{
+           RowBox[{"{", 
+            RowBox[{
+             RowBox[{"First", "[", "#2", "]"}], ",", " ", "#1"}], "}"}], " ", 
+           "&"}], ",", " ", "weights"}], "]"}], ",", " ", "None"}], "}"}], ",",
+       "\n", "    ", 
+      RowBox[{"{", 
+       RowBox[{"None", ",", " ", 
+        RowBox[{"Table", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"k", ",", " ", 
+            RowBox[{"Row", "[", 
+             RowBox[{"{", 
+              RowBox[{"\"\<state \>\"", ",", " ", "k"}], "}"}], "]"}]}], 
+           "}"}], ",", " ", 
+          RowBox[{"{", 
+           RowBox[{"k", ",", " ", "4"}], "}"}]}], "]"}]}], "}"}]}], "}"}]}]}],
+   "]"}]}], "Input",
+ CellLabel->"In[13]:="],
+
+Cell[BoxData[
+ GraphicsBox[{RasterBox[CompressedData["
+1:eJxTTMoPSmVmYGBgB2IWIAaxIeCDPYR+YA8Tub64wJbr+mt7kXXuD6tE3tmj
+qsNUT6o5pIpTy3xquZ9Uc6hlL63dQ63wp5Z6AAAxkuM=
+    "], {{0, 0}, {4, 7}}, {0, 1}], {
+    {LightDarkSwitched[
+      GrayLevel[
+       Rational[2, 3]], 
+      GrayLevel[
+       Rational[1, 2]]], Opacity[
+      NCache[
+       Rational[2, 3], 0.6666666666666666]], 
+     StyleBox[
+      LineBox[{{{0, 7}, {4, 7}}, {{0, 6}, {4, 6}}, {{0, 5}, {4, 5}}, {{0, 
+       4}, {4, 4}}, {{0, 3}, {4, 3}}, {{0, 2}, {4, 2}}, {{0, 1}, {4, 1}}, {{0,
+        0}, {4, 0}}}],
+      Antialiasing->False]}, 
+    {LightDarkSwitched[
+      GrayLevel[
+       Rational[2, 3]], 
+      GrayLevel[
+       Rational[1, 2]]], Opacity[
+      NCache[
+       Rational[2, 3], 0.6666666666666666]], 
+     StyleBox[
+      LineBox[{{{0, 0}, {0, 7}}, {{1, 0}, {1, 7}}, {{2, 0}, {2, 7}}, {{3, 
+       0}, {3, 7}}, {{4, 0}, {4, 7}}}],
+      Antialiasing->False]}}},
+  AspectRatio->NCache[
+    Rational[3, 5], 0.6],
+  Frame->True,
+  FrameLabel->{None, None},
+  FrameTicks->{{{{6.5, 
+       FormBox["0.41100000000000003`", TraditionalForm]}, {5.5, 
+       FormBox["0.188`", TraditionalForm]}, {4.5, 
+       FormBox["0.137`", TraditionalForm]}, {3.5, 
+       FormBox["0.123`", TraditionalForm]}, {2.5, 
+       FormBox["0.096`", TraditionalForm]}, {1.5, 
+       FormBox["0.047`", TraditionalForm]}, {0.5, 
+       FormBox["0.`", TraditionalForm]}}, None}, {None, {{0.5, 
+       FormBox[
+        TemplateBox[{"\"state \"", "1"}, "RowDefault"], TraditionalForm]}, {
+      1.5, 
+       FormBox[
+        TemplateBox[{"\"state \"", "2"}, "RowDefault"], TraditionalForm]}, {
+      2.5, 
+       FormBox[
+        TemplateBox[{"\"state \"", "3"}, "RowDefault"], TraditionalForm]}, {
+      3.5, 
+       FormBox[
+        TemplateBox[{"\"state \"", "4"}, "RowDefault"], TraditionalForm]}}}},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImageSize->340,
+  Method->{
+   "GridLinesInFront" -> True, "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultPlotStyle" -> 
+    Automatic}]], "Output",
+ CellLabel->"Out[15]="]
+}, Open  ]],
+
+Cell[TextData[{
+ "The next check does not use the search. With the package: ",
+ Cell[BoxData[
+ "ClassicalSimulationCertificateQ"], "InlineCode"],
+ " calculates the table of the code with exact numbers and compares every \
+chance."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ClassicalSimulationCertificateQ", "[", 
+  RowBox[{
+   RowBox[{"table", "[", 
+    RowBox[{"60", " ", "Degree"}], "]"}], ",", " ", "code"}], "]"}]], "Input",\
+
+ CellLabel->"In[16]:="],
+
+Cell[BoxData["True"], "Output",
+ CellLabel->"Out[16]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["At 30 degrees two symbols are not enough", "Section"],
+
+Cell["\<\
+Turn the receiver to 30 degrees. The same states and settings now need a \
+third symbol.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"thirty", " ", "=", " ", 
+   RowBox[{"SmallestAlphabet", "[", 
+    RowBox[{"table", "[", 
+     RowBox[{"30", " ", "Degree"}], "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"KeyTake", "[", 
+  RowBox[{"thirty", ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"\"\<Lower\>\"", ",", " ", "\"\<Upper\>\"", ",", 
+     " ", "\"\<Minimum\>\"", ",", " ", "\"\<Status\>\""}], "}"}]}], 
+  "]"}]}], "Input",
+ CellLabel->"In[17]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"Lower\"\>", "\[Rule]", "3"}], ",", 
+   RowBox[{"\<\"Upper\"\>", "\[Rule]", "3"}], ",", 
+   RowBox[{"\<\"Minimum\"\>", "\[Rule]", "3"}], ",", 
+   RowBox[{"\<\"Status\"\>", "\[Rule]", "\<\"Proved\"\>"}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[18]="]
+}, Open  ]],
+
+Cell["\<\
+\"LowerEvidence\" holds the proof. It is a list of costs, one for each state, \
+setting and detector.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"proof", " ", "=", " ", 
+   RowBox[{"thirty", "[", "\"\<LowerEvidence\>\"", "]"}]}], ";"}], "\n", 
+ RowBox[{"TableForm", "[", 
+  RowBox[{
+   RowBox[{"Map", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Row", "[", 
+       RowBox[{"#", ",", " ", "\"\<, \>\""}], "]"}], " ", "&"}], ",", " ", 
+     RowBox[{"proof", "[", "\"\<Penalty\>\"", "]"}], ",", " ", 
+     RowBox[{"{", "2", "}"}]}], "]"}], ",", "\n", "  ", 
+   RowBox[{"TableHeadings", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"\"\<state 1\>\"", ",", " ", "\"\<state 2\>\"", ",", 
+        " ", "\"\<state 3\>\"", ",", " ", "\"\<state 4\>\""}], "}"}], ",", 
+      "\n", "    ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<setting 1\>\"", ",", " ", "\"\<setting 2\>\""}], "}"}]}], 
+     "}"}]}]}], "]"}]}], "Input",
+ CellLabel->"In[19]:="],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      StyleBox["\[Null]",
+       ShowStringCharacters->False], 
+      TagBox["\<\"setting 1\"\>",
+       HoldForm], 
+      TagBox["\<\"setting 2\"\>",
+       HoldForm]},
+     {
+      TagBox["\<\"state 1\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", "0", "0", "1"},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", "1", "0", "1"},
+       "RowWithSeparators"]},
+     {
+      TagBox["\<\"state 2\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", "1", "1", "0"},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", "0", "0", "0"},
+       "RowWithSeparators"]},
+     {
+      TagBox["\<\"state 3\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", "0", "1", "1"},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", "0", "1", "0"},
+       "RowWithSeparators"]},
+     {
+      TagBox["\<\"state 4\"\>",
+       HoldForm], 
+      TemplateBox[{", ", "\", \"", "1", "0", "1"},
+       "RowWithSeparators"], 
+      TemplateBox[{", ", "\", \"", "0", "1", "0"},
+       "RowWithSeparators"]}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {False, True, {False}, False}, 
+      "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {OutputFormsDump`HeadedRows, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[
+   BoxForm`e$, 
+    TableHeadings -> {{"state 1", "state 2", "state 3", "state 4"}, {
+      "setting 1", "setting 2"}}]]]], "Output",
+ CellLabel->
+  "Out[20]//TableForm="]
+}, Open  ]],
+
+Cell["\<\
+Every click pays its cost. Add the mean costs over the four states and the \
+two settings. Every copy with two symbols pays at least the first number \
+below. The light pays only the second. So no copy with two symbols gives this \
+table.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"proof", "[", "\"\<ClassicalFloor\>\"", "]"}], ",", " ", 
+   RowBox[{"N", "[", 
+    RowBox[{"proof", "[", "\"\<Target\>\"", "]"}], "]"}]}], "}"}]], "Input",
+ CellLabel->"In[21]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"2", ",", "1.6933466833008075`"}], "}"}]], "Output",
+ CellLabel->"Out[21]="]
+}, Open  ]],
+
+Cell[TextData[{
+ "With the package: ",
+ Cell[BoxData[
+ "ClassicalSimulationBounds"], "InlineCode"],
+ " checks the proof in a second way. It lists all ways to sort the four \
+states into groups."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"ClassicalSimulationBounds", "[", 
+   RowBox[{
+    RowBox[{"table", "[", 
+     RowBox[{"30", " ", "Degree"}], "]"}], ",", "\n", "   ", 
+    RowBox[{"\"\<Penalty\>\"", " ", "->", " ", 
+     RowBox[{"proof", "[", "\"\<Penalty\>\"", "]"}]}], ",", " ", 
+    RowBox[{"\"\<Candidates\>\"", " ", "->", "\n", "    ", 
+     RowBox[{"<|", 
+      RowBox[{"\"\<found\>\"", " ", "->", " ", 
+       RowBox[{"thirty", "[", "\"\<Construction\>\"", "]"}]}], "|>"}]}]}], 
+   "]"}], "[", "\"\<Minimum\>\"", "]"}]], "Input",
+ CellLabel->"In[22]:="],
+
+Cell[BoxData["3"], "Output",
+ CellLabel->"Out[22]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["A smaller example: one photon on two paths", "Section"],
+
+Cell[TextData[{
+ "Take four states with the angles 0, 45, 90 and 135 degrees, and two \
+settings halfway between them. The plain function ",
+ Cell[BoxData[
+ "AngleVector"], "InlineCode"],
+ " gives the arrow for an angle. This table needs three symbols. The last two \
+numbers are again the least cost of a copy with two symbols and the cost of \
+the light."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"small", " ", "=", " ", 
+   RowBox[{"PrepareMeasureBehavior", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"AngleVector", "[", "a", "]"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", " ", "0", ",", " ", 
+         RowBox[{"3", " ", 
+          RowBox[{"Pi", "/", "4"}]}], ",", " ", 
+         RowBox[{"Pi", "/", "4"}]}], "}"}]}], "]"}], ",", "\n", "   ", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+         RowBox[{"AngleVector", "[", "a", "]"}], ",", " ", 
+         RowBox[{"AngleVector", "[", 
+          RowBox[{"a", " ", "+", " ", 
+           RowBox[{"Pi", "/", "2"}]}], "]"}]}], "}"}], ",", "\n", "    ", 
+       RowBox[{"{", 
+        RowBox[{"a", ",", " ", 
+         RowBox[{"{", 
+          RowBox[{
+           RowBox[{"Pi", "/", "8"}], ",", " ", 
+           RowBox[{"3", " ", 
+            RowBox[{"Pi", "/", "8"}]}]}], "}"}]}], "}"}]}], "]"}]}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{
+  RowBox[{"three", " ", "=", " ", 
+   RowBox[{"SmallestAlphabet", "[", "small", "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"three", "[", "\"\<Minimum\>\"", "]"}], ",", " ", 
+   RowBox[{
+    RowBox[{"three", "[", "\"\<LowerEvidence\>\"", "]"}], 
+    "[", "\"\<ClassicalFloor\>\"", "]"}], ",", "\n", " ", 
+   RowBox[{"RootReduce", "[", 
+    RowBox[{
+     RowBox[{"three", "[", "\"\<LowerEvidence\>\"", "]"}], 
+     "[", "\"\<Target\>\"", "]"}], "]"}]}], "}"}]}], "Input",
+ CellLabel->"In[23]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"3", ",", "2", ",", 
+   RowBox[{"4", "-", 
+    RowBox[{"2", " ", 
+     SqrtBox["2"]}]}]}], "}"}]], "Output",
+ CellLabel->"Out[25]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["What to expect from your own table", "Section"],
+
+Cell[TextData[{
+ "The table is a list ",
+ Cell[BoxData[
+  RowBox[{"p", "[", 
+   RowBox[{"[", 
+    RowBox[{"x", ",", " ", "y", ",", " ", "b"}], "]"}], "]"}]], "InlineCode"],
+ ": the chance of the outcome b in the setting y for the state x. It must \
+hold exact numbers. Measured numbers are refused, because they need a \
+statistical method."
+}], "Text"],
+
+Cell[TextData[{
+ "Programs with rounded numbers only propose codes and costs. A proposal \
+counts after a check with exact numbers. If the search does not finish, \
+\"Lower\" and \"Upper\" are still proved, \"Minimum\" is missing and \"Status\
+\" says why. The option ",
+ Cell[BoxData["\"\<TimeLimit\>\""], "InlineCode"],
+ " sets the seconds, 300 if you say nothing. With ",
+ Cell[BoxData[
+  RowBox[{"\"\<Progress\>\"", " ", "->", " ", "True"}]], "InlineCode"],
+ " you see each step."
+}], "Text"],
+
+Cell["\<\
+The work grows quickly with the number of states. All ten states of the talk \
+with 36 settings took 48 to 83 seconds on one desktop computer: 4 symbols at \
+60 degrees and 5 at 30 degrees, both proved with exact numbers. A table with \
+twelve states was not finished after 140 seconds.\
+\>", "Text"],
+
+Cell[TextData[{
+ "These results were not checked in Lean and have no outside review yet. The \
+question and an example with five symbols come from Schl\[ODoubleDot]sser and \
+Kleinmann, ",
+ ButtonBox["arXiv:2603.01255",
+  BaseStyle->"Hyperlink",
+  ButtonData->{
+    URL["https://arxiv.org/abs/2603.01255"], None},
+  ButtonNote->"https://arxiv.org/abs/2603.01255"],
+ "."
+}], "Text"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Try this", "Section"],
+
+Cell["\<\
+Turn the receiver by another angle. At 0, 15, 45 and 90 degrees three symbols \
+are needed. Can you find another angle than 60 degrees at which two are \
+enough? Some angles take longer: 15 degrees took about ten seconds on one \
+desktop computer.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"SmallestAlphabet", "[", 
+   RowBox[{"table", "[", 
+    RowBox[{"45", " ", "Degree"}], "]"}], "]"}], "[", "\"\<Minimum\>\"", 
+  "]"}]], "Input",
+ CellLabel->"In[26]:="],
+
+Cell[BoxData["3"], "Output",
+ CellLabel->"Out[26]="]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)

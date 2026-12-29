@@ -1,0 +1,1366 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell["One Pentagon", "Title"],
+
+Cell["\<\
+You learn how light on three paths gets a larger sum of \"yes\" chances from \
+five questions than any fixed list of answers, and how three beam splitters \
+ask one pair of these questions.\
+\>", "Text"],
+
+Cell["\<\
+Everything here is calculated or simulated. No device was measured.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell["Load the package", "Section"],
+
+Cell["\<\
+You need Wolfram Language 15.0 or later. Install the package first; the \
+README of the repository has the line for it. In a clone of the repository \
+you need no installation: the next input finds the package there.\
+\>", "Text"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"If", "[", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"PacletFind", "[", "\"\<HubertKolcz/BlackBoxPhysics\>\"", "]"}], 
+     " ", "===", " ", 
+     RowBox[{"{", "}"}]}], ",", "\n", "  ", 
+    RowBox[{"PacletDirectoryLoad", "[", 
+     RowBox[{"FileNameJoin", "[", "\n", "    ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"ParentDirectory", "[", 
+         RowBox[{"NotebookDirectory", "[", "]"}], "]"}], ",", 
+        " ", "\"\<BlackBoxPhysics\>\""}], "}"}], "]"}], "]"}]}], "]"}], 
+  ";"}], "\n", 
+ RowBox[{"Needs", "[", "\"\<HubertKolcz`BlackBoxPhysics`\>\"", 
+  "]"}]}], "Input",
+ CellLabel->"In[1]:="],
+
+Cell[TextData[{
+ "Two functions here come from the package: ",
+ Cell[BoxData[
+ "ExclusivityBounds"], "InlineCode"],
+ " and, at the end, ",
+ Cell[BoxData[
+ "QutritRealization"], "InlineCode"],
+ ". Everything else is plain Wolfram Language."
+}], "Text"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["The test", "Section"],
+
+Cell["\<\
+There are five yes-or-no questions. Each vertex is an event: one question \
+gets \"yes\". An edge joins two events that exclude each other, so they never \
+both happen in one trial. Each edge is also one setting: the two questions \
+that are asked together.\
+\>", "Text"],
+
+Cell[TextData[{
+ "Plain Wolfram Language: ",
+ Cell[BoxData[
+ "CycleGraph"], "InlineCode"],
+ " makes this graph."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"pentagon", " ", "=", " ", 
+  RowBox[{"CycleGraph", "[", 
+   RowBox[{"5", ",", "\n", "  ", 
+    RowBox[{"VertexLabels", " ", "->", " ", "Automatic"}], ",", " ", 
+    RowBox[{"ImageSize", " ", "->", " ", "180"}]}], "]"}]}]], "Input",
+ CellLabel->"In[3]:="],
+
+Cell[BoxData[
+ GraphicsBox[
+  NamespaceBox["NetworkGraphics",
+   DynamicModuleBox[{Typeset`graph = HoldComplete[
+     Graph[{1, 2, 3, 4, 5}, {Null, 
+       SparseArray[
+       Automatic, {5, 5}, 0, {
+        1, {{0, 2, 4, 6, 8, 10}, {{2}, {5}, {1}, {3}, {2}, {4}, {3}, {5}, {
+          1}, {4}}}, Pattern}]}, {
+      GraphLayout -> "CircularEmbedding", ImageSize -> 180, 
+       VertexLabels -> {Automatic}}]]}, 
+    TagBox[GraphicsGroupBox[{
+       {Hue[0.6, 0.7, 0.7], Opacity[0.7], CapForm["Round"], Arrowheads[0.], 
+        ArrowBox[{{{-0.9510565162951538, 
+         0.3090169943749484}, {-7.044813998280222*^-16, 
+         1.}}, {{-0.9510565162951538, 
+         0.3090169943749484}, {-0.5877852522924726, -0.8090169943749468}}, \
+{{-7.044813998280222*^-16, 1.}, {0.9510565162951533, 
+         0.30901699437494634`}}, {{0.9510565162951533, 
+         0.30901699437494634`}, {0.5877852522924738, -0.8090169943749481}}, {{
+         0.5877852522924738, -0.8090169943749481}, {-0.5877852522924726, \
+-0.8090169943749468}}}, 0.021812234931106983`]}, 
+       {Hue[0.6, 0.5, 1.], EdgeForm[{GrayLevel[0], Opacity[
+        0.7]}], {
+         DiskBox[{-0.9510565162951538, 0.3090169943749484}, 
+          0.021812234931106983], 
+         InsetBox["1", 
+          Offset[{-2., 0.6498393924658146}, \
+{-0.9723349678438022, 0.3159307823884419}], ImageScaled[{1., 0.33754015188354636}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{-7.044813998280222*^-16, 1.}, 0.021812234931106983], 
+         InsetBox["2", 
+          Offset[{-1.4089627996560444*^-15, 2.}, \
+{-7.198477136256661*^-16, 1.021812234931107}], ImageScaled[{0.5000000000000003, 0.}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.9510565162951533, 0.30901699437494634`}, 
+          0.021812234931106983], 
+         InsetBox["3", 
+          Offset[{1.9999999999999998, 0.6498393924658105}, \
+{0.9723349678438018, 0.31593078238843986}], ImageScaled[{5.551115123125783*^-17, 0.33754015188354736}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{0.5877852522924738, -0.8090169943749481}, 
+          0.021812234931106983], 
+         InsetBox["4", 
+          Offset[{1.4530850560107222, -2.}, \
+{0.6021194654526422, -0.8287463462127838}], ImageScaled[{0.13672873599731944, 1.}],
+          BaseStyle->"Graphics"]}, {
+         DiskBox[{-0.5877852522924726, -0.8090169943749468}, 
+          0.021812234931106983], 
+         InsetBox["5", 
+          Offset[{-1.4530850560107216, -2.}, \
+{-0.602119465452641, -0.8287463462127824}], ImageScaled[{0.8632712640026804, 1.}],
+          BaseStyle->"Graphics"]}}}],
+     MouseAppearanceTag["NetworkGraphics"]],
+    AllowKernelInitialization->False]],
+  DefaultBaseStyle->"NetworkGraphics",
+  FormatType->TraditionalForm,
+  FrameTicks->None,
+  ImageSize->180]], "Output",
+ CellLabel->"Out[3]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Three limits", "Section"],
+
+Cell["\<\
+Add the chances of the five events. How large can the sum be? The answer \
+depends on what is allowed.\
+\>", "Text"],
+
+Cell[TextData[{
+ "With the package: ",
+ Cell[BoxData[
+ "ExclusivityBounds"], "InlineCode"],
+ " gives the three limits of a graph in one call."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"ExclusivityBounds", "[", "pentagon", "]"}]], "Input",
+ CellLabel->"In[4]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"\<\"Classical\"\>", "\[Rule]", "2"}], ",", 
+   RowBox[{"\<\"Quantum\"\>", "\[Rule]", "2.2360679791605103`"}], ",", 
+   RowBox[{"\<\"Exclusivity\"\>", "\[Rule]", 
+    FractionBox["5", "2"]}]}], "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[4]="]
+}, Open  ]],
+
+Cell["\<\
+\"Classical\" is the limit for fixed lists: every answer is written down \
+before the question is known. \"Quantum\" is the limit of quantum theory, a \
+numerical value. \"Exclusivity\" only asks that the chances of two neighbours \
+never add to more than 1.\
+\>", "Text"],
+
+Cell["\<\
+A fixed list can mark at most two of the five events. Five lists reach two \
+marks. Plain Wolfram Language finds them.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"FindIndependentVertexSet", "[", 
+  RowBox[{"pentagon", ",", " ", 
+   RowBox[{"{", "2", "}"}], ",", " ", "All"}], "]"}]], "Input",
+ CellLabel->"In[5]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"3", ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"2", ",", "5"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"2", ",", "4"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "4"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"1", ",", "3"}], "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[5]="]
+}, Open  ]],
+
+Cell[TextData[{
+ "This gives an inequality for every device with fixed answers. Mixing \
+several lists cannot break it. With the package you get it for the chances ",
+ Cell[BoxData[
+  RowBox[{"p", "[", "1", "]"}]], "InlineCode"],
+ " to ",
+ Cell[BoxData[
+  RowBox[{"p", "[", "5", "]"}]], "InlineCode"],
+ " of the events."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"inequality", " ", "=", " ", 
+  RowBox[{
+   RowBox[{"ExclusivityBounds", "[", 
+    RowBox[{"pentagon", ",", " ", "\"\<Inequality\>\""}], "]"}], "[", "p", 
+   "]"}]}]], "Input",
+ CellLabel->"In[6]:="],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{
+   RowBox[{"p", "[", "1", "]"}], "+", 
+   RowBox[{"p", "[", "2", "]"}], "+", 
+   RowBox[{"p", "[", "3", "]"}], "+", 
+   RowBox[{"p", "[", "4", "]"}], "+", 
+   RowBox[{"p", "[", "5", "]"}]}], "\[LessEqual]", "2"}]], "Output",
+ CellLabel->"Out[6]="]
+}, Open  ]],
+
+Cell["The quantum limit of the pentagon is the square root of 5.", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"ExclusivityBounds", "[", 
+    RowBox[{"pentagon", ",", " ", "\"\<Quantum\>\""}], "]"}], ",", " ", 
+   RowBox[{"N", "[", 
+    RowBox[{"Sqrt", "[", "5", "]"}], "]"}]}], "}"}]], "Input",
+ CellLabel->"In[7]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"2.2360679791605103`", ",", "2.23606797749979`"}], "}"}]], "Output",\
+
+ CellLabel->"Out[7]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["The directions of light", "Section"],
+
+Cell["\<\
+From here on everything is plain Wolfram Language, until the last section.\
+\>", "Text"],
+
+Cell["\<\
+One photon on three paths is described by an arrow with three numbers, one \
+for each path. Each question is an arrow too. Here five arrows stand around \
+the third axis like the ribs of an umbrella. All have the same height, and \
+each is turned by 144 degrees from the one before.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"height", " ", "=", " ", 
+   RowBox[{"5", "^", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"-", "1"}], "/", "4"}], ")"}]}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"width", " ", "=", " ", 
+   RowBox[{"Sqrt", "[", 
+    RowBox[{"1", " ", "-", " ", 
+     RowBox[{"height", "^", "2"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"directions", " ", "=", " ", 
+   RowBox[{"Table", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"RotationMatrix", "[", 
+       RowBox[{
+        RowBox[{"144", " ", "k", " ", "Degree"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"0", ",", " ", "0", ",", " ", "1"}], "}"}]}], "]"}], " ", ".",
+       "\n", "    ", 
+      RowBox[{"{", 
+       RowBox[{"width", ",", " ", "0", ",", " ", "height"}], "}"}]}], ",", 
+     " ", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", " ", "0", ",", " ", "4"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"N", "[", "directions", "]"}]}], "Input",
+ CellLabel->"In[8]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"0.743496068920369`", ",", "0.`", ",", "0.668740304976422`"}], 
+    "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "0.6015009550075457`"}], ",", "0.4370160244488211`", ",", 
+     "0.668740304976422`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{"0.2297529205473612`", ",", 
+     RowBox[{"-", "0.7071067811865476`"}], ",", "0.668740304976422`"}], "}"}],
+    ",", 
+   RowBox[{"{", 
+    RowBox[{
+    "0.2297529205473612`", ",", "0.7071067811865476`", ",", 
+     "0.668740304976422`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "0.6015009550075457`"}], ",", 
+     RowBox[{"-", "0.4370160244488211`"}], ",", "0.668740304976422`"}], 
+    "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[11]="]
+}, Open  ]],
+
+Cell["\<\
+The state of the light is the arrow on the axis, drawn in red.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"state", " ", "=", " ", 
+   RowBox[{"{", 
+    RowBox[{"0", ",", " ", "0", ",", " ", "1"}], "}"}]}], ";"}], "\n", 
+ RowBox[{"Graphics3D", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"Thick", ",", " ", 
+     RowBox[{"Arrowheads", "[", "0.04", "]"}], ",", "\n", "   ", "Blue", ",", 
+     " ", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Arrow", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{"0", ",", " ", "0", ",", " ", "0"}], "}"}], ",", " ", 
+          RowBox[{"directions", "[", 
+           RowBox[{"[", "k", "]"}], "]"}]}], "}"}], "]"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"k", ",", " ", "5"}], "}"}]}], "]"}], ",", "\n", "   ", "Red",
+      ",", " ", 
+     RowBox[{"Arrow", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"0", ",", " ", "0", ",", " ", "0"}], "}"}], ",", " ", 
+        "state"}], "}"}], "]"}], ",", "\n", "   ", "Black", ",", " ", 
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"Text", "[", 
+        RowBox[{"k", ",", " ", 
+         RowBox[{"1.12", " ", 
+          RowBox[{"directions", "[", 
+           RowBox[{"[", "k", "]"}], "]"}]}]}], "]"}], ",", " ", 
+       RowBox[{"{", 
+        RowBox[{"k", ",", " ", "5"}], "}"}]}], "]"}]}], "}"}], ",", "\n", 
+   "  ", 
+   RowBox[{"Boxed", " ", "->", " ", "False"}], ",", " ", 
+   RowBox[{"ImageSize", " ", "->", " ", "260"}], ",", "\n", "  ", 
+   RowBox[{"ViewPoint", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"2", ",", " ", 
+      RowBox[{"-", "2.4"}], ",", " ", "1.2"}], "}"}]}]}], "]"}]}], "Input",
+ CellLabel->"In[12]:="],
+
+Cell[BoxData[
+ Graphics3DBox[
+  {RGBColor[0, 0, 1], Thickness[Large], Arrowheads[
+   0.04], {Arrow3DBox[
+     NCache[{{0, 0, 
+       0}, {(1 - 5^Rational[-1, 2])^Rational[1, 2], 0, 5^Rational[-1, 4]}}, {{
+       0, 0, 0}, {0.743496068920369, 0, 0.668740304976422}}]], 
+    Arrow3DBox[
+     NCache[{{0, 0, 0}, {
+       Rational[1, 4] (1 - 5^Rational[-1, 2])^Rational[1, 2] (-1 - 5^
+         Rational[1, 2]), 
+        Rational[
+         1, 2] (Rational[1, 2] (1 - 5^Rational[-1, 2]) (5 - 5^
+           Rational[1, 2]))^Rational[1, 2], 5^Rational[-1, 4]}}, {{0, 0, 
+       0}, {-0.6015009550075457, 0.4370160244488211, 0.668740304976422}}]], 
+    Arrow3DBox[
+     NCache[{{0, 0, 0}, {
+       Rational[1, 4] (1 - 5^Rational[-1, 2])^Rational[1, 2] (-1 + 
+         5^Rational[1, 2]), 
+        Rational[-1, 2] (
+          Rational[1, 2] (1 - 5^Rational[-1, 2]) (5 + 5^Rational[1, 2]))^
+         Rational[1, 2], 5^Rational[-1, 4]}}, {{0, 0, 0}, {
+       0.2297529205473612, -0.7071067811865476, 0.668740304976422}}]], 
+    Arrow3DBox[
+     NCache[{{0, 0, 0}, {
+       Rational[1, 4] (1 - 5^Rational[-1, 2])^Rational[1, 2] (-1 + 
+         5^Rational[1, 2]), 
+        Rational[
+         1, 2] (Rational[1, 2] (1 - 5^Rational[-1, 2]) (5 + 
+           5^Rational[1, 2]))^Rational[1, 2], 5^Rational[-1, 4]}}, {{0, 0, 
+       0}, {0.2297529205473612, 0.7071067811865476, 0.668740304976422}}]], 
+    Arrow3DBox[
+     NCache[{{0, 0, 0}, {
+       Rational[1, 4] (1 - 5^Rational[-1, 2])^Rational[1, 2] (-1 - 5^
+         Rational[1, 2]), 
+        Rational[-1, 2] (
+          Rational[1, 2] (1 - 5^Rational[-1, 2]) (5 - 5^Rational[1, 2]))^
+         Rational[1, 2], 5^Rational[-1, 4]}}, {{0, 0, 
+       0}, {-0.6015009550075457, -0.4370160244488211, 
+       0.668740304976422}}]]}, 
+   {RGBColor[1, 0, 0], Arrow3DBox[{{0, 0, 0}, {0, 0, 1}}]}, 
+   {GrayLevel[0], 
+    Text3DBox["1", {0.8327155971908133, 0., 0.7489891415735928}], 
+    Text3DBox["2", {-0.6736810696084512, 0.48945794738267967`, 
+     0.7489891415735928}], 
+    Text3DBox["3", {0.2573232710130446, -0.7919595949289333, 
+     0.7489891415735928}], 
+    Text3DBox["4", {0.2573232710130446, 0.7919595949289333, 
+     0.7489891415735928}], 
+    Text3DBox["5", {-0.6736810696084512, -0.48945794738267967`, 
+     0.7489891415735928}]}},
+  Boxed->False,
+  ImageSize->260,
+  ViewPoint->{2, -2.4, 1.2}]], "Output",
+ CellLabel->"Out[13]="]
+}, Open  ]],
+
+Cell["\<\
+At this height neighbours are at right angles. A right angle rules out a \
+double \"yes\".\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"next", "[", "k_", "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{"Mod", "[", 
+     RowBox[{"k", ",", " ", "5"}], "]"}], " ", "+", " ", "1"}]}], ";"}], "\n", 
+ RowBox[{"Table", "[", 
+  RowBox[{
+   RowBox[{"FullSimplify", "[", "\n", "   ", 
+    RowBox[{
+     RowBox[{"directions", "[", 
+      RowBox[{"[", "k", "]"}], "]"}], " ", ".", " ", 
+     RowBox[{"directions", "[", 
+      RowBox[{"[", 
+       RowBox[{"next", "[", "k", "]"}], "]"}], "]"}]}], "]"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"k", ",", " ", "5"}], "}"}]}], "]"}]}], "Input",
+ CellLabel->"In[14]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0", ",", "0", ",", "0", ",", "0", ",", "0"}], "}"}]], "Output",
+ CellLabel->"Out[15]="]
+}, Open  ]],
+
+Cell["\<\
+The chance of \"yes\" is the squared projection of the state on the direction \
+of the question. Both arrows have length 1.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"chance", "[", "v_", "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{"Abs", "[", 
+     RowBox[{
+      RowBox[{"Conjugate", "[", "v", "]"}], " ", ".", " ", "state"}], "]"}], "^",
+     "2"}]}], ";"}], "\n", 
+ RowBox[{"chances", " ", "=", " ", 
+  RowBox[{"FullSimplify", "[", 
+   RowBox[{"Map", "[", 
+    RowBox[{"chance", ",", " ", "directions"}], "]"}], "]"}]}]}], "Input",
+ CellLabel->"In[16]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   FractionBox["1", 
+    SqrtBox["5"]], ",", 
+   FractionBox["1", 
+    SqrtBox["5"]], ",", 
+   FractionBox["1", 
+    SqrtBox["5"]], ",", 
+   FractionBox["1", 
+    SqrtBox["5"]], ",", 
+   FractionBox["1", 
+    SqrtBox["5"]]}], "}"}]], "Output",
+ CellLabel->"Out[17]="]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Simplify", "[", 
+  RowBox[{"Total", "[", "chances", "]"}], "]"}]], "Input",
+ CellLabel->"In[18]:="],
+
+Cell[BoxData[
+ SqrtBox["5"]], "Output",
+ CellLabel->"Out[18]="]
+}, Open  ]],
+
+Cell["\<\
+The sum is above 2, so the inequality fails: no fixed list and no mixture of \
+lists gives these chances.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"inequality", " ", "/.", " ", 
+  RowBox[{
+   RowBox[{"p", "[", "k_", "]"}], " ", ":>", " ", 
+   RowBox[{"chances", "[", 
+    RowBox[{"[", "k", "]"}], "]"}]}]}]], "Input",
+ CellLabel->"In[19]:="],
+
+Cell[BoxData["False"], "Output",
+ CellLabel->"Out[19]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Three beam splitters make one setting", "Section"],
+
+Cell["\<\
+A beam splitter mixes two of the three paths. Three of them, on paths 1 and \
+2, then 2 and 3, then 1 and 2, measure the events 1 and 2 together. Write the \
+setting as a matrix. Its rows are the arrow of event 1, the arrow of event 2 \
+and an arrow at right angles to both.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"setting", "[", 
+    RowBox[{"a_", ",", " ", "b_"}], "]"}], " ", ":=", " ", 
+   RowBox[{"N", "[", 
+    RowBox[{"{", 
+     RowBox[{"a", ",", " ", "b", ",", " ", 
+      RowBox[{"Cross", "[", 
+       RowBox[{"a", ",", " ", "b"}], "]"}]}], "}"}], "]"}]}], ";"}], "\n", 
+ RowBox[{"first", " ", "=", " ", 
+  RowBox[{"setting", "[", 
+   RowBox[{
+    RowBox[{"directions", "[", 
+     RowBox[{"[", "1", "]"}], "]"}], ",", " ", 
+    RowBox[{"directions", "[", 
+     RowBox[{"[", "2", "]"}], "]"}]}], "]"}]}]}], "Input",
+ CellLabel->"In[20]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"0.743496068920369`", ",", "0.`", ",", "0.668740304976422`"}], 
+    "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "0.6015009550075457`"}], ",", "0.4370160244488211`", ",", 
+     "0.668740304976422`"}], "}"}], ",", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"-", "0.2922502294694881`"}], ",", 
+     RowBox[{"-", "0.8994537199739336`"}], ",", "0.32491969623290634`"}], 
+    "}"}]}], "}"}]], "Output",
+ CellLabel->"Out[21]="]
+}, Open  ]],
+
+Cell[TextData[{
+ Cell[BoxData[
+ "EulerAngles"], "InlineCode"],
+ " splits this matrix into three turns, one for each beam splitter. It lists \
+the last beam splitter first, so ",
+ Cell[BoxData[
+ "Reverse"], "InlineCode"],
+ " puts the angles in the order in which the light meets them. They are in \
+degrees."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"angles", " ", "=", " ", 
+   RowBox[{"EulerAngles", "[", 
+    RowBox[{"first", ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"3", ",", " ", "1", ",", " ", "3"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"Reverse", "[", "angles", "]"}], "/", "Degree"}]}], "Input",
+ CellLabel->"In[22]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"-", "162.`"}], ",", "71.03929011807749`", ",", "135.`"}], 
+  "}"}]], "Output",
+ CellLabel->"Out[23]="]
+}, Open  ]],
+
+Cell[TextData[{
+ "Check it: ",
+ Cell[BoxData[
+ "EulerMatrix"], "InlineCode"],
+ " multiplies the three turns again. Send the state through. The three \
+numbers are the chances of the three detectors: event 1, event 2 and \
+neither."
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(", 
+   RowBox[{
+    RowBox[{"EulerMatrix", "[", 
+     RowBox[{"angles", ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"3", ",", " ", "1", ",", " ", "3"}], "}"}]}], "]"}], " ", ".", 
+    " ", "state"}], ")"}], "^", "2"}]], "Input",
+ CellLabel->"In[24]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "0.44721359549995804`", ",", "0.4472135954999579`", ",", 
+   "0.10557280900008413`"}], "}"}]], "Output",
+ CellLabel->"Out[24]="]
+}, Open  ]],
+
+Cell["The other four settings differ only in the first angle.", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"all", " ", "=", " ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"Reverse", "[", 
+      RowBox[{"EulerAngles", "[", 
+       RowBox[{
+        RowBox[{"setting", "[", "\n", "      ", 
+         RowBox[{
+          RowBox[{"directions", "[", 
+           RowBox[{"[", "k", "]"}], "]"}], ",", " ", 
+          RowBox[{"directions", "[", 
+           RowBox[{"[", 
+            RowBox[{"next", "[", "k", "]"}], "]"}], "]"}]}], "]"}], ",", " ", 
+        
+        RowBox[{"{", 
+         RowBox[{"3", ",", " ", "1", ",", " ", "3"}], "}"}]}], "]"}], "]"}], ",",
+      "\n", "   ", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", " ", "5"}], "}"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"TableForm", "[", 
+  RowBox[{
+   RowBox[{"all", "/", "Degree"}], ",", " ", 
+   RowBox[{"TableHeadings", " ", "->", " ", 
+    RowBox[{"{", "\n", "   ", 
+     RowBox[{
+      RowBox[{"Table", "[", 
+       RowBox[{
+        RowBox[{"Row", "[", 
+         RowBox[{"{", 
+          
+          RowBox[{"\"\<setting \>\"", ",", " ", "k", ",", " ", "\"\<, \>\"", ",",
+            " ", 
+           RowBox[{"next", "[", "k", "]"}]}], "}"}], "]"}], ",", " ", 
+        RowBox[{"{", 
+         RowBox[{"k", ",", " ", "5"}], "}"}]}], "]"}], ",", "\n", "   ", 
+      RowBox[{"{", 
+       RowBox[{"\"\<paths 1, 2\>\"", ",", " ", "\"\<paths 2, 3\>\"", ",", 
+        " ", "\"\<paths 1, 2\>\""}], "}"}]}], "}"}]}]}], "]"}]}], "Input",
+ CellLabel->"In[25]:="],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[GridBox[{
+     {
+      StyleBox["\[Null]",
+       ShowStringCharacters->False], 
+      TagBox["\<\"paths 1, 2\"\>",
+       HoldForm], 
+      TagBox["\<\"paths 2, 3\"\>",
+       HoldForm], 
+      TagBox["\<\"paths 1, 2\"\>",
+       HoldForm]},
+     {
+      TagBox[
+       TemplateBox[{"\"setting \"", "1", "\", \"", "2"},
+        "RowDefault"],
+       HoldForm], 
+      RowBox[{"-", "162.`"}], "71.03929011807749`", "135.`"},
+     {
+      TagBox[
+       TemplateBox[{"\"setting \"", "2", "\", \"", "3"},
+        "RowDefault"],
+       HoldForm], "54.`", "71.03929011807749`", "135.`"},
+     {
+      TagBox[
+       TemplateBox[{"\"setting \"", "3", "\", \"", "4"},
+        "RowDefault"],
+       HoldForm], 
+      RowBox[{"-", "90.`"}], "71.03929011807749`", "135.`"},
+     {
+      TagBox[
+       TemplateBox[{"\"setting \"", "4", "\", \"", "5"},
+        "RowDefault"],
+       HoldForm], "126.`", "71.03929011807749`", "135.`"},
+     {
+      TagBox[
+       TemplateBox[{"\"setting \"", "5", "\", \"", "1"},
+        "RowDefault"],
+       HoldForm], 
+      RowBox[{"-", "18.`"}], "71.03929011807749`", "135.`"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Left}}, "Rows" -> {{Baseline}}},
+    GridBoxDividers->{
+     "Columns" -> {False, True, {False}, False}, 
+      "Rows" -> {False, True, {False}, False}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[2.0999999999999996`]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}],
+   {OutputFormsDump`HeadedRows, OutputFormsDump`HeadedColumns}],
+  Function[BoxForm`e$, 
+   TableForm[BoxForm`e$, TableHeadings -> {{
+       Row[{"setting ", 1, ", ", 2}], 
+       Row[{"setting ", 2, ", ", 3}], 
+       Row[{"setting ", 3, ", ", 4}], 
+       Row[{"setting ", 4, ", ", 5}], 
+       Row[{"setting ", 5, ", ", 1}]}, {
+      "paths 1, 2", "paths 2, 3", "paths 1, 2"}}]]]], "Output",
+ CellLabel->
+  "Out[26]//TableForm="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Noise", "Section"],
+
+Cell["\<\
+Mix the light with noise. With the weight v the photon is in the state above. \
+With the weight 1 - v every detector clicks with the chance 1/3. How does the \
+sum of the five chances change?\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"noisy", "[", "v_", "]"}], " ", ":=", " ", 
+   RowBox[{
+    RowBox[{"v", " ", "chances"}], " ", "+", " ", 
+    RowBox[{
+     RowBox[{"(", 
+      RowBox[{"1", " ", "-", " ", "v"}], ")"}], "/", "3"}]}]}], ";"}], "\n", 
+ RowBox[{"sum", " ", "=", " ", 
+  RowBox[{"Simplify", "[", 
+   RowBox[{"Total", "[", 
+    RowBox[{"noisy", "[", "v", "]"}], "]"}], "]"}]}]}], "Input",
+ CellLabel->"In[27]:="],
+
+Cell[BoxData[
+ RowBox[{
+  FractionBox["5", "3"], "+", 
+  RowBox[{
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"-", 
+      FractionBox["5", "3"]}], "+", 
+     SqrtBox["5"]}], ")"}], " ", "v"}]}]], "Output",
+ CellLabel->"Out[28]="]
+}, Open  ]],
+
+Cell["\<\
+The sum must stay above 2 to exclude fixed lists. The weight of the clean \
+light must be above this value.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"N", "[", 
+  RowBox[{"Solve", "[", 
+   RowBox[{
+    RowBox[{"sum", " ", "==", " ", "2"}], ",", " ", "v"}], "]"}], 
+  "]"}]], "Input",
+ CellLabel->"In[29]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"v", "\[Rule]", "0.5854101966249683`"}], "}"}], "}"}]], "Output",
+ CellLabel->"Out[29]="]
+}, Open  ]],
+
+Cell["\<\
+In the picture the blue line is the sum and the dashed line is the limit for \
+fixed lists.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"Plot", "[", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{"sum", ",", " ", "2"}], "}"}], ",", " ", 
+   RowBox[{"{", 
+    RowBox[{"v", ",", " ", "0", ",", " ", "1"}], "}"}], ",", "\n", "  ", 
+   RowBox[{"PlotStyle", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"Blue", ",", " ", 
+      RowBox[{"{", 
+       RowBox[{"Black", ",", " ", "Dashed"}], "}"}]}], "}"}]}], ",", "\n", 
+   "  ", 
+   RowBox[{"AxesLabel", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"\"\<weight of clean light\>\"", ",", " ", "\"\<sum\>\""}], 
+     "}"}]}], ",", "\n", "  ", 
+   RowBox[{"AxesOrigin", " ", "->", " ", 
+    RowBox[{"{", 
+     RowBox[{"0", ",", " ", "1.6"}], "}"}]}], ",", " ", 
+   RowBox[{"ImageSize", " ", "->", " ", "340"}]}], "]"}]], "Input",
+ CellLabel->"In[30]:="],
+
+Cell[BoxData[
+ GraphicsBox[
+  InterpretationBox[{
+    TagBox[{{{}, {}, 
+       TagBox[
+        {RGBColor[0, 0, 1], AbsoluteThickness[2], Opacity[1.], 
+         LineBox[CompressedData["
+1:eJwVz3s01GkcBvDfi0rJLSs7olKjpKJaS6L9vtKuVhcxrC4iQpJUUmpryxQp
+mdKuMktyyVI0l2I6dkcXTPYkt4lcihlNsxrM+NWmUXPd2T+e85zPP885j1PM
+wZA4I4IgNhvyfwfGyYRPRsK+y/R6xqqqUoGJv/0hMcUDhB/5z6OrVfBNMfNG
+DWU9OHDZI1/fVcHGtt77RZRQuO+S55zFUkF47OTDXymxIKZEFe3hqmDQPcuf
+QUkFb81EjsMDFZTYBp3PpmSA/Mn8pMsNKqCb1iy+SMkDWuBx15Q+FWzbXsp5
+/6EcHNxak21mqMFMT48ImMsB/qDfo8TVanAOHpc1XaqFtVxOeH+cGtLavYE5
+8SfwaY11TvlqsKu1FiH0GCyalNT5T9XwQOLf2uHbCJHGnds+K9XQmFg0Z7tc
+ALnxpT3vFmvg06K1lqwDf0P+tbwoRpgGjL5UW81xboHCa8u4M7M04Knf/YDG
+boXU6GGzdTwNtGZ4tDe7doD7Vua9yxINzMsd+3JnvBNkluRcno0WxibFopcr
+XsDRwr35V/20UD7Kb7G43AX6yYzegCNasHCsJKXSbtifVhBtW66FnH28+BJq
+D9xtFCqZQi0ocbU04UwvjIpYNKWRDlJXCWpnN/WBtrmaP32lDsRswSWh0ysw
+T98ypozRgTqxu3DJz69Bv3MkVv2bDpb6TdPF8weg2bhihNegg4Ayp7337ESQ
+fWqaZ+BHHaQ5Ri14EyEGakM2I89JD8vkYWa9m4eg2GWqu3KLHmws35sKVENg
+F72IuTJdDyaPCzkLb7yB2LiEmQvZetjvwe+fvlEC7DVBG8bFeqj+MabkkVIC
+Byh2exNMCfxpzN5q+PpbSD6Zz/GYR2AeLcA4b70UFN+PvlZ4EfjMhszi2mEp
+/KRsMzcKIrDTYGDfrcx/YGUdS1oaR+A1Xhl5lFXDkC2JKnY7TeCIuR1fUNcw
+tP9bFjX7mmG/hSE5RH8HufvrjMdYBGaaRKaGUGXg2xLJsn9KYBsRr8xIIIMd
+a5Dm5WsCT/mFHup9eASUs465nZ4gMHEnkiOZNQqnhCfj6WYIpxRwGLMaR4H+
+mXb2MBXhh0svmFonj8HkChd/hS/C1oEpy85ayGFbEGO6gIbwwPLOrhP1cvDq
+EdRkJSHMvQlUaaQCCH/GnopzCO/ieFo76hTg0xBct7UA4fTMUvpA1ThMVMre
+v7uPMEvmWGixiQRmqpX7q2cIXyjK3C3aQsLpsPpy3IJwbIjCmR1MQqxngn2l
+wQ719dzN4SSs+vx4SupzhLOv7GzOiSGh9eTBAfM2hBM8f/8w4wQJxLn2i36d
+CC/I+GrDtAoS9l3Nkd7uQVi3+pR5720Stqas3mHZi3C/4u2LimoSPGnSjqMG
+54bX7PrhHgnGtr78dX0I611DjmTWk3CTOXZ1oN/wV3jlpnEXCS+KA8FqEOG6
+85N7ul6SUJeurD1mcJ5P1JJbfSQUR5e5Dhq88Q+32nUiEpIWqmyrRAj/dbzt
+GX2EhKmVd+T+QwhfX/7tlWA5CYqssJgqgw9LboQ6kSR0J6A+qzcIu2xKEj+Z
+IKHEdXvToMEmqLs8d5KELLMp3uslCA/xfBJ3q0hIlnPZVQbXJ95yX6ElIbQt
+gmr9FuH8eWaf9HoSfNimBWkG/wdXMmQq
+          "]]},
+        Annotation[#, "Charting`Private`Tag#1"]& ], 
+       TagBox[
+        {GrayLevel[0], AbsoluteThickness[2], Opacity[1.], 
+         Dashing[{Small, Small}], LineBox[CompressedData["
+1:eJxTTMoPSmViYGAwAWIQ7ZX64uKBl6F2DBDgsEDUv61LssUexm/k2KzeKTkF
+zo+IXLj+w8clcD73/8YYd7n1cL5q4LsXh7u3wPnl5yztZ3zZCeeLbxG8x8i4
+H87f9sj5zHmbQ3D+oay50pFvjsD5X9Vs+dfmHofzmX6uFpBWPQXnm/1P2Ba8
+7gycf6bF5NwxrfNwvvyE1z9XvrsA57/+fv/eVYNLcP6SV7tP8fVdhvP5ZJe/
+f/LkCpzfk7k1bYHKNTj/m8PqJxn11+H8EqMjW8QO34Dz76870n1R8Rac/zvr
+ymzNqttwvrYj+7+03XfgfPdFiukbxe8hwks2XulhzH04X+dNKPd13wdwvjD/
+B44jvxB8lv2z1yvPeQjnZ5vsvsnp/QjOX+2ZtGDfNwT/62spgWfTHsP5W4Pd
+mae4PIHz6z1a5295huAr3vW6sbj1KZxvZd4yRdLoGZwfI3f+J+NlBP/rqd5H
+BY3P4fwZLHElQSovEO6/t3UR0xEEn7W2McSy8CWcz7Aybv0joVdwftGs9b1C
+hxD8vdodHIJ5r+F8Qa8inSa+N3D+Hd0Llyv3IPgb5tmrPIl7C+fHrjcTlP2H
+4De0Lmy8s+odnL/2hexsPp/3cL5Si4gH+zIEf7o899f//xF8ANu04Ow=
+          "]]},
+        Annotation[#, "Charting`Private`Tag#2"]& ]}, {}},
+     {"WolframDynamicHighlight", <|
+      "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>}], 
+    StyleBox[
+     DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+       Slot["HighlightElements"], 
+       Slot["LayoutOptions"], 
+       Slot["Meta"], 
+       Charting`HighlightActionFunction["DynamicHighlight", {{{{}, {}, 
+           Annotation[{
+             Directive[
+              Opacity[1.], 
+              AbsoluteThickness[2], 
+              RGBColor[0, 0, 1]], 
+             Line[CompressedData["
+1:eJwVz3s01GkcBvDfi0rJLSs7olKjpKJaS6L9vtKuVhcxrC4iQpJUUmpryxQp
+mdKuMktyyVI0l2I6dkcXTPYkt4lcihlNsxrM+NWmUXPd2T+e85zPP885j1PM
+wZA4I4IgNhvyfwfGyYRPRsK+y/R6xqqqUoGJv/0hMcUDhB/5z6OrVfBNMfNG
+DWU9OHDZI1/fVcHGtt77RZRQuO+S55zFUkF47OTDXymxIKZEFe3hqmDQPcuf
+QUkFb81EjsMDFZTYBp3PpmSA/Mn8pMsNKqCb1iy+SMkDWuBx15Q+FWzbXsp5
+/6EcHNxak21mqMFMT48ImMsB/qDfo8TVanAOHpc1XaqFtVxOeH+cGtLavYE5
+8SfwaY11TvlqsKu1FiH0GCyalNT5T9XwQOLf2uHbCJHGnds+K9XQmFg0Z7tc
+ALnxpT3vFmvg06K1lqwDf0P+tbwoRpgGjL5UW81xboHCa8u4M7M04Knf/YDG
+boXU6GGzdTwNtGZ4tDe7doD7Vua9yxINzMsd+3JnvBNkluRcno0WxibFopcr
+XsDRwr35V/20UD7Kb7G43AX6yYzegCNasHCsJKXSbtifVhBtW66FnH28+BJq
+D9xtFCqZQi0ocbU04UwvjIpYNKWRDlJXCWpnN/WBtrmaP32lDsRswSWh0ysw
+T98ypozRgTqxu3DJz69Bv3MkVv2bDpb6TdPF8weg2bhihNegg4Ayp7337ESQ
+fWqaZ+BHHaQ5Ri14EyEGakM2I89JD8vkYWa9m4eg2GWqu3KLHmws35sKVENg
+F72IuTJdDyaPCzkLb7yB2LiEmQvZetjvwe+fvlEC7DVBG8bFeqj+MabkkVIC
+Byh2exNMCfxpzN5q+PpbSD6Zz/GYR2AeLcA4b70UFN+PvlZ4EfjMhszi2mEp
+/KRsMzcKIrDTYGDfrcx/YGUdS1oaR+A1Xhl5lFXDkC2JKnY7TeCIuR1fUNcw
+tP9bFjX7mmG/hSE5RH8HufvrjMdYBGaaRKaGUGXg2xLJsn9KYBsRr8xIIIMd
+a5Dm5WsCT/mFHup9eASUs465nZ4gMHEnkiOZNQqnhCfj6WYIpxRwGLMaR4H+
+mXb2MBXhh0svmFonj8HkChd/hS/C1oEpy85ayGFbEGO6gIbwwPLOrhP1cvDq
+EdRkJSHMvQlUaaQCCH/GnopzCO/ieFo76hTg0xBct7UA4fTMUvpA1ThMVMre
+v7uPMEvmWGixiQRmqpX7q2cIXyjK3C3aQsLpsPpy3IJwbIjCmR1MQqxngn2l
+wQ719dzN4SSs+vx4SupzhLOv7GzOiSGh9eTBAfM2hBM8f/8w4wQJxLn2i36d
+CC/I+GrDtAoS9l3Nkd7uQVi3+pR5720Stqas3mHZi3C/4u2LimoSPGnSjqMG
+54bX7PrhHgnGtr78dX0I611DjmTWk3CTOXZ1oN/wV3jlpnEXCS+KA8FqEOG6
+85N7ul6SUJeurD1mcJ5P1JJbfSQUR5e5Dhq88Q+32nUiEpIWqmyrRAj/dbzt
+GX2EhKmVd+T+QwhfX/7tlWA5CYqssJgqgw9LboQ6kSR0J6A+qzcIu2xKEj+Z
+IKHEdXvToMEmqLs8d5KELLMp3uslCA/xfBJ3q0hIlnPZVQbXJ95yX6ElIbQt
+gmr9FuH8eWaf9HoSfNimBWkG/wdXMmQq
+              "]]}, "Charting`Private`Tag#1"], 
+           Annotation[{
+             Directive[
+              Opacity[1.], 
+              AbsoluteThickness[2], 
+              GrayLevel[0], 
+              Dashing[{Small, Small}]], 
+             Line[CompressedData["
+1:eJxTTMoPSmViYGAwAWIQ7ZX64uKBl6F2DBDgsEDUv61LssUexm/k2KzeKTkF
+zo+IXLj+w8clcD73/8YYd7n1cL5q4LsXh7u3wPnl5yztZ3zZCeeLbxG8x8i4
+H87f9sj5zHmbQ3D+oay50pFvjsD5X9Vs+dfmHofzmX6uFpBWPQXnm/1P2Ba8
+7gycf6bF5NwxrfNwvvyE1z9XvrsA57/+fv/eVYNLcP6SV7tP8fVdhvP5ZJe/
+f/LkCpzfk7k1bYHKNTj/m8PqJxn11+H8EqMjW8QO34Dz76870n1R8Rac/zvr
+ymzNqttwvrYj+7+03XfgfPdFiukbxe8hwks2XulhzH04X+dNKPd13wdwvjD/
+B44jvxB8lv2z1yvPeQjnZ5vsvsnp/QjOX+2ZtGDfNwT/62spgWfTHsP5W4Pd
+mae4PIHz6z1a5295huAr3vW6sbj1KZxvZd4yRdLoGZwfI3f+J+NlBP/rqd5H
+BY3P4fwZLHElQSovEO6/t3UR0xEEn7W2McSy8CWcz7Aybv0joVdwftGs9b1C
+hxD8vdodHIJ5r+F8Qa8inSa+N3D+Hd0Llyv3IPgb5tmrPIl7C+fHrjcTlP2H
+4De0Lmy8s+odnL/2hexsPp/3cL5Si4gH+zIEf7o899f//xF8ANu04Ow=
+              "]]}, "Charting`Private`Tag#2"]}}, {}}, <|
+        "HighlightElements" -> <|
+          "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+         "LayoutOptions" -> <|
+          "PanelPlotLayout" -> <||>, 
+           "PlotRange" -> {{0, 1}, {1.6, 2.236067965879355}}, 
+           "Frame" -> {{False, False}, {False, False}}, 
+           "AxesOrigin" -> {0., 1.6}, "ImageSize" -> {340, 340/GoldenRatio}, 
+           "Axes" -> {True, True}, "LabelStyle" -> {}, "AspectRatio" -> 
+           GoldenRatio^(-1), "DefaultStyle" -> {
+             Directive[
+              Opacity[1.], 
+              AbsoluteThickness[2], 
+              GrayLevel[0], 
+              Dashing[{Small, Small}]], 
+             Directive[
+              Opacity[1.], 
+              AbsoluteThickness[2], 
+              RGBColor[0, 0, 1]]}, 
+           "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+               (Identity[#]& )[
+                Part[#, 1]], 
+               (Identity[#]& )[
+                Part[#, 2]]}& ), 
+             "ScalingFunctions" -> {{Identity, Identity}, {
+               Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+           False|>, 
+         "Meta" -> <|
+          "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+           Plot, "GroupHighlight" -> False|>|>]]& )[<|
+       "HighlightElements" -> <|
+         "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+        "LayoutOptions" -> <|
+         "PanelPlotLayout" -> <||>, 
+          "PlotRange" -> {{0, 1}, {1.6, 2.236067965879355}}, 
+          "Frame" -> {{False, False}, {False, False}}, 
+          "AxesOrigin" -> {0., 1.6}, "ImageSize" -> {340, 340/GoldenRatio}, 
+          "Axes" -> {True, True}, "LabelStyle" -> {}, "AspectRatio" -> 
+          GoldenRatio^(-1), "DefaultStyle" -> {
+            Directive[
+             Opacity[1.], 
+             AbsoluteThickness[2], 
+             GrayLevel[0], 
+             Dashing[{Small, Small}]], 
+            Directive[
+             Opacity[1.], 
+             AbsoluteThickness[2], 
+             RGBColor[0, 0, 1]]}, 
+          "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+              (Identity[#]& )[
+               Part[#, 1]], 
+              (Identity[#]& )[
+               Part[#, 2]]}& ), 
+            "ScalingFunctions" -> {{Identity, Identity}, {
+              Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>,
+         "Meta" -> <|
+         "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+          Plot, "GroupHighlight" -> False|>|>]],
+     Selectable->False]},
+   Annotation[{{{{}, {}, 
+       Annotation[{
+         Directive[
+          Opacity[1.], 
+          AbsoluteThickness[2], 
+          RGBColor[0, 0, 1]], 
+         Line[CompressedData["
+1:eJwVz3s01GkcBvDfi0rJLSs7olKjpKJaS6L9vtKuVhcxrC4iQpJUUmpryxQp
+mdKuMktyyVI0l2I6dkcXTPYkt4lcihlNsxrM+NWmUXPd2T+e85zPP885j1PM
+wZA4I4IgNhvyfwfGyYRPRsK+y/R6xqqqUoGJv/0hMcUDhB/5z6OrVfBNMfNG
+DWU9OHDZI1/fVcHGtt77RZRQuO+S55zFUkF47OTDXymxIKZEFe3hqmDQPcuf
+QUkFb81EjsMDFZTYBp3PpmSA/Mn8pMsNKqCb1iy+SMkDWuBx15Q+FWzbXsp5
+/6EcHNxak21mqMFMT48ImMsB/qDfo8TVanAOHpc1XaqFtVxOeH+cGtLavYE5
+8SfwaY11TvlqsKu1FiH0GCyalNT5T9XwQOLf2uHbCJHGnds+K9XQmFg0Z7tc
+ALnxpT3vFmvg06K1lqwDf0P+tbwoRpgGjL5UW81xboHCa8u4M7M04Knf/YDG
+boXU6GGzdTwNtGZ4tDe7doD7Vua9yxINzMsd+3JnvBNkluRcno0WxibFopcr
+XsDRwr35V/20UD7Kb7G43AX6yYzegCNasHCsJKXSbtifVhBtW66FnH28+BJq
+D9xtFCqZQi0ocbU04UwvjIpYNKWRDlJXCWpnN/WBtrmaP32lDsRswSWh0ysw
+T98ypozRgTqxu3DJz69Bv3MkVv2bDpb6TdPF8weg2bhihNegg4Ayp7337ESQ
+fWqaZ+BHHaQ5Ri14EyEGakM2I89JD8vkYWa9m4eg2GWqu3KLHmws35sKVENg
+F72IuTJdDyaPCzkLb7yB2LiEmQvZetjvwe+fvlEC7DVBG8bFeqj+MabkkVIC
+Byh2exNMCfxpzN5q+PpbSD6Zz/GYR2AeLcA4b70UFN+PvlZ4EfjMhszi2mEp
+/KRsMzcKIrDTYGDfrcx/YGUdS1oaR+A1Xhl5lFXDkC2JKnY7TeCIuR1fUNcw
+tP9bFjX7mmG/hSE5RH8HufvrjMdYBGaaRKaGUGXg2xLJsn9KYBsRr8xIIIMd
+a5Dm5WsCT/mFHup9eASUs465nZ4gMHEnkiOZNQqnhCfj6WYIpxRwGLMaR4H+
+mXb2MBXhh0svmFonj8HkChd/hS/C1oEpy85ayGFbEGO6gIbwwPLOrhP1cvDq
+EdRkJSHMvQlUaaQCCH/GnopzCO/ieFo76hTg0xBct7UA4fTMUvpA1ThMVMre
+v7uPMEvmWGixiQRmqpX7q2cIXyjK3C3aQsLpsPpy3IJwbIjCmR1MQqxngn2l
+wQ719dzN4SSs+vx4SupzhLOv7GzOiSGh9eTBAfM2hBM8f/8w4wQJxLn2i36d
+CC/I+GrDtAoS9l3Nkd7uQVi3+pR5720Stqas3mHZi3C/4u2LimoSPGnSjqMG
+54bX7PrhHgnGtr78dX0I611DjmTWk3CTOXZ1oN/wV3jlpnEXCS+KA8FqEOG6
+85N7ul6SUJeurD1mcJ5P1JJbfSQUR5e5Dhq88Q+32nUiEpIWqmyrRAj/dbzt
+GX2EhKmVd+T+QwhfX/7tlWA5CYqssJgqgw9LboQ6kSR0J6A+qzcIu2xKEj+Z
+IKHEdXvToMEmqLs8d5KELLMp3uslCA/xfBJ3q0hIlnPZVQbXJ95yX6ElIbQt
+gmr9FuH8eWaf9HoSfNimBWkG/wdXMmQq
+          "]]}, "Charting`Private`Tag#1"], 
+       Annotation[{
+         Directive[
+          Opacity[1.], 
+          AbsoluteThickness[2], 
+          GrayLevel[0], 
+          Dashing[{Small, Small}]], 
+         Line[CompressedData["
+1:eJxTTMoPSmViYGAwAWIQ7ZX64uKBl6F2DBDgsEDUv61LssUexm/k2KzeKTkF
+zo+IXLj+w8clcD73/8YYd7n1cL5q4LsXh7u3wPnl5yztZ3zZCeeLbxG8x8i4
+H87f9sj5zHmbQ3D+oay50pFvjsD5X9Vs+dfmHofzmX6uFpBWPQXnm/1P2Ba8
+7gycf6bF5NwxrfNwvvyE1z9XvrsA57/+fv/eVYNLcP6SV7tP8fVdhvP5ZJe/
+f/LkCpzfk7k1bYHKNTj/m8PqJxn11+H8EqMjW8QO34Dz76870n1R8Rac/zvr
+ymzNqttwvrYj+7+03XfgfPdFiukbxe8hwks2XulhzH04X+dNKPd13wdwvjD/
+B44jvxB8lv2z1yvPeQjnZ5vsvsnp/QjOX+2ZtGDfNwT/62spgWfTHsP5W4Pd
+mae4PIHz6z1a5295huAr3vW6sbj1KZxvZd4yRdLoGZwfI3f+J+NlBP/rqd5H
+BY3P4fwZLHElQSovEO6/t3UR0xEEn7W2McSy8CWcz7Aybv0joVdwftGs9b1C
+hxD8vdodHIJ5r+F8Qa8inSa+N3D+Hd0Llyv3IPgb5tmrPIl7C+fHrjcTlP2H
+4De0Lmy8s+odnL/2hexsPp/3cL5Si4gH+zIEf7o899f//xF8ANu04Ow=
+          "]]}, "Charting`Private`Tag#2"]}}, {}}, <|
+    "HighlightElements" -> <|
+      "Label" -> {"XYLabel"}, "Ball" -> {"InterpolatedBall"}|>, 
+     "LayoutOptions" -> <|
+      "PanelPlotLayout" -> <||>, 
+       "PlotRange" -> {{0, 1}, {1.6, 2.236067965879355}}, 
+       "Frame" -> {{False, False}, {False, False}}, "AxesOrigin" -> {0., 1.6},
+        "ImageSize" -> {340, 340/GoldenRatio}, "Axes" -> {True, True}, 
+       "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+         Directive[
+          Opacity[1.], 
+          AbsoluteThickness[2], 
+          GrayLevel[0], 
+          Dashing[{Small, Small}]], 
+         Directive[
+          Opacity[1.], 
+          AbsoluteThickness[2], 
+          RGBColor[0, 0, 1]]}, 
+       "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+           (Identity[#]& )[
+            Part[#, 1]], 
+           (Identity[#]& )[
+            Part[#, 2]]}& ), 
+         "ScalingFunctions" -> {{Identity, Identity}, {Identity, Identity}}|>,
+        "Primitives" -> {}, "GCFlag" -> False|>, 
+     "Meta" -> <|
+      "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+       Plot, "GroupHighlight" -> False|>|>, "DynamicHighlight"]],
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{
+    FormBox[
+     TagBox["\"weight of clean light\"", HoldForm], TraditionalForm], 
+    FormBox[
+     TagBox["\"sum\"", HoldForm], TraditionalForm]},
+  AxesOrigin->{0., 1.6},
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  Frame->{{False, False}, {False, False}},
+  FrameLabel->{{None, None}, {None, None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  ImagePadding->All,
+  ImageSize->340,
+  Method->{
+   "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "ScalingFunctions" -> None, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotInteractivity:>True,
+  PlotRange->{{0, 1}, {1.6, 2.236067965879355}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.05], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellLabel->"Out[30]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["A simulated run", "Section"],
+
+Cell["\<\
+Simulate 2000 trials in each of the five settings, with 15 percent noise. The \
+seed is fixed, so that the numbers can be repeated. The counts are in the \
+order: first event, second event, neither.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"SeedRandom", "[", "5", "]"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"yes", " ", "=", " ", 
+   RowBox[{"N", "[", 
+    RowBox[{"noisy", "[", 
+     RowBox[{"85", "/", "100"}], "]"}], "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"run", "[", 
+    RowBox[{"a_", ",", " ", "b_"}], "]"}], " ", ":=", " ", 
+   RowBox[{"RandomVariate", "[", 
+    RowBox[{"MultinomialDistribution", "[", "\n", "    ", 
+     RowBox[{"2000", ",", " ", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"yes", "[", 
+         RowBox[{"[", "a", "]"}], "]"}], ",", " ", 
+        RowBox[{"yes", "[", 
+         RowBox[{"[", "b", "]"}], "]"}], ",", " ", 
+        RowBox[{"1", " ", "-", " ", 
+         RowBox[{"yes", "[", 
+          RowBox[{"[", "a", "]"}], "]"}], " ", "-", " ", 
+         RowBox[{"yes", "[", 
+          RowBox[{"[", "b", "]"}], "]"}]}]}], "}"}]}], "]"}], "]"}]}], 
+  ";"}], "\n", 
+ RowBox[{"counts", " ", "=", " ", 
+  RowBox[{"Association", "[", "\n", "  ", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"k", ",", " ", 
+        RowBox[{"next", "[", "k", "]"}]}], "}"}], " ", "->", " ", 
+      RowBox[{"run", "[", 
+       RowBox[{"k", ",", " ", 
+        RowBox[{"next", "[", "k", "]"}]}], "]"}]}], ",", " ", 
+     RowBox[{"{", 
+      RowBox[{"k", ",", " ", "5"}], "}"}]}], "]"}], "]"}]}]}], "Input",
+ CellLabel->"In[31]:="],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"1", ",", "2"}], "}"}], "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"891", ",", "832", ",", "277"}], "}"}]}], ",", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"2", ",", "3"}], "}"}], "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"858", ",", "843", ",", "299"}], "}"}]}], ",", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"3", ",", "4"}], "}"}], "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"838", ",", "872", ",", "290"}], "}"}]}], ",", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"4", ",", "5"}], "}"}], "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"839", ",", "866", ",", "295"}], "}"}]}], ",", 
+   RowBox[{
+    RowBox[{"{", 
+     RowBox[{"5", ",", "1"}], "}"}], "\[Rule]", 
+    RowBox[{"{", 
+     RowBox[{"861", ",", "880", ",", "259"}], "}"}]}]}], 
+  "\[RightAssociation]"}]], "Output",
+ CellLabel->"Out[34]="]
+}, Open  ]],
+
+Cell["\<\
+For each setting take the share of trials in which one of its two events \
+happened. Every event belongs to two settings, so half the sum of the five \
+shares estimates the sum of the five chances. The number after \[PlusMinus] \
+is the standard error. In this simulated run the sum is above 2.\
+\>", "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"shares", " ", "=", " ", 
+   RowBox[{"Map", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"N", "[", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{
+          RowBox[{"#", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], " ", "+", " ", 
+          RowBox[{"#", "[", 
+           RowBox[{"[", "2", "]"}], "]"}]}], ")"}], "/", "2000"}], "]"}], " ",
+       "&"}], ",", " ", 
+     RowBox[{"Values", "[", "counts", "]"}]}], "]"}]}], ";"}], "\n", 
+ RowBox[{"Around", "[", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Total", "[", "shares", "]"}], "/", "2"}], ",", "\n", "  ", 
+   RowBox[{
+    RowBox[{"Sqrt", "[", 
+     RowBox[{"Total", "[", 
+      RowBox[{"shares", " ", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"1", " ", "-", " ", "shares"}], ")"}], "/", "2000"}]}], 
+      "]"}], "]"}], "/", "2"}]}], "]"}]}], "Input",
+ CellLabel->"In[35]:="],
+
+Cell[BoxData[
+ InterpretationBox[
+  TemplateBox[{"2.145", "0.009"},
+   "Around"],
+  Around[2.145, 0.008724362440889305]]], "Output",
+ CellLabel->"Out[36]="]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Try this", "Section"],
+
+Cell[TextData[{
+ "Replace the pentagon by a ring of seven events. Now the package is needed \
+again: ",
+ Cell[BoxData[
+ "QutritRealization"], "InlineCode"],
+ " finds a state and one direction on three paths for each event. The three \
+numbers are the limit for fixed lists, the quantum limit and the sum of the \
+chances for these directions. Now change 7 to 9 and to 11. Does the gap \
+between the first two numbers grow?"
+}], "Text"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"n", " ", "=", " ", "7"}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"cycle", " ", "=", " ", 
+   RowBox[{"CycleGraph", "[", "n", "]"}]}], ";"}], "\n", 
+ RowBox[{
+  RowBox[{"light", " ", "=", " ", 
+   RowBox[{"QutritRealization", "[", "cycle", "]"}]}], ";"}], "\n", 
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"ExclusivityBounds", "[", 
+    RowBox[{"cycle", ",", " ", "\"\<Classical\>\""}], "]"}], ",", "\n", " ", 
+   RowBox[{"ExclusivityBounds", "[", 
+    RowBox[{"cycle", ",", " ", "\"\<Quantum\>\""}], "]"}], ",", "\n", " ", 
+   RowBox[{"Total", "[", 
+    RowBox[{"light", "[", "\"\<Probabilities\>\"", "]"}], "]"}]}], 
+  "}"}]}], "Input",
+ CellLabel->"In[37]:="],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"3", ",", "3.3176672064328665`", ",", "3.3176672074651283`"}], 
+  "}"}]], "Output",
+ CellLabel->"Out[40]="]
+}, Open  ]]
+}, Open  ]]
+}, Open  ]]
+},
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)

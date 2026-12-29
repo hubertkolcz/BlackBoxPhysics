@@ -1,0 +1,210 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+
+ Notebook[
+  {
+   Cell[
+    BoxData[GridBox[{{GridBox[{{ItemBox[Cell[BoxData[RowBox[{TemplateBox[{12}, "Spacer1"], Cell["BLACKBOXPHYSICS \
+SYMBOL", "PacletNameCell", TextAlignment -> Center], TemplateBox[{8}, "Spacer1"]}]], TextAlignment -> Center], 
+            Background -> LightDarkSwitched[RGBColor[0.490196, 0.576471, 0.690196]], ItemSize -> Full], ""}}, 
+         GridBoxAlignment -> {"Rows" -> {{Center}}}, GridBoxItemSize -> {"Columns" -> {Full, Scaled[0.02]}, 
+           "Rows" -> {{2.5}}}], Cell[TextData[{Cell[BoxData[TagBox[ActionMenuBox[FrameBox[
+                Cell[TextData[{"See Also", " ", Cell[BoxData[GraphicsBox[{GrayLevel[0.66667], Thickness[0.13], 
+                       LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, ImageSize -> 20, PlotRange -> 
+                       {{-3, 4}, {-1, 1}}]]]}]], StripOnInput -> False], {StyleBox["\"RootReduce\"", "SeeAlsoRelated", 
+                  StripOnInput -> False] :> Documentation`HelpLookup["paclet:ref/RootReduce"], Delimiter, 
+                StyleBox["\"Functions\"", "SeeAlsoSection", FontSize -> 14, FontSlant -> "Italic", StripOnInput -> 
+                   False] :> NotebookFind[EvaluationNotebook[], "SeeAlsoSection", All, CellStyle], 
+                StyleBox[StyleBox["\"PrepareMeasureBehavior\"", "SeeAlsoRelated", StripOnInput -> False], 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/PrepareMeasureBehavior"], 
+                StyleBox[StyleBox["\"ClassicalSimulationBounds\"", "SeeAlsoRelated", StripOnInput -> False], 
+                  "SeeAlsoRelated", StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/ClassicalSimulationBounds"], 
+                StyleBox[StyleBox["\"SmallestAlphabet\"", "SeeAlsoRelated", StripOnInput -> False], "SeeAlsoRelated", 
+                  StripOnInput -> False] :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/SmallestAlphabet"]}, Appearance -> None, MenuAppearance -> 
+                Automatic, MenuStyle -> "SeeAlso"], MouseAppearanceTag["LinkHand"]]], LineSpacing -> {1.4, 0}], 
+           "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]", 
+           Cell[BoxData[TagBox[ActionMenuBox[FrameBox[Cell[TextData[{"Related Guides", " ", Cell[BoxData[
+                     GraphicsBox[{GrayLevel[0.66667], Thickness[0.13], LineBox[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, 
+                      AspectRatio -> 1, ImageSize -> 20, PlotRange -> {{-3, 4}, {-1, 1}}]]]}]], StripOnInput -> False], 
+               {"\"BlackBoxPhysics\"" :> Documentation`HelpLookup[
+                  "paclet:HubertKolcz/BlackBoxPhysics/guide/BlackBoxPhysics"]}, Appearance -> None, MenuAppearance -> 
+                Automatic, MenuStyle -> "MoreAbout"], MouseAppearanceTag["LinkHand"]]], LineSpacing -> {1.4, 0}], 
+           "\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]\[ThickSpace]"}], "AnchorBar", 
+         CacheGraphics -> False]}}]], "AnchorBarGrid", CellID -> 1], Cell["HubertKolcz`BlackBoxPhysics`", 
+    "ContextNameCell"], 
+   Cell[CellGroupData[
+     {Cell[BoxData[GridBox[{{Cell[TextData[{Cell["ClassicalSimulationCertificateQ", "ObjectName"], 
+              Cell[BoxData[TemplateBox[{8}, "Spacer1"]]], Cell[BoxData[""], "ObjectNameTranslation"]}]], 
+           "\[SpanFromLeft]"}}]], "ObjectNameGrid"], 
+      Cell[BoxData[GridBox[
+         {{"", Cell[TextData["Checks with exact numbers whether a classical code gives every chance of a table."]]}, 
+          {"", Cell[TextData[{Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData["ClassicalSimulationCertificateQ"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/ClassicalSimulationCertificateQ", 
+                    "HubertKolcz Package Symbol"}, "PackageLink", BaseStyle -> "InlineFormula"], "[", 
+                  RowBox[{StyleBox["target", "TI"], ",", " ", StyleBox["code", "TI"]}], "]"}]], "InlineFormula", 
+               FontFamily -> "Source Sans Pro"], " \[LineSeparator]", 
+              "gives True if the classical code reproduces every probability of the table target exactly."}]]}, 
+          {"", Cell[TextData[{Cell[BoxData[RowBox[{TemplateBox[{Cell[TextData["ClassicalSimulationCertificateQ"]], 
+                    "paclet:HubertKolcz/BlackBoxPhysics/ref/ClassicalSimulationCertificateQ", 
+                    "HubertKolcz Package Symbol"}, "PackageLink", BaseStyle -> "InlineFormula"], "[", 
+                  RowBox[{StyleBox["target", "TI"], ",", " ", StyleBox["code", "TI"], ",", " ", "\"Report\""}], "]"}]], 
+               "InlineFormula", FontFamily -> "Source Sans Pro"], " \[LineSeparator]", 
+              "gives a report that names the first difference or the fault of the input."}]]}}]], "Usage", 
+       CellID -> 2]}, Open]], 
+   Cell[CellGroupData[
+     {Cell[TextData[Cell[BoxData[Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[CurrentValue[EvaluationCell[], 
+                    "CellGroupOpen"] =!= Closed, Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 
+                      0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+                    PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+                  Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                      Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                     ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]], 
+                ImageSizeCache -> {13.600000000000001, {-0.16630120645742785, 13.76630120645743}}]]], 
+             Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Details and Options"}], "NotesFrameText"]]]], "NotesSection", 
+       ShowGroupOpener -> "Thumbnail", WholeCellGroupOpener -> True, CellGroupingRules -> {"SectionGrouping", 50}, 
+       CacheGraphics -> False, CellID -> 3], Cell[TextData[{Cell[BoxData[StyleBox["target", "TI"]], "InlineFormula", 
+          FontFamily -> "Source Sans Pro"], " is a table of exact chances, ", Cell[BoxData[StyleBox["code", "TI"]], 
+          "InlineFormula", FontFamily -> "Source Sans Pro"], " a code as in ", 
+         Cell[BoxData[TemplateBox[{Cell[TextData["PrepareMeasureBehavior"]], 
+             "paclet:HubertKolcz/BlackBoxPhysics/ref/PrepareMeasureBehavior", "HubertKolcz Package Symbol"}, 
+            "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], "."}], 
+       "Notes", CellID -> 4], Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["True"]], "paclet:ref/True"}, 
+            "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], " or ", 
+         Cell[BoxData[TemplateBox[{Cell[TextData["False"]], "paclet:ref/False"}, "RefLink", 
+            BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         ". With the third argument ", Cell[BoxData["\"Report\""], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " an association with the reason, the number of symbols and the first wrong cell."}], "Notes", CellID -> 5], 
+      Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["RootReduce"]], "paclet:ref/RootReduce"}, "RefLink", 
+            BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], " decides whether two \
+exact chances are equal, also with roots. This function adds the test that the code is allowed, the table that it \
+gives, and the place of the first difference."}], "Notes", CellID -> 6], 
+      Cell[TextData[{"The check is exact. ", Cell[BoxData[TemplateBox[{Cell[TextData["True"]], "paclet:ref/True"}, 
+            "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+         " proves that so many symbols are enough for this table."}], "Notes", CellID -> 7], 
+      Cell["It checks one code. A code that fails says nothing about other codes.", "Notes", CellID -> 8]}, Closed]], 
+   Cell["", "PageDelimiter"], 
+   Cell[CellGroupData[
+     {Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[MatchQ[CurrentValue[EvaluationNotebook[], {TaggingRules, 
+                 "Openers", "PrimaryExamplesSection"}, Open], True | Open], Style[Graphics[{Thickness[0.18], 
+                 RGBColor[0.8509803921568627, 0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, 
+                AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+              Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                  Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                 ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]], 
+            ImageSizeCache -> {13.600000000000001, {4.253698793542572, 9.34630120645743}}]]], 
+         Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Examples", "\[NonBreakingSpace]\[NonBreakingSpace]", 
+         Cell["(2)", "ExampleCount"]}], "PrimaryExamplesSection", WholeCellGroupOpener -> True, CacheGraphics -> False, 
+       CellID -> 9], Cell[BoxData[RowBox[{"Needs", "[", "\"HubertKolcz`BlackBoxPhysics`\"", "]"}]], "Input", 
+       "ExampleInitialization", CellLabel -> "In[1]:=", CellID -> 10], 
+      Cell[CellGroupData[{Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[CurrentValue[EvaluationCell[], 
+                   "CellGroupOpen"] =!= Closed, Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 
+                     0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+                   PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+                 Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                     Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                    ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]]]]], 
+            Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Basic Examples", "\[NonBreakingSpace]\[NonBreakingSpace]", 
+            Cell["(1)", "ExampleCount"]}], "ExampleSection", "ExampleSection", WholeCellGroupOpener -> True, 
+          CacheGraphics -> False, CellID -> 11], Cell["A code copies its own table:", "ExampleText", CellID -> 12], 
+         Cell[BoxData[RowBox[{RowBox[{"replies", " ", "=", " ", RowBox[{"{", RowBox[
+                  {RowBox[{"{", RowBox[{RowBox[{"{", RowBox[{"1", ",", " ", "0"}], "}"}], ",", " ", RowBox[
+                        {"{", RowBox[{"0", ",", " ", "1"}], "}"}]}], "}"}], ",", " ", RowBox[{"{", RowBox[
+                      {RowBox[{"{", RowBox[{"0", ",", " ", "1"}], "}"}], ",", " ", RowBox[{"{", RowBox[{"1", ",", " ", 
+                           "0"}], "}"}]}], "}"}]}], "}"}]}], ";"}]], "Input", 
+          CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", CellID -> 13], 
+         Cell[BoxData[RowBox[{RowBox[{"code", " ", "=", " ", RowBox[{"<|", RowBox[{RowBox[{"\"Alphabet\"", " ", "->", 
+                     " ", RowBox[{"{", RowBox[{"\"a\"", ",", " ", "\"b\""}], "}"}]}], ",", " ", RowBox[{"\"Weights\"", 
+                     " ", "->", " ", RowBox[{"{", RowBox[{RowBox[{"2", "/", "3"}], ",", " ", RowBox[{"1", "/", "3"}]}], 
+                       "}"}]}], ",", " ", RowBox[{"\"Encoder\"", " ", "->", " ", RowBox[{"{", RowBox[
+                        {RowBox[{"{", RowBox[{"\"a\"", ",", " ", "\"b\"", ",", " ", "\"a\""}], "}"}], ",", " ", 
+                         RowBox[{"{", RowBox[{"\"a\"", ",", " ", "\"b\"", ",", " ", "\"b\""}], "}"}]}], "}"}]}], ",", 
+                   " ", RowBox[{"\"Decoder\"", " ", "->", " ", RowBox[{"{", RowBox[{"replies", ",", " ", "replies"}], 
+                       "}"}]}]}], "|>"}]}], ";"}]], "Input", CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], 
+          CellLabel -> "In[2]:=", CellID -> 14], 
+         Cell[BoxData[RowBox[{RowBox[{"target", " ", "=", " ", RowBox[{"PrepareMeasureBehavior", "[", "code", "]"}]}], 
+             ";"}]], "Input", CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[3]:=", 
+          CellID -> 15], Cell[CellGroupData[{Cell[BoxData[RowBox[{"ClassicalSimulationCertificateQ", "[", 
+                RowBox[{"target", ",", " ", "code"}], "]"}]], "Input", CellProlog :> 
+              Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[4]:=", CellID -> 16], 
+            Cell[BoxData["True"], "Output", CellLabel -> "Out[4]=", CellID -> 17]}, Open]], 
+         Cell[CellGroupData[{Cell[BoxData[InterpretationBox[Cell["\t", "ExampleDelimiter"], $Line = 0; ]], 
+             "ExampleDelimiter", CellID -> 18], 
+            Cell[
+             "Change one row and it fails. The report names the first wrong cell: preparation 3, setting 2, outcome 1:"\
+, "ExampleText", CellID -> 19], Cell[BoxData[RowBox[{RowBox[{"changed", " ", "=", " ", RowBox[{"ReplacePart", "[", 
+                    RowBox[{"target", ",", " ", RowBox[{RowBox[{"{", RowBox[{"3", ",", " ", "2"}], "}"}], " ", "->", 
+                        " ", RowBox[{"{", RowBox[{RowBox[{"2", "/", "3"}], ",", " ", RowBox[{"1", "/", "3"}]}], 
+                          "}"}]}]}], "]"}]}], ";"}]], "Input", CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], 
+             CellLabel -> "In[1]:=", CellID -> 20], Cell[CellGroupData[{Cell[BoxData[RowBox[
+                  {"ClassicalSimulationCertificateQ", "[", RowBox[{"changed", ",", " ", "code"}], "]"}]], "Input", 
+                CellProlog :> Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[2]:=", CellID -> 21], Cell[
+                BoxData["False"], "Output", CellLabel -> "Out[2]=", CellID -> 22]}, Open]], 
+            Cell[CellGroupData[{Cell[BoxData[RowBox[{RowBox[{"ClassicalSimulationCertificateQ", "[", 
+                     RowBox[{"changed", ",", " ", "code", ",", " ", "\"Report\""}], "]"}], "[", 
+                   RowBox[{"[", RowBox[{"{", RowBox[{"\"Valid\"", ",", " ", "\"Reason\"", ",", " ", 
+                         "\"FirstMismatch\""}], "}"}], "]"}], "]"}]], "Input", CellProlog :> 
+                 Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[3]:=", CellID -> 23], Cell[
+                BoxData[RowBox[{"\[LeftAssociation]", RowBox[{RowBox[{"\"Valid\"", "\[Rule]", "False"}], ",", 
+                     RowBox[{"\"Reason\"", "\[Rule]", "\"Mismatch\""}], ",", RowBox[{"\"FirstMismatch\"", "\[Rule]", 
+                       RowBox[{"{", RowBox[{"3", ",", "2", ",", "1"}], "}"}]}]}], "\[RightAssociation]"}]], "Output", 
+                CellLabel -> "Out[3]=", CellID -> 24]}, Open]]}, Open]]}, Open]], 
+      Cell[CellGroupData[{Cell[TextData[{Cell[BoxData[DynamicBox[ToBoxes[If[CurrentValue[EvaluationCell[], 
+                   "CellGroupOpen"] =!= Closed, Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 
+                     0.396078431372549, 0], Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, 
+                   PlotRange -> {{-3, 4}, {-1, 1}}, ImageSize -> 20], Magnification -> 0.68*Inherited], 
+                 Rotate[Style[Graphics[{Thickness[0.18], RGBColor[0.8509803921568627, 0.396078431372549, 0], 
+                     Line[{{-1.8, 0.5}, {0, 0}, {1.8, 0.5}}]}, AspectRatio -> 1, PlotRange -> {{-3, 4}, {-1, 1}}, 
+                    ImageSize -> 20], Magnification -> 0.68*Inherited], Rational[1, 2]*Pi, {-1.65, -1}]]]]]], 
+            Cell[BoxData[TemplateBox[{1}, "Spacer1"]]], "Possible Issues", "\[NonBreakingSpace]\[NonBreakingSpace]", 
+            Cell["(1)", "ExampleCount"]}], "ExampleSection", "ExampleSection", WholeCellGroupOpener -> True, 
+          CacheGraphics -> False, CellID -> 25], Cell["Something that is not a code is not a certificate:", 
+          "ExampleText", CellID -> 26], Cell[CellGroupData[{Cell[BoxData[RowBox[{"ClassicalSimulationCertificateQ", 
+                "[", RowBox[{RowBox[{"{", RowBox[{"{", RowBox[{"{", RowBox[{"1", ",", " ", "0"}], "}"}], "}"}], "}"}], 
+                  ",", " ", RowBox[{"<|", "|>"}]}], "]"}]], "Input", CellProlog :> 
+              Needs["HubertKolcz`BlackBoxPhysics`"], CellLabel -> "In[1]:=", CellID -> 27], 
+            Cell[BoxData["False"], "Output", CellLabel -> "Out[1]=", CellID -> 28]}, Open]]}, Closed]]}, Open]], 
+   Cell[BoxData[GridBox[{{DynamicBox[FEPrivate`ImportImage[FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+           "RelatedFunction.png"]], ImageSizeCache -> {50., {26.472656144876964, 33.527343855123036}}], 
+        GridBox[{{StyleBox[RowBox[{"See", " ", "Also"}], "SeeAlsoSection"]}, 
+          {Cell[TextData[{Cell[BoxData[TemplateBox[{Cell[TextData["PrepareMeasureBehavior"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/PrepareMeasureBehavior", "HubertKolcz Package Symbol"}, 
+                 "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["ClassicalSimulationBounds"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/ClassicalSimulationBounds", "HubertKolcz Package Symbol"}, 
+                 "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["SmallestAlphabet"]], 
+                  "paclet:HubertKolcz/BlackBoxPhysics/ref/SmallestAlphabet", "HubertKolcz Package Symbol"}, 
+                 "PackageLink", BaseStyle -> "InlineFormula"]], "InlineFormula", FontFamily -> "Source Sans Pro"], 
+              "\[NonBreakingSpace]", StyleBox["\[MediumSpace]\[FilledVerySmallSquare]\[MediumSpace]", 
+               "InlineSeparator"], " ", Cell[BoxData[TemplateBox[{Cell[TextData["RootReduce"]], 
+                  "paclet:ref/RootReduce"}, "RefLink", BaseStyle -> {"InlineFormula"}]], "InlineFormula", FontFamily -> 
+                "Source Sans Pro"]}], "SeeAlso"]}}]}}]], "SeeAlsoSection"], 
+   Cell[BoxData[GridBox[{{DynamicBox[FEPrivate`ImportImage[FrontEnd`FileName[{"Documentation", "FooterIcons"}, 
+           "RelatedGuide.png"]], ImageSizeCache -> {50., {26.472656144876964, 33.527343855123036}}], 
+        GridBox[{{StyleBox[RowBox[{"Related", " ", "Guides"}], "MoreAboutSection"]}, 
+          {RowBox[{"\[FilledVerySmallSquare]", Cell[BoxData[TemplateBox[{Cell[TextData["BlackBoxPhysics"]], 
+                 "paclet:HubertKolcz/BlackBoxPhysics/guide/BlackBoxPhysics"}, "RefLinkPlain", BaseStyle -> 
+                 {"MoreAbout"}]], "MoreAbout"]}]}}]}}]], "MoreAboutSection"], Cell[" ", "FooterCell"]}, 
+  Saveable -> False, ScreenStyleEnvironment -> "Working", WindowTitle -> "ClassicalSimulationCertificateQ", 
+  Visible -> True, TaggingRules -> {"ModificationHighlight" -> False, "ColorType" -> "", "LinkTrails" -> "", 
+    "ExampleCounter" -> 1, "Openers" -> {"PrimaryExamplesSection" -> Open, "ExampleSection" -> {"0" -> Open}, 
+      "AllOptsTable" -> Closed}, "NewStyles" -> True, "CitationPopupData" -> $Failed, "ShowCitation" -> False, 
+    "HasOptions" -> True, "RootCaptions" -> "", "HeaderCoreAreaLink" -> {}, 
+    "Metadata" -> {"history" -> {"0.5.0", "", "", ""}, "context" -> "HubertKolcz`BlackBoxPhysics`", 
+      "keywords" -> {"certificate", "exact check"}, "specialkeywords" -> {}, "tutorialcollectionlinks" -> {}, 
+      "index" -> True, "label" -> "BlackBoxPhysics Symbol", "language" -> "en", 
+      "paclet" -> "HubertKolcz/BlackBoxPhysics", "status" -> "None", "summary" -> "ClassicalSimulationCertificateQ[targ\
+et, code] gives True if the classical code reproduces every probability of the table target exactly. \
+ClassicalSimulationCertificateQ[target, code, Report] gives a report that names the first difference or the fault of \
+the input.", "synonyms" -> {}, "tabletags" -> {}, "title" -> "ClassicalSimulationCertificateQ", "titlemodifier" -> "", 
+      "metadescription" -> "", "windowtitle" -> "ClassicalSimulationCertificateQ", "type" -> "Symbol", 
+      "uri" -> "HubertKolcz/BlackBoxPhysics/ref/ClassicalSimulationCertificateQ"}}, 
+  StyleDefinitions -> FrontEnd`FileName[{"Wolfram"}, "Reference.nb"]]
